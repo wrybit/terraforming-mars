@@ -2332,5 +2332,8 @@
   "Approve and update": "Одобрить и обновить",
   "Yes, approve": "Да, одобрить",
   "Could not approve the commit:": "Не удалось одобрить коммит:",
-  "Not signed, the update is blocked": "Не подписан, обновление заблокировано"
+  "Not signed, the update is blocked": "Не подписан, обновление заблокировано",
+  "Own": "Свои",
+  "hidden vp": "Скрытые ПО",
+  "Nobody sees victory points before the end of the game, not even their own.": "До конца игры никто не видит ПО, даже свои."
 }

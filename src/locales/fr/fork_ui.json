@@ -1510,5 +1510,8 @@
   "Approve and update": "Approuver et mettre à jour",
   "Yes, approve": "Oui, approuver",
   "Could not approve the commit:": "Impossible d’approuver le commit :",
-  "Not signed, the update is blocked": "Non signé, la mise à jour est bloquée"
+  "Not signed, the update is blocked": "Non signé, la mise à jour est bloquée",
+  "Own": "Les siens",
+  "hidden vp": "PV cachés",
+  "Nobody sees victory points before the end of the game, not even their own.": "Personne ne voit les PV avant la fin de la partie, pas même les siens."
 }

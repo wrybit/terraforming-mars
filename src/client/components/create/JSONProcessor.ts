@@ -13,6 +13,7 @@ import {BoardName} from '@/common/boards/BoardName';
 import {RandomBoardOption} from '@/common/boards/RandomBoardOption';
 import {boardOptions} from '@/common/boards/randomBoardOptions';
 import {CustomMA} from '@/common/ma/CustomMA';
+import {isShowVP, showVPFromLegacy} from '@/common/game/ShowVP';
 
 function safeBoolean(val: JSONValue): boolean {
   if (typeof val === 'boolean') {
@@ -120,6 +121,18 @@ export class JSONProcessor {
     // it via the watch mechanism.
     this.solarPhaseOption = safeBoolean(json.solarPhaseOption);
 
+    // Older settings (files, remembered settings, links) have the boolean showOtherPlayersVP instead of showVP.
+    // Settings links add hideAllVP for 'none' (settingsLinkFields.ts).
+    if (json.showVP !== undefined) {
+      if (!isShowVP(json.showVP)) {
+        throw new Error('Unknown showVP value: ' + json.showVP);
+      }
+    } else if (json.hideAllVP === true) {
+      json.showVP = 'none';
+    } else if (json.showOtherPlayersVP !== undefined) {
+      json.showVP = showVPFromLegacy(safeBoolean(json.showOtherPlayersVP));
+    }
+
     // Older settings have a single `board`, which may be a random option.
     if (json.board !== undefined && json.boards === undefined) {
       const board = json.board as BoardName | RandomBoardOption;
@@ -147,6 +160,8 @@ export class JSONProcessor {
       'players',
       'solarPhaseOption',
       'constants',
+      'showOtherPlayersVP',
+      'hideAllVP',
       // Checked, below.
       'customMA'];
     for (const k in json) {

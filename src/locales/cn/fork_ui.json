@@ -2445,5 +2445,8 @@
   "Approve and update": "批准并更新",
   "Yes, approve": "是，批准",
   "Could not approve the commit:": "无法批准该提交：",
-  "Not signed, the update is blocked": "未签名，更新被阻止"
+  "Not signed, the update is blocked": "未签名，更新被阻止",
+  "Own": "自己",
+  "hidden vp": "隐藏计分",
+  "Nobody sees victory points before the end of the game, not even their own.": "游戏结束前任何人都看不到分数，包括自己的。"
 }

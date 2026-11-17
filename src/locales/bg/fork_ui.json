@@ -2409,5 +2409,8 @@
   "Approve and update": "Одобри и обнови",
   "Yes, approve": "Да, одобри",
   "Could not approve the commit:": "Къмитът не можа да бъде одобрен:",
-  "Not signed, the update is blocked": "Не е подписан, обновяването е блокирано"
+  "Not signed, the update is blocked": "Не е подписан, обновяването е блокирано",
+  "Own": "Свои",
+  "hidden vp": "Скрити ТП",
+  "Nobody sees victory points before the end of the game, not even their own.": "Никой не вижда ТП до края на играта, дори своите."
 }

@@ -8,6 +8,7 @@ import {AgendaStyle} from '../turmoil/Types';
 import {GameId} from '../Types';
 import {Expansion} from '../cards/GameModule';
 import {CustomMA} from '../ma/CustomMA';
+import {ShowVP} from './ShowVP';
 
 export interface NewPlayerModel {
   name: string;
@@ -53,7 +54,7 @@ export type NewGameConfig = {
   // Analysis game (only with AI players): the log shows the AI's cards and decisions for everyone
   aiAnalysis?: boolean;
   fastModeOption: boolean;
-  showOtherPlayersVP: boolean;
+  showVP: ShowVP;
 
   // Extensions
   // aresHazards: boolean;

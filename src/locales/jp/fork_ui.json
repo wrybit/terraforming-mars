@@ -1835,5 +1835,8 @@
   "Approve and update": "承認して更新",
   "Yes, approve": "はい、承認",
   "Could not approve the commit:": "コミットを承認できませんでした:",
-  "Not signed, the update is blocked": "未署名のため更新がブロックされています"
+  "Not signed, the update is blocked": "未署名のため更新がブロックされています",
+  "Own": "自分",
+  "hidden vp": "VP非表示",
+  "Nobody sees victory points before the end of the game, not even their own.": "ゲーム終了まで誰もVPを見られません（自分のVPも含む）。"
 }

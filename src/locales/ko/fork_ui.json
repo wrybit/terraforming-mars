@@ -1714,5 +1714,8 @@
   "Approve and update": "승인 후 업데이트",
   "Yes, approve": "예, 승인",
   "Could not approve the commit:": "커밋을 승인할 수 없음:",
-  "Not signed, the update is blocked": "서명 없음, 업데이트가 차단됨"
+  "Not signed, the update is blocked": "서명 없음, 업데이트가 차단됨",
+  "Own": "본인",
+  "hidden vp": "승점 숨김",
+  "Nobody sees victory points before the end of the game, not even their own.": "게임이 끝날 때까지 아무도 승점을 볼 수 없습니다. 자신의 승점도 마찬가지입니다."
 }
