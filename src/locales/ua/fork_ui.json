@@ -1615,5 +1615,8 @@
   "Could not convert ${0}": "Не вдалося перетворити ${0}",
   "${0} keeps some saves in the old format (see the server log)": "${0}: частина збережень лишилася в старому форматі (див. журнал сервера)",
   "Exempt addresses": "Виключені адреси",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-адреси або імена хостів (наприклад, DynDNS) через пробіл, без ліміту партій і мінімального часу між введеннями. Імена хостів перевіряються кожні 5 хвилин."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-адреси або імена хостів (наприклад, DynDNS) через пробіл, без ліміту партій і мінімального часу між введеннями. Імена хостів перевіряються кожні 5 хвилин.",
+  "Own": "Власні",
+  "hidden vp": "Приховані ПО",
+  "Nobody sees victory points before the end of the game, not even their own.": "До кінця гри ніхто не бачить ПО, навіть свої."
 }

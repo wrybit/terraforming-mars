@@ -1456,5 +1456,8 @@
   "Could not convert ${0}": "${0} ei voitu muuntaa",
   "${0} keeps some saves in the old format (see the server log)": "${0} säilyttää osan tallennuksista vanhassa muodossa (katso palvelimen loki)",
   "Exempt addresses": "Vapautetut osoitteet",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Välilyönnein erotetut IP-osoitteet tai isäntänimet (esim. DynDNS), ilman pelirajaa ja syötteiden vähimmäisväliä. Isäntänimet selvitetään uudelleen 5 minuutin välein."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Välilyönnein erotetut IP-osoitteet tai isäntänimet (esim. DynDNS), ilman pelirajaa ja syötteiden vähimmäisväliä. Isäntänimet selvitetään uudelleen 5 minuutin välein.",
+  "Own": "Omat",
+  "hidden vp": "piilotetut VP",
+  "Nobody sees victory points before the end of the game, not even their own.": "Kukaan ei näe VP:itä ennen pelin loppua, ei edes omiaan."
 }

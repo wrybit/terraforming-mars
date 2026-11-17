@@ -703,7 +703,7 @@ const stored = {
     'requiresMoonTrackCompletion': false,
     'removeNegativeGlobalEventsOption': false,
     'requiresVenusTrackCompletion': false,
-    'showOtherPlayersVP': false,
+    'showVP': 'yours',
     'showTimers': true,
     'shuffleMapOption': false,
     'solarPhaseOption': false,

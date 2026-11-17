@@ -1217,5 +1217,8 @@
   "Could not convert ${0}": "${0} konnte nicht umgewandelt werden",
   "${0} keeps some saves in the old format (see the server log)": "${0} behält einige Spielstände im alten Format (siehe Server-Log)",
   "Exempt addresses": "Ausgenommene Adressen",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-Adressen oder Hostnamen (z. B. DynDNS), durch Leerzeichen getrennt, ohne Partienlimit und Mindestabstand zwischen Eingaben. Hostnamen werden alle 5 Minuten neu aufgelöst."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-Adressen oder Hostnamen (z. B. DynDNS), durch Leerzeichen getrennt, ohne Partienlimit und Mindestabstand zwischen Eingaben. Hostnamen werden alle 5 Minuten neu aufgelöst.",
+  "Own": "Eigene",
+  "hidden vp": "SP verdeckt",
+  "Nobody sees victory points before the end of the game, not even their own.": "Bis zum Spielende sieht niemand Siegpunkte, auch nicht die eigenen."
 }

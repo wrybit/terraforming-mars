@@ -13,7 +13,13 @@ type NumberModelField = {
   [Field in keyof CreateGameModel]: CreateGameModel[Field] extends number ? Field : never
 }[keyof CreateGameModel];
 
-export const BOOLEAN_FIELDS: ReadonlyArray<BooleanModelField> = [
+/**
+ * Flags that are not a boolean of the model: showVP has three values. The old flag keeps its place ('all'),
+ * 'none' was appended later, so old links still read 'yours' or 'all'.
+ */
+export type VirtualLinkFlag = 'showOtherPlayersVP' | 'hideAllVP';
+
+export const BOOLEAN_FIELDS: ReadonlyArray<BooleanModelField | VirtualLinkFlag> = [
   'draftVariant',
   'initialDraft',
   'preludeDraftVariant',
@@ -38,7 +44,20 @@ export const BOOLEAN_FIELDS: ReadonlyArray<BooleanModelField> = [
   'twoCorpsVariant',
   'escapeVelocityMode',
   'aiAnalysis',
+  'hideAllVP',
 ];
+
+/** Value of a link flag for the model. */
+export function linkFlag(model: CreateGameModel, field: BooleanModelField | VirtualLinkFlag): boolean {
+  switch (field) {
+  case 'showOtherPlayersVP':
+    return model.showVP === 'all';
+  case 'hideAllVP':
+    return model.showVP === 'none';
+  default:
+    return model[field] === true;
+  }
+}
 
 export const NUMBER_FIELDS: ReadonlyArray<NumberModelField> = [
   'startingCorporations',

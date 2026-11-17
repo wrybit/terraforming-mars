@@ -2442,5 +2442,8 @@
   "Could not convert ${0}": "无法转换 ${0}",
   "${0} keeps some saves in the old format (see the server log)": "${0} 有部分存档仍为旧格式（见服务器日志）",
   "Exempt addresses": "豁免地址",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "以空格分隔的 IP 地址或主机名（如 DynDNS），不受游戏数量限制和最短输入间隔限制。主机名每 5 分钟重新解析一次。"
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "以空格分隔的 IP 地址或主机名（如 DynDNS），不受游戏数量限制和最短输入间隔限制。主机名每 5 分钟重新解析一次。",
+  "Own": "自己",
+  "hidden vp": "隐藏计分",
+  "Nobody sees victory points before the end of the game, not even their own.": "游戏结束前任何人都看不到分数，包括自己的。"
 }
