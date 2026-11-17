@@ -912,6 +912,16 @@ a.create-game-info-box-more {
     margin: 2px 0 4px 16px;
   }
 
+  // Inside an option row (victory points): as small as the switches next to it
+  &.create-game-segmented--compact {
+    flex: 0 0 auto;
+    padding: 2px;
+
+    button {
+      padding: 3px 10px;
+    }
+  }
+
   // Four segments (manual milestones from an import): single words must not stick out of their segment
   &.create-game-segmented--fit button {
     min-width: min-content;

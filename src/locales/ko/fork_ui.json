@@ -1711,5 +1711,8 @@
   "Could not convert ${0}": "${0}을(를) 변환할 수 없습니다",
   "${0} keeps some saves in the old format (see the server log)": "${0}의 일부 저장이 이전 형식으로 남아 있습니다(서버 로그 참조)",
   "Exempt addresses": "예외 주소",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "공백으로 구분한 IP 주소 또는 호스트 이름(예: DynDNS). 게임 수 제한과 최소 입력 간격이 적용되지 않습니다. 호스트 이름은 5분마다 다시 조회합니다."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "공백으로 구분한 IP 주소 또는 호스트 이름(예: DynDNS). 게임 수 제한과 최소 입력 간격이 적용되지 않습니다. 호스트 이름은 5분마다 다시 조회합니다.",
+  "Own": "본인",
+  "hidden vp": "승점 숨김",
+  "Nobody sees victory points before the end of the game, not even their own.": "게임이 끝날 때까지 아무도 승점을 볼 수 없습니다. 자신의 승점도 마찬가지입니다."
 }

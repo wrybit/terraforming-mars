@@ -153,6 +153,25 @@ describe('ApiCreateGame', () => {
     return {...config, players: [config.players[0], {...config.players[0], name: 'Robot 2', color: 'red', first: false}]};
   }
 
+  for (const [legacy, expected] of [[true, 'all'], [false, 'yours']] as const) {
+    it(`reads the boolean showOtherPlayersVP ${legacy} of a form loaded before showVP as ${expected}`, async () => {
+      const config: Record<string, unknown> = {...twoPlayerConfig(), showOtherPlayersVP: legacy};
+      delete config.showVP;
+      await postConfig(config);
+      expect(res.statusCode).eq(statusCode.ok);
+      const model = JSON.parse(res.content) as SimpleGameModel;
+      const game = await scaffolding.ctx.gameLoader.getGame(model.id);
+      expect(game!.gameOptions.showVP).eq(expected);
+    });
+  }
+
+  it('keeps showVP none', async () => {
+    await postConfig({...twoPlayerConfig(), showVP: 'none'});
+    const model = JSON.parse(res.content) as SimpleGameModel;
+    const game = await scaffolding.ctx.gameLoader.getGame(model.id);
+    expect(game!.gameOptions.showVP).eq('none');
+  });
+
   it('uses custom milestones and awards', async () => {
     await postConfig({...twoPlayerConfig(), randomMA: RandomMAOptionType.MANUAL, customMA});
     expect(res.statusCode).eq(statusCode.ok);

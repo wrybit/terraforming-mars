@@ -306,8 +306,7 @@ export class Server {
       globalParameterSteps: {},
     };
 
-    if (game.phase === Phase.END || game.isSoloMode() ||
-        game.gameOptions.showOtherPlayersVP === true || modelIsForThisPlayer) {
+    if (Server.isVictoryPointsVisible(game, modelIsForThisPlayer)) {
       model.victoryPointsBreakdown = player.getVictoryPoints();
       model.victoryPointsByGeneration = player.victoryPointsByGeneration;
       model.globalParameterSteps = player.globalParameterSteps;
@@ -317,6 +316,23 @@ export class Server {
     model.aiHand = aiHandOf(player, reader);
 
     return model;
+  }
+
+  /** Returns true when the player's victory points may be sent in this model. */
+  private static isVictoryPointsVisible(game: IGame, modelIsForThisPlayer: boolean): boolean {
+    if (game.phase === Phase.END) {
+      return true;
+    }
+    switch (game.gameOptions.showVP) {
+    case 'all':
+      return true;
+    case 'none':
+      return false;
+    case 'yours':
+    default:
+      // Fork: anything unexpected behaves like the old default (own points only)
+      return modelIsForThisPlayer || game.isSoloMode();
+    }
   }
 
   private static getResourceProtections(player: IPlayer): Record<Resource, Protection> {
@@ -461,7 +477,7 @@ export class Server {
       ceosDraftVariant: options.ceosDraftVariant,
       politicalAgendasExtension: options.politicalAgendasExtension,
       removeNegativeGlobalEvents: options.removeNegativeGlobalEventsOption,
-      showOtherPlayersVP: options.showOtherPlayersVP,
+      showVP: options.showVP,
       showTimers: options.showTimers,
       aiAnalysis: options.aiAnalysis,
       shuffleMapOption: options.shuffleMapOption,
