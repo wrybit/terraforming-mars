@@ -166,7 +166,7 @@ describe('ApiCreateGame', () => {
     await postConfig({...twoPlayerConfig(), randomMA: RandomMAOptionType.MANUAL, customMA: {...customMA, awards: ['Banker']}});
     // Fork: the route checks customMA up front, so the create form gets a 400 with the reason
     expect(res.statusCode).eq(statusCode.badRequest);
-    expect(res.content).contains('customMA must have 5 awards');
+    expect(res.content).contains('You must have between 3 and 8 custom awards');
   });
 
   it('rejects custom milestones and awards from missing expansions', async () => {
