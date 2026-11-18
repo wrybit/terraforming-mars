@@ -274,7 +274,7 @@ export class ApiCreateGame extends Handler {
     }
 
     try {
-      validateCustomMA(gameOptions.customMA, gameOptions.randomMA, gameOptions.venusNextExtension);
+      validateCustomMA(gameOptions.customMA, gameOptions.randomMA);
       // Upstream (01398fd91) only checks this while building the game, which ends in a 500 here.
       // Checking it up front keeps the precise message as a 400 the create form can show.
       if (gameOptions.randomMA === RandomMAOptionType.MANUAL) {
