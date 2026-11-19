@@ -24,7 +24,7 @@ export class LobbySubPage extends Handler {
   }
 
   public override get(req: Request, res: Response, _ctx: Context): Promise<void> {
-    const html = ServeAsset.INSTANCE.renderAppPage(fs.readFileSync('assets/index.html'), this.base, publicOrigin(req));
+    const html = ServeAsset.INSTANCE.renderAppPage(fs.readFileSync('build/index.html'), this.base, publicOrigin(req));
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'no-cache');
     res.end(html);

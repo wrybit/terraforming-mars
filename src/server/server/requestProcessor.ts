@@ -201,8 +201,6 @@ const handlers: Map<string, IHandler> = new Map(
     [paths.API_LOBBY_PUSH, ApiLobbyPush.INSTANCE],
     [paths.API_ADMIN_CHAT_WORDS, ApiAdminChatWords.INSTANCE],
     [paths.API_LOGOUT, ApiLogout.INSTANCE],
-    ['main.js', ServeAsset.INSTANCE],
-    ['vendors.js', ServeAsset.INSTANCE],
     // Service worker (client/sw.ts): push messages of the lobby, notification fallback of the game
     ['sw.js', ServeAsset.INSTANCE],
     [paths.AUTH_DISCORD_CALLBACK, DiscordAuth.INSTANCE],
@@ -214,7 +212,6 @@ const handlers: Map<string, IHandler> = new Map(
     [paths.RESET, Reset.INSTANCE],
     [paths.SPECTATOR, ServeApp.INSTANCE],
     [paths.STATS, ServeApp.INSTANCE],
-    ['styles.css', ServeAsset.INSTANCE],
     ['sw.js', ServeAsset.INSTANCE],
     [paths.THE_END, ServeApp.INSTANCE],
     [paths.REPLAY, ServeApp.INSTANCE],
@@ -249,7 +246,24 @@ function getHandler(pathname: string): IHandler | undefined {
   if (pathname === LOBBY_CREATE_PATH || pathname === LOBBY_CREATE_PATH + '/') {
     return LobbySubPage.CREATE;
   }
+  // Hashed Vite entry and component stylesheet (build/index.html points at them).
+  if (/^main-[A-Za-z0-9_-]+\.js$/.test(pathname)) {
+    return ServeAsset.INSTANCE;
+  }
+  if (/^client-[A-Za-z0-9_-]+\.css$/.test(pathname)) {
+    return ServeAsset.INSTANCE;
+  }
   return undefined;
+}
+
+// Metrics labels must survive a deploy: strip the Vite content hash from build files.
+// assets/ stays aggregated as before; chunks keep their logical name.
+export function metricsPathOf(pathname: string): string {
+  if (pathname.startsWith('assets/')) {
+    return 'assets/';
+  }
+  // Remove the hash part from the name, eg: main-A1b2C3d4.js => main.js
+  return pathname.replace(/-[A-Za-z0-9_-]{8}(?=\.(?:js|css)(?:\.map)?$)/, '');
 }
 
 function getAuthenticatedUser(req: Request): { user: DiscordUser | undefined; sessionid: SessionId | undefined } {
@@ -300,9 +314,7 @@ export async function processRequest(req: Request, res: Response): Promise<void>
     }
     const handler = getHandler(pathname);
     if (handler !== undefined) {
-      // No need to report every asset. Summarize.
-      // Summarized: every invented "chunks/…" path would otherwise be a new metrics series kept forever
-      metricsPathname = pathname.startsWith('assets/') ? 'assets/' : pathname.startsWith('chunks/') ? 'chunks/' : pathname;
+      metricsPathname = metricsPathOf(pathname);
       const {user, sessionid} = getAuthenticatedUser(req);
       const ctx: Context = {
         url: url,
