@@ -35,6 +35,7 @@ import {logGameLifecycle} from '../logs/gameLifecycleLog';
 
 import {isObject} from '@/common/utils/utils';
 import {isShowVP, showVPFromLegacy} from '@/common/game/ShowVP';
+import {StrongRandom} from '@/common/utils/Random';
 
 function parseQuotaConfig(struct: unknown): QuotaConfig {
   if (!isObject(struct)) {
@@ -291,9 +292,8 @@ export class ApiCreateGame extends Handler {
       const serialized = await Database.getInstance().getGameVersion(gameOptions.clonedGamedId, 0);
       game = Cloner.clone(gameId, spectatorId, players, firstPlayerIdx, serialized);
     } else {
-      const seed = Math.random();
       const name = typeof gameReq.name === 'string' ? gameReq.name.trim().slice(0, GAME_NAME_MAX_LENGTH) : undefined;
-      game = startGame(players, () => Game.newInstance(gameId, players, players[firstPlayerIdx], spectatorId, gameOptions, seed, boardRng, name));
+      game = startGame(players, () => Game.newInstance(gameId, players, players[firstPlayerIdx], spectatorId, gameOptions, StrongRandom.newInstance(), boardRng, name));
     }
     // a cloned game cannot be mirrored by the Rust AI (its setup lies in the past): TS AI
     if (gameOptions.clonedGamedId !== undefined && !gameOptions.clonedGamedId.startsWith('#')) {
