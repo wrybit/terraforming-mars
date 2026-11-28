@@ -1601,5 +1601,9 @@
   "max. ${0}": "макс. ${0}",
   "protected": "захищено",
   "Reduced effects on phones": "Спрощені ефекти на телефоні",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Плавніше на старих телефонах: без матового скла, великих тіней і анімацій."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Плавніше на старих телефонах: без матового скла, великих тіней і анімацій.",
+  "Goals": "Цілі",
+  "Goals of this game": "Цілі цієї партії",
+  "Fits your starting cards:": "Підходять стартові карти:",
+  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}"
 }

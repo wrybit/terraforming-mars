@@ -40,6 +40,9 @@
             <!-- Game end: message above Mars, then automatically to the results page -->
             <GameOverNotice v-if="game.phase === 'end'" :participantId="playerView.id" />
           </div>
+          <!-- Start phase: milestones and awards below Mars instead of the log (on phones a step of the selection) -->
+          <SetupGoals v-if="isSetupPhase && game.milestones.length + game.awards.length > 0" class="player-home-columns__goals"
+            :milestones="game.milestones" :awards="game.awards" :cards="startingCards" />
           <!-- Height of the Mars card, the log below gets the rest (only in the fixed layout) -->
           <RowResizeHandle v-if="!isSetupPhase" kind="mars" />
 
@@ -113,6 +116,8 @@ import Sidebar from '@/client/components/Sidebar.vue';
 import Card from '@/client/components/card/Card.vue';
 import LogPanel from '@/client/components/logpanel/LogPanel.vue';
 import GameBoardView from '@/client/components/GameBoardView.vue';
+import SetupGoals from '@/client/components/setupGoals/SetupGoals.vue';
+import {CardModel} from '@/common/models/CardModel';
 import PlayerSetupView from '@/client/components/PlayerSetupView.vue';
 import HomeColumns from '@/client/components/HomeColumns.vue';
 import RowResizeHandle from '@/client/components/RowResizeHandle.vue';
@@ -180,6 +185,10 @@ export default defineComponent({
       return setupBoardCollapsed.value;
     },
     // Start phase: no card played yet (corporation, preludes, starting cards are being chosen)
+    // Dealt starting cards: the goals' detail cards name those that count towards a goal
+    startingCards(): Array<CardModel> {
+      return [...this.playerView.dealtCorporationCards, ...this.playerView.dealtPreludeCards, ...this.playerView.dealtProjectCards];
+    },
     isSetupPhase(): boolean {
       return this.thisPlayer.tableau.length === 0;
     },
@@ -228,6 +237,7 @@ export default defineComponent({
     WaitingForPlayersTab,
     TopBar,
     GameBoardView,
+    SetupGoals,
     HomeColumns,
     RowResizeHandle,
     PlayerSetupView,

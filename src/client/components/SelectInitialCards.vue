@@ -9,33 +9,48 @@
          selected/required (green once done). -->
     <div class="setup-columns">
       <!-- Keyboard: digits choose in one column at a time (hotkeyItems.ts) – the first unfinished one, or the one clicked last -->
-      <section v-for="section in sections" :key="section.key" :class="['setup-column', 'setup-column--' + section.key]"
-        data-hotkey-group :data-hotkey-group-active="section.key === hotkeySection ? 'true' : 'false'"
-        @pointerdown="chosenHotkeySection = section.key">
-        <header class="setup-column-head">
-          <div class="setup-column-title-row">
-            <h2 class="setup-column-title">{{ $t(shortTabLabel(section.title)) }}</h2>
-            <span :class="['setup-column-count', {'setup-column-count--done': section.done}]">{{ section.badge }}</span>
+      <template v-for="section in sections" :key="section.key">
+        <!-- Phones only (desktop: panel below Mars, PlayerHome.vue): the goals as their own step, before buying cards -->
+        <section v-if="section.key === 'projects' && hasGoals" class="setup-column setup-column--goals">
+          <header class="setup-column-head">
+            <div class="setup-column-title-row">
+              <h2 class="setup-column-title" v-i18n>Goals</h2>
+              <span class="setup-column-count setup-column-count--done"></span>
+            </div>
+            <div class="setup-column-subtitle" v-i18n>Goals of this game</div>
+          </header>
+          <div class="setup-column-body">
+            <SetupGoals :milestones="playerView.game.milestones" :awards="playerView.game.awards" :cards="startingCards" layout="list" />
           </div>
-          <div class="setup-column-subtitle">{{ $t(section.title) }}</div>
-        </header>
-        <div class="setup-column-body">
-          <template v-if="section.key === 'corporation'">
-            <SelectCard :playerView="playerView" :playerinput="corpCardOption" :showtitle="false" :onsave="noop" @cardschanged="corporationChanged" />
-            <div v-if="playerCanChooseAridor" class="player_home_colony_cont">
-              <div v-i18n>These are the colony tiles Aridor may choose from:</div>
-              <div class="discarded-colonies-for-aridor">
-                <div class="player_home_colony small_colony" v-for="colonyName in playerView.game.discardedColonies" :key="colonyName">
-                  <Colony :colony="getColony(colonyName)" :active="getColony(colonyName).isActive" />
+        </section>
+        <section :class="['setup-column', 'setup-column--' + section.key]"
+          data-hotkey-group :data-hotkey-group-active="section.key === hotkeySection ? 'true' : 'false'"
+          @pointerdown="chosenHotkeySection = section.key">
+          <header class="setup-column-head">
+            <div class="setup-column-title-row">
+              <h2 class="setup-column-title">{{ $t(shortTabLabel(section.title)) }}</h2>
+              <span :class="['setup-column-count', {'setup-column-count--done': section.done}]">{{ section.badge }}</span>
+            </div>
+            <div class="setup-column-subtitle">{{ $t(section.title) }}</div>
+          </header>
+          <div class="setup-column-body">
+            <template v-if="section.key === 'corporation'">
+              <SelectCard :playerView="playerView" :playerinput="corpCardOption" :showtitle="false" :onsave="noop" @cardschanged="corporationChanged" />
+              <div v-if="playerCanChooseAridor" class="player_home_colony_cont">
+                <div v-i18n>These are the colony tiles Aridor may choose from:</div>
+                <div class="discarded-colonies-for-aridor">
+                  <div class="player_home_colony small_colony" v-for="colonyName in playerView.game.discardedColonies" :key="colonyName">
+                    <Colony :colony="getColony(colonyName)" :active="getColony(colonyName).isActive" />
+                  </div>
                 </div>
               </div>
-            </div>
-          </template>
-          <SelectCard v-else-if="section.key === 'prelude'" :playerView="playerView" :playerinput="preludeCardOption" :onsave="noop" :showtitle="false" @cardschanged="preludesChanged" />
-          <SelectCard v-else-if="section.key === 'ceo'" :playerView="playerView" :playerinput="ceoCardOption" :onsave="noop" :showtitle="false" @cardschanged="ceosChanged" />
-          <SelectCard v-else :playerView="playerView" :playerinput="projectCardOption" :onsave="noop" :showtitle="false" :selectAllAllowed="true" @cardschanged="cardsChanged" />
-        </div>
-      </section>
+            </template>
+            <SelectCard v-else-if="section.key === 'prelude'" :playerView="playerView" :playerinput="preludeCardOption" :onsave="noop" :showtitle="false" @cardschanged="preludesChanged" />
+            <SelectCard v-else-if="section.key === 'ceo'" :playerView="playerView" :playerinput="ceoCardOption" :onsave="noop" :showtitle="false" @cardschanged="ceosChanged" />
+            <SelectCard v-else :playerView="playerView" :playerinput="projectCardOption" :onsave="noop" :showtitle="false" :selectAllAllowed="true" @cardschanged="cardsChanged" />
+          </div>
+        </section>
+      </template>
     </div>
 
     <!-- Balance (starting M€, preludes, purchase, status) and "Start" apply to the whole selection: as a bar below the
@@ -80,6 +95,8 @@ import {ColonyModel, simpleColonyModel} from '@/common/models/ColonyModel';
 import * as titles from '@/common/inputs/SelectInitialCards';
 import {sum} from '@/common/utils/utils';
 import {shortTabLabel} from '@/client/components/orOptionsShortLabels';
+import SetupGoals from '@/client/components/setupGoals/SetupGoals.vue';
+import {CardModel} from '@/common/models/CardModel';
 
 
 type DataModel = {
@@ -137,6 +154,7 @@ export default defineComponent({
     },
   },
   components: {
+    SetupGoals,
     AppButton,
     SelectCard,
     SetupSummary,
@@ -395,6 +413,16 @@ export default defineComponent({
     },
   },
   computed: {
+    // Milestones and awards to show as their own step on phones (none in solo games)
+    hasGoals(): boolean {
+      // Test fixtures pass a partial game without them
+      const game = this.playerView.game;
+      return (game.milestones ?? []).length + (game.awards ?? []).length > 0;
+    },
+    // All offered starting cards: the goals' detail cards name those that count towards a goal
+    startingCards(): Array<CardModel> {
+      return [...this.corpCardOption.cards, ...(this.hasPrelude ? this.preludeCardOption.cards : []), ...this.projectCardOption.cards];
+    },
     // Columns of the initial selection in game order; preludes and CEO only if the expansion is active
     hotkeySection(): InitialCardsSection | undefined {
       const sections = this.sections;

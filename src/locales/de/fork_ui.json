@@ -1202,5 +1202,9 @@
   "max. ${0}": "höchstens ${0}",
   "protected": "geschützt",
   "Reduced effects on phones": "Reduzierte Effekte am Handy",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Flüssiger auf älteren Handys: kein Milchglas, keine großen Schatten und Animationen."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Flüssiger auf älteren Handys: kein Milchglas, keine großen Schatten und Animationen.",
+  "Goals": "Ziele",
+  "Goals of this game": "Ziele dieser Partie",
+  "Fits your starting cards:": "Passt zu deinen Startkarten:",
+  "${0} M€ each, max. ${1}": "je ${0} M€, max. ${1}"
 }

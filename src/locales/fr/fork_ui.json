@@ -1493,5 +1493,9 @@
   "protected": "protégé",
   "Replay of game ${0} not possible: the game is not saved on this server.": "Rediffusion de la partie ${0} impossible : la partie n’est pas enregistrée sur ce serveur.",
   "Reduced effects on phones": "Effets réduits sur téléphone",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Plus fluide sur les anciens téléphones : sans verre dépoli, grandes ombres ni animations."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Plus fluide sur les anciens téléphones : sans verre dépoli, grandes ombres ni animations.",
+  "Goals": "Buts",
+  "Goals of this game": "Buts de cette partie",
+  "Fits your starting cards:": "Correspond à vos cartes de départ :",
+  "${0} M€ each, max. ${1}": "${0} M€ chacun, max. ${1}"
 }

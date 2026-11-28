@@ -2065,5 +2065,9 @@
   "protected": "beschermd",
   "Replay of game ${0} not possible: the game is not saved on this server.": "Herhaling van spel ${0} niet mogelijk: het spel is niet op deze server opgeslagen.",
   "Reduced effects on phones": "Minder effecten op de telefoon",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Soepeler op oudere telefoons: geen matglas, grote schaduwen of animaties."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Soepeler op oudere telefoons: geen matglas, grote schaduwen of animaties.",
+  "Goals": "Doelen",
+  "Goals of this game": "Doelen van dit spel",
+  "Fits your starting cards:": "Past bij je startkaarten:",
+  "${0} M€ each, max. ${1}": "${0} M€ per stuk, max. ${1}"
 }

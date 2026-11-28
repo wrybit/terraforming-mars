@@ -2315,5 +2315,9 @@
   "protected": "защищено",
   "Replay of game ${0} not possible: the game is not saved on this server.": "Повтор игры ${0} невозможен: игра не сохранена на этом сервере.",
   "Reduced effects on phones": "Упрощённые эффекты на телефоне",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Плавнее на старых телефонах: без матового стекла, больших теней и анимаций."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Плавнее на старых телефонах: без матового стекла, больших теней и анимаций.",
+  "Goals": "Цели",
+  "Goals of this game": "Цели этой партии",
+  "Fits your starting cards:": "Подходят ваши стартовые карты:",
+  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}"
 }

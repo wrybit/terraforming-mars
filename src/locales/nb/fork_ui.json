@@ -1807,5 +1807,9 @@
   "protected": "beskyttet",
   "Replay of game ${0} not possible: the game is not saved on this server.": "Reprise av spill ${0} er ikke mulig: spillet er ikke lagret på denne serveren.",
   "Reduced effects on phones": "Reduserte effekter på mobil",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Jevnere på eldre mobiler: uten frostet glass, store skygger og animasjoner."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Jevnere på eldre mobiler: uten frostet glass, store skygger og animasjoner.",
+  "Goals": "Mål",
+  "Goals of this game": "Mål i dette spillet",
+  "Fits your starting cards:": "Passer med startkortene dine:",
+  "${0} M€ each, max. ${1}": "${0} M€ hver, maks. ${1}"
 }
