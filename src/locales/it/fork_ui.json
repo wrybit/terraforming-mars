@@ -2702,5 +2702,9 @@
   "protected": "protetto",
   "Replay of game ${0} not possible: the game is not saved on this server.": "Replay della partita ${0} non possibile: la partita non è salvata su questo server.",
   "Reduced effects on phones": "Effetti ridotti sul telefono",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Più fluido sui telefoni meno recenti: niente vetro smerigliato, ombre grandi o animazioni."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Più fluido sui telefoni meno recenti: niente vetro smerigliato, ombre grandi o animazioni.",
+  "Goals": "Obiettivi",
+  "Goals of this game": "Obiettivi di questa partita",
+  "Fits your starting cards:": "Adatte tra le carte iniziali:",
+  "${0} M€ each, max. ${1}": "${0} M€ ciascuna, max. ${1}"
 }

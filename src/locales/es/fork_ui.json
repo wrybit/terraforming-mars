@@ -2719,5 +2719,9 @@
   "protected": "protegido",
   "Replay of game ${0} not possible: the game is not saved on this server.": "No se puede repetir la partida ${0}: la partida no está guardada en este servidor.",
   "Reduced effects on phones": "Efectos reducidos en el móvil",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Más fluido en móviles antiguos: sin vidrio esmerilado, sombras grandes ni animaciones."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Más fluido en móviles antiguos: sin vidrio esmerilado, sombras grandes ni animaciones.",
+  "Goals": "Metas",
+  "Goals of this game": "Metas de esta partida",
+  "Fits your starting cards:": "Encaja con tus cartas iniciales:",
+  "${0} M€ each, max. ${1}": "${0} M€ cada uno, máx. ${1}"
 }

@@ -2392,5 +2392,9 @@
   "protected": "защитено",
   "Replay of game ${0} not possible: the game is not saved on this server.": "Повторение на игра ${0} не е възможно: играта не е запазена на този сървър.",
   "Reduced effects on phones": "Намалени ефекти на телефона",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "По-плавно на по-стари телефони: без матово стъкло, големи сенки и анимации."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "По-плавно на по-стари телефони: без матово стъкло, големи сенки и анимации.",
+  "Goals": "Цели",
+  "Goals of this game": "Цели на тази игра",
+  "Fits your starting cards:": "Подходящи начални карти:",
+  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}"
 }
