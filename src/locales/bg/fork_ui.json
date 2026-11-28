@@ -2392,5 +2392,9 @@
   "max. ${0}": "макс. ${0}",
   "protected": "защитено",
   "Reduced effects on phones": "Намалени ефекти на телефона",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "По-плавно на по-стари телефони: без матово стъкло, големи сенки и анимации."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "По-плавно на по-стари телефони: без матово стъкло, големи сенки и анимации.",
+  "Goals": "Цели",
+  "Goals of this game": "Цели на тази игра",
+  "Fits your starting cards:": "Подходящи начални карти:",
+  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}"
 }

@@ -2240,5 +2240,9 @@
   "max. ${0}": "maks. ${0}",
   "protected": "chronione",
   "Reduced effects on phones": "Ograniczone efekty na telefonie",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Płynniej na starszych telefonach: bez matowego szkła, dużych cieni i animacji."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Płynniej na starszych telefonach: bez matowego szkła, dużych cieni i animacji.",
+  "Goals": "Cele",
+  "Goals of this game": "Cele tej rozgrywki",
+  "Fits your starting cards:": "Pasujące karty startowe:",
+  "${0} M€ each, max. ${1}": "po ${0} M€, maks. ${1}"
 }

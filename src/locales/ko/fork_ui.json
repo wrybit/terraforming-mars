@@ -1696,5 +1696,9 @@
   "max. ${0}": "최대 ${0}",
   "protected": "보호됨",
   "Reduced effects on phones": "휴대폰에서 효과 줄이기",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "오래된 휴대폰에서 더 부드럽게: 반투명 유리, 큰 그림자, 애니메이션 없음."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "오래된 휴대폰에서 더 부드럽게: 반투명 유리, 큰 그림자, 애니메이션 없음.",
+  "Goals": "목표",
+  "Goals of this game": "이번 게임의 목표",
+  "Fits your starting cards:": "맞는 시작 카드:",
+  "${0} M€ each, max. ${1}": "각 ${0} M€, 최대 ${1}개"
 }
