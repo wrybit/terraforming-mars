@@ -1626,5 +1626,9 @@
   "max. ${0}": "legfeljebb ${0}",
   "protected": "védett",
   "Reduced effects on phones": "Csökkentett effektek telefonon",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Gördülékenyebb régebbi telefonokon: nincs matt üveg, nagy árnyék és animáció."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Gördülékenyebb régebbi telefonokon: nincs matt üveg, nagy árnyék és animáció.",
+  "Goals": "Célok",
+  "Goals of this game": "A játszma céljai",
+  "Fits your starting cards:": "Illő kezdőkártyák:",
+  "${0} M€ each, max. ${1}": "egyenként ${0} M€, max. ${1}"
 }

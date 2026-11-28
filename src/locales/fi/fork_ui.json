@@ -1442,5 +1442,9 @@
   "max. ${0}": "enint. ${0}",
   "protected": "suojattu",
   "Reduced effects on phones": "Kevennetyt tehosteet puhelimessa",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Sujuvampi vanhemmissa puhelimissa: ei huurrelasia, suuria varjoja eikä animaatioita."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Sujuvampi vanhemmissa puhelimissa: ei huurrelasia, suuria varjoja eikä animaatioita.",
+  "Goals": "Tavoitteet",
+  "Goals of this game": "Tämän pelin tavoitteet",
+  "Fits your starting cards:": "Sopivat aloituskortit:",
+  "${0} M€ each, max. ${1}": "${0} M€ kpl, enint. ${1}"
 }

@@ -2428,5 +2428,9 @@
   "max. ${0}": "最多 ${0}",
   "protected": "受保护",
   "Reduced effects on phones": "手机上减少特效",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "在旧手机上更流畅：没有毛玻璃、大阴影和动画。"
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "在旧手机上更流畅：没有毛玻璃、大阴影和动画。",
+  "Goals": "目标",
+  "Goals of this game": "本局目标",
+  "Fits your starting cards:": "符合的起始卡牌：",
+  "${0} M€ each, max. ${1}": "每个${0} M€，最多${1}个"
 }

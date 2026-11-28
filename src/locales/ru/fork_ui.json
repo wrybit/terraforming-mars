@@ -2315,5 +2315,9 @@
   "max. ${0}": "макс. ${0}",
   "protected": "защищено",
   "Reduced effects on phones": "Упрощённые эффекты на телефоне",
-  "Smoother on older phones: no frosted glass, large shadows or animations.": "Плавнее на старых телефонах: без матового стекла, больших теней и анимаций."
+  "Smoother on older phones: no frosted glass, large shadows or animations.": "Плавнее на старых телефонах: без матового стекла, больших теней и анимаций.",
+  "Goals": "Цели",
+  "Goals of this game": "Цели этой партии",
+  "Fits your starting cards:": "Подходят ваши стартовые карты:",
+  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}"
 }
