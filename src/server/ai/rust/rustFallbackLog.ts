@@ -4,9 +4,10 @@ import {RustFallback, RustFallbackSummary} from '../../../common/admin/RustFallb
 import {RUST_BOT_EVENTS} from './rustBotPaths';
 import {PlayerInput} from '../../PlayerInput';
 
-const DAY_MILLISECONDS = 24 * 60 * 60 * 1000;
-// Older entries only fill the file: the dashboard looks at one day
-const KEEP_MILLISECONDS = 7 * DAY_MILLISECONDS;
+const HOUR_MILLISECONDS = 60 * 60 * 1000;
+const DAY_MILLISECONDS = 24 * HOUR_MILLISECONDS;
+// Ältere Einträge sind erledigt und würden die Tabelle nur mit alten Fällen füllen
+const KEEP_MILLISECONDS = 60 * HOUR_MILLISECONDS;
 const RECENT_COUNT = 10;
 
 /**
@@ -23,30 +24,42 @@ export class RustFallbackLog {
   public record(entry: Omit<RustFallback, 'timeMs'>): void {
     const full: RustFallback = {timeMs: this.clock(), ...entry};
     console.warn(`Rust AI fallback in game ${full.gameId}, generation ${full.generation}, ${full.decision}: ${full.reason}; the TypeScript AI decides`);
-    const entries = this.read();
-    entries.push(full);
-    const kept = entries.filter((stored) => full.timeMs - stored.timeMs <= KEEP_MILLISECONDS);
-    this.entries = kept;
-    try {
-      fs.mkdirSync(path.dirname(this.file), {recursive: true});
-      if (kept.length === entries.length) {
-        fs.appendFileSync(this.file, JSON.stringify(full) + '\n');
-      } else {
-        fs.writeFileSync(this.file, kept.map((stored) => JSON.stringify(stored)).join('\n') + '\n');
-      }
-    } catch (error) {
-      console.warn(`Rust AI fallbacks cannot be written to ${this.file}: ${(error as Error).message}`);
-    }
+    this.removeExpired(full.timeMs);
+    this.read().push(full);
+    this.write(() => fs.appendFileSync(this.file, JSON.stringify(full) + '\n'));
   }
 
   /** Count of the last 24 hours and the newest entries. */
   public summary(): RustFallbackSummary {
     const now = this.clock();
+    // Auch ohne neuen Fallback aufräumen, sonst blieben alte Fälle ewig in der Tabelle
+    this.removeExpired(now);
     const entries = this.read();
     return {
       last24h: entries.filter((entry) => now - entry.timeMs <= DAY_MILLISECONDS).length,
       recent: entries.slice(-RECENT_COUNT).reverse(),
     };
+  }
+
+  /** Drops entries older than the keep time, from memory and from the file. */
+  private removeExpired(now: number): void {
+    const entries = this.read();
+    const kept = entries.filter((stored) => now - stored.timeMs <= KEEP_MILLISECONDS);
+    if (kept.length === entries.length) {
+      return;
+    }
+    this.entries = kept;
+    this.write(() => fs.writeFileSync(this.file, kept.map((stored) => JSON.stringify(stored) + '\n').join('')));
+  }
+
+  /** Runs one file write; a failed write only costs the record, never the game. */
+  private write(action: () => void): void {
+    try {
+      fs.mkdirSync(path.dirname(this.file), {recursive: true});
+      action();
+    } catch (error) {
+      console.warn(`Rust AI fallbacks cannot be written to ${this.file}: ${(error as Error).message}`);
+    }
   }
 
   private read(): Array<RustFallback> {
