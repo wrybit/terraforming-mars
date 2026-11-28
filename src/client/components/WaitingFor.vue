@@ -47,7 +47,7 @@ import {paths} from '@/common/app/paths';
 import {statusCode} from '@/common/http/statusCode';
 import {isPlayerId} from '@/common/Types';
 import {InputResponse} from '@/common/inputs/InputResponse';
-import {INVALID_REQUEST_ID, INVALID_RUN_ID, SERVER_UPDATING, AppErrorResponse} from '@/common/app/AppErrorId';
+import {INVALID_REQUEST_ID, SERVER_UPDATING, AppErrorResponse} from '@/common/app/AppErrorId';
 import {markServerUpdating} from '@/client/utils/serverStatus';
 import {Color} from '@/common/Color';
 import {gameDocumentTitle, TitleView, turnTitleState} from '../utils/documentTitle';
@@ -195,7 +195,7 @@ export default defineComponent({
         {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({runId: this.playerView.runId, requestId: this.requestId, ...out}),
+          body: JSON.stringify({requestId: this.requestId, ...out}),
         });
     },
     cancelAction() {
@@ -232,10 +232,10 @@ export default defineComponent({
               markServerUpdating();
               return;
             }
-            if (resp.id === INVALID_RUN_ID || resp.id === INVALID_REQUEST_ID) {
+            if (resp.id === INVALID_REQUEST_ID) {
               cb = () => setTimeout(() => window.location.reload(), 100);
             }
-            showAlert(resp.id === INVALID_RUN_ID ? 'Server restarted' : 'Move not possible', resp.message, cb);
+            showAlert('Move not possible', resp.message, cb);
           } else {
             await this.showRequestFailure('The move was not sent.', await failureFromResponse(response));
           }
