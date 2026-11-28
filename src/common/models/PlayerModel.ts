@@ -21,7 +21,6 @@ export interface ViewModel {
   id: ParticipantId;
   color: Color;
   thisPlayer: PublicPlayerModel | undefined;
-  runId: string;
 }
 
 /** Hand of an AI player in an analysis game; `hidden` while the reader still buys his own cards. */

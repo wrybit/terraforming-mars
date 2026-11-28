@@ -212,6 +212,24 @@ describe('PlayerInput', () => {
     expect(player.getWaitingFor()).eq(waitingFor);
   });
 
+  it('ignores the run id of a page loaded before it was dropped', async () => {
+    const player = TestPlayer.BLUE.newPlayer({beginner: true});
+    scaffolding.url = `/player/input?id=${player.id}`;
+    const game = Game.newInstance('gameid', [player], player, 'spectatorid');
+    await scaffolding.ctx.gameLoader.add(game);
+    const powerPlant: OrOptionsResponse = {type: 'or', index: 1, response: {type: 'projectCard', card: CardName.POWER_PLANT_STANDARD_PROJECT, payment: Payment.of({megacredits: 11})}};
+
+    const post = scaffolding.post(PlayerInput.INSTANCE, res);
+    const emit = Promise.resolve().then(() => {
+      scaffolding.req.emitString(JSON.stringify({runId: 'r-old', requestId: player.requestId, ...powerPlant}));
+      scaffolding.req.emitter.emit('end');
+    });
+    await Promise.all(([emit, post]));
+
+    expect(res.statusCode).eq(statusCode.ok);
+    expect(player.production.energy).eq(1);
+  });
+
   describe('response interval', () => {
     let clock: FakeClock;
     let player: TestPlayer;

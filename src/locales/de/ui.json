@@ -1485,7 +1485,6 @@
   "The move was not sent.": "Der Zug wurde nicht gesendet.",
   "The moves of the other players could not be fetched.": "Die Züge der anderen Spieler konnten nicht abgerufen werden.",
   "Connection problem": "Verbindungsproblem",
-  "Server restarted": "Server neu gestartet",
   "Move not possible": "Zug nicht möglich",
   "Login status could not be loaded": "Anmeldestatus konnte nicht geladen werden",
   "Selection incomplete": "Auswahl unvollständig",

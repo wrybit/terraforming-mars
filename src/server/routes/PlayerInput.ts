@@ -10,11 +10,10 @@ import {UndoActionOption} from '../inputs/UndoActionOption';
 import {InputResponse} from '../../common/inputs/InputResponse';
 import {Request} from '../Request';
 import {Response} from '../Response';
-import {runId} from '../utils/server-ids';
 import {AppError} from '../server/AppError';
 import {InputError} from '../inputs/InputError';
 import {isIProjectCard} from '../cards/IProjectCard';
-import {INVALID_REQUEST_ID, INVALID_RUN_ID, RESPONDING_TOO_QUICKLY, SERVER_UPDATING} from '../../common/app/AppErrorId';
+import {INVALID_REQUEST_ID, RESPONDING_TOO_QUICKLY, SERVER_UPDATING} from '../../common/app/AppErrorId';
 import {isServerUpdating} from '../server/serverUpdate';
 import {RouteError} from './RouteError';
 import {readBody} from './readBody';
@@ -123,7 +122,6 @@ export class PlayerInput extends Handler {
         throw new AppError(RESPONDING_TOO_QUICKLY, "You're responding a little too quickly.");
       }
       const entity = JSON.parse(body) as InputResponse;
-      validateRunId(entity);
       validateRequestId(player, entity);
 
       // Placed here because it fits in a temporally cohesive sense.
@@ -180,18 +178,8 @@ export class PlayerInput extends Handler {
   }
 }
 // Fields the client sends next to the response itself; removed before the response is processed.
+// runId: sent by pages loaded before the run id was dropped (upstream 9dac22134); ignored.
 type SideChannel = {runId?: string, requestId?: string};
-
-function validateRunId(entity: InputResponse) {
-  const sidechannel = entity as unknown as SideChannel;
-  if (sidechannel.runId !== undefined && runId !== undefined) {
-    if (sidechannel.runId !== runId) {
-      throw new AppError(INVALID_RUN_ID, 'The server has restarted. Click OK to refresh this page.');
-    }
-  }
-  // Clearing this out to be compatible with the input response processors.
-  delete sidechannel.runId;
-}
 
 // Rejects a response sent for an input the player has since moved past, e.g. from a page
 // that never got the reply to its previous response. A response without a request id is
@@ -201,6 +189,7 @@ function validateRequestId(player: IPlayer, entity: InputResponse) {
   if (sidechannel.requestId !== player.requestId) {
     throw new AppError(INVALID_REQUEST_ID, 'This page is out of date. Click OK to refresh it.');
   }
-  // Clearing this out to be compatible with the input response processors.
+  // Clearing these out to be compatible with the input response processors.
   delete sidechannel.requestId;
+  delete sidechannel.runId;
 }
