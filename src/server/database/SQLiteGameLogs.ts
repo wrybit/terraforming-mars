@@ -78,21 +78,33 @@ export class SQLiteGameLogs {
     return game;
   }
 
-  /** Splits a save into the state stored in the row and the log stored once; writes the log. */
-  public store(gameId: GameId, serialized: SerializedGame): {stateJSON: string, logLength: number} {
+  /**
+   * Splits a save into the state stored in the row and the log stored once; writes the log.
+   *
+   * Only the newest save of a game (or one after an undo removed the newer ones) sets the game's log. An older save
+   * written again keeps the log as it is: it only refers to it when its own log is the start of it, otherwise the
+   * row keeps its whole game as before (`logLength` null).
+   */
+  public store(gameId: GameId, saveId: number, serialized: SerializedGame): {stateJSON: string, logLength: number | null} {
+    this.sizes?.byGame.delete(gameId);
     const {gameLog, ...state} = serialized;
-    let logLength = gameLog.length;
     const storedLength = this.storedLogLength(gameId);
     // A resident game whose log an idle sweep dropped (Cache.sweep) must never shorten the stored log
-    if (logLength === 0 && storedLength !== undefined) {
+    if (gameLog.length === 0 && storedLength !== undefined) {
       console.error(`SQLite: game ${gameId} saved with an empty log, the stored log is kept`);
-      logLength = this.storedLog(gameId)?.length ?? 0;
-    } else {
+      return {stateJSON: JSON.stringify(state), logLength: this.storedLog(gameId)?.length ?? 0};
+    }
+    const newest = this.db().prepare<[GameId], {save_id: number | null}>('SELECT MAX(save_id) AS save_id FROM games WHERE game_id = ?').get(gameId)?.save_id ?? null;
+    if (storedLength === undefined || newest === null || saveId >= newest) {
       this.db().prepare('INSERT INTO game_logs (game_id, log) VALUES (?, ?) ON CONFLICT (game_id) DO UPDATE SET log = excluded.log')
         .run(gameId, JSON.stringify(gameLog));
+      return {stateJSON: JSON.stringify(state), logLength: gameLog.length};
     }
-    this.sizes?.byGame.delete(gameId);
-    return {stateJSON: JSON.stringify(state), logLength};
+    const stored = (this.storedLog(gameId) ?? []).map((entry) => JSON.stringify(entry));
+    if (gameLog.length <= stored.length && gameLog.every((entry, index) => JSON.stringify(entry) === stored[index])) {
+      return {stateJSON: JSON.stringify(state), logLength: gameLog.length};
+    }
+    return {stateJSON: JSON.stringify(serialized), logLength: null};
   }
 
   public delete(gameId: GameId): void {
@@ -132,12 +144,16 @@ export class SQLiteGameLogs {
   public async compactGame(gameId: GameId): Promise<AdminGameStorage | undefined> {
     const saveIds = this.db().prepare<[GameId], {save_id: number}>('SELECT save_id FROM games WHERE game_id = ? AND log_length IS NULL ORDER BY save_id')
       .all(gameId).map((row) => row.save_id);
-    if (saveIds.length > 0 && this.storedLogLength(gameId) === undefined) {
-      // The newest save carries the log every older save starts with
-      const newest = this.db().prepare<[GameId], StoredSave>('SELECT game, log_length FROM games WHERE game_id = ? ORDER BY save_id DESC LIMIT 1').get(gameId);
-      if (newest !== undefined) {
-        this.db().prepare('INSERT INTO game_logs (game_id, log) VALUES (?, ?) ON CONFLICT (game_id) DO NOTHING')
-          .run(gameId, JSON.stringify(this.compose(gameId, newest).gameLog));
+    // The newest save carries the log every older save starts with. When it is still an old one, its log becomes the
+    // game's log, as long as the stored log is its start (so saves already converted keep theirs); this also mends a
+    // log an older save written again shortened before that could not happen any more (SQLiteGameLogs.store).
+    const newest = this.db().prepare<[GameId], StoredSave>('SELECT game, log_length FROM games WHERE game_id = ? ORDER BY save_id DESC LIMIT 1').get(gameId);
+    if (saveIds.length > 0 && newest !== undefined && newest.log_length === null) {
+      const newestLog: Array<unknown> = JSON.parse(newest.game).gameLog ?? [];
+      const stored = this.storedLog(gameId);
+      if (stored === undefined || (stored.length <= newestLog.length && stored.every((entry, index) => JSON.stringify(entry) === JSON.stringify(newestLog[index])))) {
+        this.db().prepare('INSERT INTO game_logs (game_id, log) VALUES (?, ?) ON CONFLICT (game_id) DO UPDATE SET log = excluded.log')
+          .run(gameId, JSON.stringify(newestLog));
       }
     }
     let failures = 0;
