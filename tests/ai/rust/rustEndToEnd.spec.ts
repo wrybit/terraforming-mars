@@ -17,7 +17,7 @@ import {startGame} from '../../../src/server/ai/rust/startRustGame';
 import {RustMirror} from '../../../src/server/ai/rust/RustMirror';
 import {RustBotProcess} from '../../../src/server/ai/rust/RustBotProcess';
 import {RustFallbackLog} from '../../../src/server/ai/rust/rustFallbackLog';
-import {rustOptionsText} from '../../../src/server/ai/rust/rustSetup';
+import {banRustUnknownCards, rustOptionsText} from '../../../src/server/ai/rust/rustSetup';
 import {randomResponse} from '../../../src/server/ai/randomResponse';
 import {GameLoader} from '../../../src/server/database/GameLoader';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
@@ -53,6 +53,8 @@ let gameCount = 0;
 /** Creates the game exactly like ApiCreateGame does (decision, Rust setup check, startGame). */
 function create(config: NewGameConfig, board: BoardName): IGame {
   const options = ApiCreateGame.gameOptions(config, board);
+  // like ApiCreateGame: cards the Rust catalog lacks leave the piles of games with AI seats
+  banRustUnknownCards(options);
   const mirror = rustOptionsText(options, config.players.length);
   if ('unsupported' in mirror) {
     throw new Error(`server refuses the AI: ${mirror.unsupported}`);
