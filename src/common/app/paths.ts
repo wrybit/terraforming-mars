@@ -8,6 +8,7 @@ export const paths = {
   ADMIN_AI: 'admin-ai',
   API_ADMIN_CHAT_WORDS: 'api/admin/chat-words',
   API_ADMIN_DASHBOARD: 'api/admin/dashboard',
+  API_ADMIN_COMPACT_GAME: 'api/admin/compact-game',
   API_ADMIN_DELETE_GAME: 'api/admin/delete-game',
   API_ADMIN_GAMES: 'api/admin/games',
   API_ADMIN_IMPORT_GAME: 'api/admin/import-game',
