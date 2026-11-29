@@ -31,6 +31,14 @@ function syncClasses(target: HTMLElement): void {
 }
 
 let started = false;
+let stopSync: (() => void) | undefined;
+
+/** for testing: lets the next `startPreferenceClasses` follow a new `PreferencesManager.INSTANCE`. */
+export function stopPreferenceClassesForTest(): void {
+  stopSync?.();
+  stopSync = undefined;
+  started = false;
+}
 
 /* Called once by the app: keeps the classes in sync and watches for a slow phone. */
 export function startPreferenceClasses(): void {
@@ -38,7 +46,7 @@ export function startPreferenceClasses(): void {
     return;
   }
   started = true;
-  watchEffect(() => syncClasses(document.body));
+  stopSync = watchEffect(() => syncClasses(document.body));
   // Slow phone detected while scrolling: reduced effects, unless the person chose otherwise in the settings
   const manager = PreferencesManager.INSTANCE;
   watchForSlowFrames(
