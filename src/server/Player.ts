@@ -56,6 +56,7 @@ import {PathfindersExpansion} from './pathfinders/PathfindersExpansion';
 import {ColoniesHandler} from './colonies/ColoniesHandler';
 import {MonsInsurance} from './cards/promo/MonsInsurance';
 import {HeadStart} from './cards/promo/HeadStart';
+import {InputError} from './inputs/InputError';
 import {InputResponse} from '../common/inputs/InputResponse';
 import {Tags} from './player/Tags';
 import {Colonies} from './player/Colonies';
@@ -90,6 +91,8 @@ import {SelectStandardProjectToPlay} from './inputs/SelectStandardProjectToPlay'
 import {Turmoil} from './turmoil/Turmoil';
 
 const THROW_STATE_ERRORS = Boolean(process.env.THROW_STATE_ERRORS);
+// Answer to an action chosen from a menu that its stock no longer covers; the menu stays open
+const ACTION_NO_LONGER_POSSIBLE = 'This action is no longer possible. Choose another one.';
 const DEFAULT_GLOBAL_PARAMETER_STEPS = {
   [GlobalParameter.OCEANS]: 0,
   [GlobalParameter.OXYGEN]: 0,
@@ -1032,6 +1035,10 @@ export class Player implements IPlayer {
       cards,
       {selectBlueCardAction: true})
       .andThen(([card]) => {
+        // The menu can be older than the stock (e.g. heat spent meanwhile): refused before anything happens
+        if (!card.canAct(this)) {
+          throw new InputError(ACTION_NO_LONGER_POSSIBLE);
+        }
         this.game.log('${0} used ${1} action', (b) => b.player(this).card(card));
         this.inCardContext(card.name, () => this.defer(card.action(this)));
         this.actionsThisGeneration.add(card.name);
@@ -1687,6 +1694,9 @@ export class Player implements IPlayer {
       const convertHeat = new ConvertHeat();
       if (convertHeat.canAct(this)) {
         const option = new SelectOption('Convert 8 heat into temperature', 'Convert heat').andThen(() => {
+          if (!convertHeat.canAct(this)) {
+            throw new InputError(ACTION_NO_LONGER_POSSIBLE);
+          }
           return convertHeat.action(this);
         });
         if (convertHeat.warnings.size > 0) {

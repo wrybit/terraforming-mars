@@ -2067,5 +2067,6 @@
   "Goals": "Doelen",
   "Goals of this game": "Doelen van dit spel",
   "Fits your starting cards:": "Past bij je startkaarten:",
-  "${0} M€ each, max. ${1}": "${0} M€ per stuk, max. ${1}"
+  "${0} M€ each, max. ${1}": "${0} M€ per stuk, max. ${1}",
+  "This action is no longer possible. Choose another one.": "Deze actie is niet meer mogelijk. Kies een andere."
 }

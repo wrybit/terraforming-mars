@@ -1205,5 +1205,6 @@
   "Goals": "Ziele",
   "Goals of this game": "Ziele dieser Partie",
   "Fits your starting cards:": "Passt zu deinen Startkarten:",
-  "${0} M€ each, max. ${1}": "je ${0} M€, max. ${1}"
+  "${0} M€ each, max. ${1}": "je ${0} M€, max. ${1}",
+  "This action is no longer possible. Choose another one.": "Diese Aktion ist nicht mehr möglich. Wähle eine andere."
 }

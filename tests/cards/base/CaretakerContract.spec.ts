@@ -44,6 +44,29 @@ describe('CaretakerContract', () => {
     expect(player.terraformRating).to.eq(21);
   });
 
+  it('does not spend heat if the action became unaffordable after it was offered', () => {
+    player.heat = 8;
+    expect(card.canAct(player)).is.true;
+    player.heat = 1;
+    card.action(player);
+    expect(player.heat).eq(1);
+    expect(player.terraformRating).eq(20);
+  });
+
+  it('refuses the menu choice once the heat is gone, before the action is logged or used', () => {
+    game.phase = Phase.ACTION;
+    player.playedCards.push(card);
+    player.heat = 8;
+    const menu = player.getActions();
+    player.setWaitingFor(menu);
+    player.heat = 1;
+    const index = menu.options.findIndex((option) => option.title === 'Perform an action from a played card');
+    expect(() => player.process({type: 'or', index, response: {type: 'card', cards: [card.name]}})).to.throw(/no longer possible/);
+    expect(player.heat).eq(1);
+    expect(player.actionsThisGeneration.has(card.name)).is.false;
+    expect(player.getWaitingFor()).eq(menu);
+  });
+
   it('Cannot act if cannot afford reds tax', () => {
     [game, player] = testGame(1, {turmoilExtension: true});
     const turmoil = game.turmoil!;
