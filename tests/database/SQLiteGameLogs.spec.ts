@@ -1,13 +1,16 @@
 import {expect} from 'chai';
 import BetterSqlite3 = require('better-sqlite3');
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
 import {IN_MEMORY_SQLITE_PATH, SQLite} from '../../src/server/database/SQLite';
 import {GameId} from '../../src/common/Types';
 import {testGame} from '../TestGame';
 import {IGame} from '../../src/server/IGame';
 
 class TestSQLite extends SQLite {
-  constructor() {
-    super(IN_MEMORY_SQLITE_PATH, true);
+  constructor(filename: string = IN_MEMORY_SQLITE_PATH) {
+    super(filename, true);
   }
   public get database(): BetterSqlite3.Database {
     return this.db;
@@ -102,6 +105,34 @@ describe('SQLiteGameLogs', () => {
     game.gameLog = [];
     await db.saveGame(game);
     expect((await db.getGame(game.id)).gameLog.length).eq(length);
+  });
+
+  it('gives the space of converted games back to the disk at the next start', async () => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'sqlite-game-logs-'));
+    const file = path.join(folder, 'game.db');
+    try {
+      const first = new TestSQLite(file);
+      await first.initialize();
+      const [game] = testGame(2);
+      for (let move = 0; move < 40; move++) {
+        game.log('A long move text that repeats in every old save ${0}', (builder) => builder.number(move));
+      }
+      insertOldSaves(first, game, 40);
+      await first.compactGame(game.id);
+      const tasks = () => first.database.prepare('SELECT name FROM game_storage_tasks').all();
+      expect(tasks()).deep.eq([{name: 'vacuum'}]);
+      const before = fs.statSync(file).size;
+      first.database.close();
+
+      const next = new TestSQLite(file);
+      await next.initialize();
+      expect(next.database.prepare('SELECT name FROM game_storage_tasks').all()).deep.eq([]);
+      expect(fs.statSync(file).size).lessThan(before);
+      expect((await next.getGameVersion(game.id, 39)).gameLog.length).eq(game.gameLog.length);
+      next.database.close();
+    } finally {
+      fs.rmSync(folder, {recursive: true, force: true});
+    }
   });
 
   it('forgets the log of a deleted game', async () => {
