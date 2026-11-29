@@ -2431,5 +2431,14 @@
   "Goals of this game": "本局目标",
   "Fits your starting cards:": "符合的起始卡牌：",
   "${0} M€ each, max. ${1}": "每个${0} M€，最多${1}个",
-  "This action is no longer possible. Choose another one.": "此行动已无法执行，请选择其他行动。"
+  "This action is no longer possible. Choose another one.": "此行动已无法执行，请选择其他行动。",
+  "Storage": "存储空间",
+  "${0} games in the old format: ${1}": "${0} 局游戏为旧格式：${1}",
+  "Convert all": "全部转换",
+  "Stop": "停止",
+  "Stopping…": "正在停止…",
+  "Size": "大小",
+  "Old format: converting saves space": "旧格式：转换可节省空间",
+  "Could not convert ${0}": "无法转换 ${0}",
+  "${0} keeps some saves in the old format (see the server log)": "${0} 有部分存档仍为旧格式（见服务器日志）"
 }

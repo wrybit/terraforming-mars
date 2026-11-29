@@ -2318,5 +2318,14 @@
   "Goals of this game": "Цели этой партии",
   "Fits your starting cards:": "Подходят ваши стартовые карты:",
   "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}",
-  "This action is no longer possible. Choose another one.": "Это действие больше невозможно. Выберите другое."
+  "This action is no longer possible. Choose another one.": "Это действие больше невозможно. Выберите другое.",
+  "Storage": "Хранилище",
+  "${0} games in the old format: ${1}": "Партий в старом формате: ${0}, ${1}",
+  "Convert all": "Преобразовать все",
+  "Stop": "Остановить",
+  "Stopping…": "Остановка…",
+  "Size": "Размер",
+  "Old format: converting saves space": "Старый формат: преобразование освободит место",
+  "Could not convert ${0}": "Не удалось преобразовать ${0}",
+  "${0} keeps some saves in the old format (see the server log)": "${0}: часть сохранений осталась в старом формате (см. журнал сервера)"
 }

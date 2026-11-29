@@ -1,6 +1,9 @@
 <template>
   <div id="games-overview" class="games-overview-container">
     <AdminGate active="games" @ready="loadGames">
+      <!-- Only while games are still stored the old way (or a conversion is running or failed) -->
+      <CompactGamesCard v-if="oldGames.length > 0 || compactState !== 'idle' || compactError !== ''" :count="oldGames.length" :sizeText="oldGamesSizeText"
+        :state="compactState" :error="compactError" @start="startCompacting" @stop="stopCompacting" />
       <!-- Tools on top: import a result from another server, load a game here again -->
       <div class="games-overview-tools">
         <section class="games-overview-card">
@@ -47,7 +50,7 @@
       <!-- Live, open and finished games each in a card of their own (gameGroups.ts) -->
       <template v-if="status === 'done'">
         <GamesTableCard v-for="group in groups" :key="group.key" :groupKey="group.key" :title="group.title" :games="group.games"
-          :columns="columns" :deletingIds="deletingIds" :shareStateOf="shareStateOf" @delete="deleteGame" @share="shareGame">
+          :columns="columns" :deletingIds="deletingIds" :compactingId="compactingId" :shareStateOf="shareStateOf" @delete="deleteGame" @share="shareGame">
           <!-- Bulk delete only where no one is online (bulkDelete.ts) -->
           <template v-if="group.key === 'open'" #actions>
             <DeleteGameButton v-for="key in bulkDeleteKeys" :key="key" :label="bulkDeleteLabels[key]"
@@ -79,6 +82,11 @@ import DeleteGameButton from '@/client/components/admin/DeleteGameButton.vue';
 import {BULK_DELETE_LABELS, BulkDeleteKey, bulkDeleteIds} from '@/client/components/admin/bulkDelete';
 import {GameShareState, gameShareState} from '@/client/components/admin/trainingShareState';
 import {TrainingShareRequest, TrainingShareResult, TrainingShareStatus} from '@/common/trainingShare/TrainingShareModel';
+import CompactGamesCard, {CompactState} from '@/client/components/admin/CompactGamesCard.vue';
+import {oldFormatGames, storageSizeText} from '@/client/components/admin/gameStorage';
+import {AdminCompactGameRequest, AdminGameStorage} from '@/common/admin/AdminGameStorage';
+import {gameLocaleToIntlLocale} from '@/client/utils/LocaleUtils';
+import {getPreferences} from '@/client/utils/PreferencesManager';
 
 type DataModel = {
   summaries: Array<AdminGameSummary>;
@@ -91,6 +99,10 @@ type DataModel = {
   shareStatus: TrainingShareStatus | undefined;
   sharingIds: Array<string>;
   shareError: string;
+  /** Converting old games one after the other ("Convert"); the game being converted right now */
+  compactState: CompactState;
+  compactingId: string | undefined;
+  compactError: string;
 };
 
 export default defineComponent({
@@ -102,6 +114,7 @@ export default defineComponent({
     DeleteGameButton,
     LoadGameForm,
     ImportGameForm,
+    CompactGamesCard,
   },
   data(): DataModel {
     return {
@@ -114,6 +127,9 @@ export default defineComponent({
       shareStatus: undefined,
       sharingIds: [],
       shareError: '',
+      compactState: 'idle',
+      compactingId: undefined,
+      compactError: '',
     };
   },
   computed: {
@@ -138,6 +154,13 @@ export default defineComponent({
     },
     bulkDeleteLabels(): Record<BulkDeleteKey, string> {
       return BULK_DELETE_LABELS;
+    },
+    oldGames(): Array<AdminGameSummary> {
+      return oldFormatGames(this.summaries);
+    },
+    oldGamesSizeText(): string {
+      const bytes = this.oldGames.reduce((sum, summary) => sum + (summary.storage?.bytes ?? 0), 0);
+      return storageSizeText(bytes, gameLocaleToIntlLocale(getPreferences().lang));
     },
   },
   methods: {
@@ -192,6 +215,39 @@ export default defineComponent({
       } catch (error) {
         this.loadFailureText = describeFailure(failureOf(error));
         this.status = 'error';
+      }
+    },
+    // One game after the other, in the order of the list, until none is left or "Stop" is pressed
+    async startCompacting() {
+      this.compactState = 'running';
+      this.compactError = '';
+      while (this.compactState === 'running') {
+        const next = this.oldGames[0];
+        if (next === undefined) {
+          break;
+        }
+        this.compactingId = next.id;
+        try {
+          const body: AdminCompactGameRequest = {id: next.id};
+          const storage: AdminGameStorage = await (await fetchOrFail(paths.API_ADMIN_COMPACT_GAME, {method: 'POST', body: JSON.stringify(body)})).json();
+          this.summaries = this.summaries.map((summary) => summary.id === next.id ? {...summary, storage} : summary);
+          // A save that cannot be converted keeps the game in the old format: name it instead of trying it again forever
+          if (!storage.compact) {
+            this.compactError = translateTextWithParams('${0} keeps some saves in the old format (see the server log)', [next.id]);
+            break;
+          }
+        } catch (error) {
+          this.compactError = `${translateTextWithParams('Could not convert ${0}', [next.id])}: ${describeFailure(failureOf(error))}`;
+          break;
+        }
+      }
+      this.compactingId = undefined;
+      this.compactState = 'idle';
+    },
+    // The game being converted is finished first: stopping in the middle would leave nothing broken, but no space either
+    stopCompacting() {
+      if (this.compactState === 'running') {
+        this.compactState = 'stopping';
       }
     },
     async deleteGame(id: string) {

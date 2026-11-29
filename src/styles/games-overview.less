@@ -477,3 +477,49 @@ td.games-overview-ai {
 .games-overview-shared::before {
   content: '✓ ';
 }
+
+// Space of a game in the database: right-aligned like a number; red while it is still stored the old way
+.games-overview-table .games-overview-size {
+  width: 72px;
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+td.games-overview-size {
+  color: #eee;
+  font-variant-numeric: tabular-nums;
+}
+
+td.games-overview-size--old {
+  color: #ff8a80;
+}
+
+// Spinner in the size cell of the game being converted, as tall as a line of text
+.games-overview-size-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  vertical-align: middle;
+}
+
+// "Storage": text left, button right; the button wraps below the text on narrow screens, still on the right
+.games-overview-compact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 16px;
+
+  .games-overview-note {
+    flex: 1 1 240px;
+  }
+
+  .btn {
+    height: 36px;
+  }
+}
+
+.games-overview-compact .games-overview-note--error {
+  margin-top: 8px;
+}

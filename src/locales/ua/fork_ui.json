@@ -1604,5 +1604,14 @@
   "Goals of this game": "Цілі цієї партії",
   "Fits your starting cards:": "Підходять стартові карти:",
   "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}",
-  "This action is no longer possible. Choose another one.": "Ця дія вже неможлива. Оберіть іншу."
+  "This action is no longer possible. Choose another one.": "Ця дія вже неможлива. Оберіть іншу.",
+  "Storage": "Сховище",
+  "${0} games in the old format: ${1}": "Ігор у старому форматі: ${0}, ${1}",
+  "Convert all": "Перетворити всі",
+  "Stop": "Зупинити",
+  "Stopping…": "Зупинка…",
+  "Size": "Розмір",
+  "Old format: converting saves space": "Старий формат: перетворення звільнить місце",
+  "Could not convert ${0}": "Не вдалося перетворити ${0}",
+  "${0} keeps some saves in the old format (see the server log)": "${0}: частина збережень лишилася в старому форматі (див. журнал сервера)"
 }
