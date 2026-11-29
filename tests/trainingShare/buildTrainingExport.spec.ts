@@ -5,6 +5,7 @@ import {GameId} from '../../src/common/Types';
 import {SerializedGame} from '../../src/server/SerializedGame';
 import {buildTrainingExport, TrainingExportError} from '../../src/server/trainingShare/buildTrainingExport';
 import {TRAINING_EXPORT_CONTRACT, TrainingExport} from '../../src/common/trainingShare/TrainingShareModel';
+import {decodeSaves} from '../../src/common/trainingShare/trainingExportSaves';
 import {testGame} from '../TestGame';
 import {InMemoryDatabase} from '../testing/InMemoryDatabase';
 import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
@@ -12,7 +13,7 @@ import {restoreTestDatabase, setTestDatabase} from '../testing/setup';
 const OPTIONS = {secret: 'a'.repeat(64), decisionDirectory: undefined, serverVersion: 'abc1234'};
 
 function unpack(compressed: Buffer): {text: string, data: TrainingExport} {
-  const text = zlib.gunzipSync(compressed).toString('utf8');
+  const text = zlib.brotliDecompressSync(compressed).toString('utf8');
   return {text, data: JSON.parse(text)};
 }
 
@@ -51,7 +52,7 @@ describe('buildTrainingExport', () => {
     expect(data.anonymous).is.true;
     expect(data.meta.players.map((player) => player.name)).deep.eq(['Player 1', 'Player 2']);
     expect(data.saves.map((save) => save.saveId)).deep.eq([0, 1]);
-    expect((data.saves[1].game as SerializedGame).name).to.eq('Game');
+    expect([...decodeSaves(data.saves, data.gameLog)][1].game.name).to.eq('Game');
   });
 
   it('not anonymous: names stay, ids are still replaced', async () => {
@@ -75,6 +76,17 @@ describe('buildTrainingExport', () => {
         expect(typeof (save as unknown as Record<string, unknown>)[field]).to.eq(type);
       }
     }
+  });
+
+  it('rebuilds every save as the database has it, without repeating the log', async () => {
+    const {text, data} = unpack((await buildTrainingExport(gameId, {...OPTIONS, anonymous: false})).compressed);
+    const decoded = [...decodeSaves(data.saves, data.gameLog)].map((save) => save.game);
+    const messages = (log: unknown) => (log as Array<{message: string}>).map((entry) => entry.message);
+    expect(decoded.map((game) => messages(game.gameLog))).deep.eq(saves.map((save) => messages(save.gameLog)));
+    expect(decoded.map((game) => game.phase)).deep.eq(saves.map((save) => save.phase));
+    expect(data.saves[1].game).is.undefined;
+    expect(data.saves.map((save) => save.logLength)).deep.eq(saves.map((save) => save.gameLog.length));
+    expect(text.split('"gameLog"').length - 1).eq(1);
   });
 
   it('the same id gets the same pseudonym, another server key another one', async () => {

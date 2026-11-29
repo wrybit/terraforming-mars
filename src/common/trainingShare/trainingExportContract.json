@@ -1,7 +1,8 @@
 {
   "format": "tm-training-export",
-  "version": 1,
+  "version": 2,
   "uploadHeader": "x-tm-share-key",
+  "contentEncoding": "br",
   "fields": {
     "format": "string",
     "version": "number",
@@ -9,13 +10,13 @@
     "exportedAt": "string",
     "anonymous": "boolean",
     "meta": "object",
+    "gameLog": "array",
     "saves": "array",
     "decisions": "array",
     "feedback": "array"
   },
   "saveFields": {
-    "saveId": "number",
-    "game": "object"
+    "saveId": "number"
   },
   "idPattern": "^[gps][0-9a-f]{12}$",
   "shareKeyPattern": "^[0-9a-f]{64}$",

@@ -10,6 +10,7 @@ import {aiVersionOfGame} from '../../common/ai/AiEngine';
 import {TRAINING_EXPORT_CONTRACT, TrainingExportMeta} from '../../common/trainingShare/TrainingShareModel';
 import {TrainingSharePseudonyms} from './TrainingSharePseudonyms';
 import {rewriteStrings} from './rewriteStrings';
+import {SaveEncoder} from '../../common/trainingShare/trainingExportSaves';
 
 export type TrainingExportOptions = {
   anonymous: boolean,
@@ -52,10 +53,19 @@ function cleanSave(game: SerializedGame, anonymous: boolean): unknown {
   return copy;
 }
 
+/** Brotli with a 16 MB window: the saves of a game look alike far beyond the 32 KB gzip sees. */
+function createCompressor(): zlib.BrotliCompress {
+  return zlib.createBrotliCompress({params: {
+    [zlib.constants.BROTLI_PARAM_MODE]: zlib.constants.BROTLI_MODE_TEXT,
+    [zlib.constants.BROTLI_PARAM_QUALITY]: 9,
+    [zlib.constants.BROTLI_PARAM_LGWIN]: 24,
+  }});
+}
+
 /**
- * One finished game as the gzip file the receiver takes: every save (the full states, so the training can
- * replay each decision), the decision log of AI and humans and the ratings of AI decisions.
- * Written save by save through gzip: a long game as one JSON string can exceed the maximum string length.
+ * One finished game as the packed file the receiver takes: every save (so the training can replay each decision,
+ * without repetition, see trainingExportSaves.ts), the decision log of AI and humans and the ratings of AI decisions.
+ * Written save by save: a long game as one JSON string can exceed the maximum string length.
  */
 export async function buildTrainingExport(gameId: GameId, options: TrainingExportOptions): Promise<BuiltTrainingExport> {
   const database = Database.getInstance();
@@ -77,6 +87,10 @@ export async function buildTrainingExport(gameId: GameId, options: TrainingExpor
   }
   const pseudonyms = new TrainingSharePseudonyms(options.secret, {id: finalState.id, spectatorId: finalState.spectatorId, players}, options.anonymous);
   const rewrite = (value: unknown) => rewriteStrings(value, (text) => pseudonyms.replace(text));
+  // Through JSON once: the changes between saves are taken on what the receiver reads, without undefined values
+  const prepare = (game: SerializedGame) => JSON.parse(JSON.stringify(rewrite(cleanSave(game, options.anonymous)))) as Record<string, unknown>;
+  const finalSave = prepare(finalState);
+  const finalLog = Array.isArray(finalSave.gameLog) ? finalSave.gameLog : [];
 
   const decisions = options.decisionDirectory === undefined ? [] : readJsonLines(decisionLogFileName(options.decisionDirectory, gameId));
   const feedback = AiFeedbackStore.getInstance().records(gameId)
@@ -101,18 +115,18 @@ export async function buildTrainingExport(gameId: GameId, options: TrainingExpor
 
   const chunks: Array<Buffer> = [];
   let size = 0;
-  const gzip = zlib.createGzip();
+  const compressor = createCompressor();
   const done = new Promise<void>((resolve, reject) => {
-    gzip.on('data', (chunk: Buffer) => {
+    compressor.on('data', (chunk: Buffer) => {
       size += chunk.length;
       chunks.push(chunk);
     });
-    gzip.on('end', () => resolve());
-    gzip.on('error', reject);
+    compressor.on('end', () => resolve());
+    compressor.on('error', reject);
   });
   const write = async (text: string) => {
-    if (!gzip.write(text)) {
-      await new Promise((resolve) => gzip.once('drain', resolve));
+    if (!compressor.write(text)) {
+      await new Promise((resolve) => compressor.once('drain', resolve));
     }
   };
   const head = {
@@ -123,14 +137,15 @@ export async function buildTrainingExport(gameId: GameId, options: TrainingExpor
     anonymous: options.anonymous,
     meta: rewrite(meta),
   };
-  await write(JSON.stringify(head).slice(0, -1) + ',"saves":[');
+  await write(JSON.stringify(head).slice(0, -1) + ',"gameLog":' + JSON.stringify(finalLog) + ',"saves":[');
+  const encoder = new SaveEncoder(finalLog);
   for (let index = 0; index < saveIds.length; index++) {
     const saveId = saveIds[index];
-    const game = index === saveIds.length - 1 ? finalState : await database.getGameVersion(gameId, saveId);
-    await write((index === 0 ? '' : ',') + JSON.stringify({saveId, game: rewrite(cleanSave(game, options.anonymous))}));
+    const game = index === saveIds.length - 1 ? finalSave : prepare(await database.getGameVersion(gameId, saveId));
+    await write((index === 0 ? '' : ',') + JSON.stringify(encoder.encode(saveId, game)));
   }
   await write('],"decisions":' + JSON.stringify(rewrite(decisions)) + ',"feedback":' + JSON.stringify(rewrite(feedback)) + '}');
-  gzip.end();
+  compressor.end();
   await done;
   if (size > TRAINING_EXPORT_CONTRACT.limits.compressedBytes) {
     throw new TrainingExportError(`Game ${gameId} is ${Math.round(size / 1024 / 1024)} MB packed, more than the receiver takes.`);
