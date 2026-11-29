@@ -2,7 +2,8 @@ import {expect} from 'chai';
 import {DEFAULT_GAME_OPTIONS, GameOptions} from '../../../src/server/game/GameOptions';
 import {BoardName} from '../../../src/common/boards/BoardName';
 import {RandomMAOptionType} from '../../../src/common/ma/RandomMAOptionType';
-import {rustOptionsText, setupOf} from '../../../src/server/ai/rust/rustSetup';
+import {banRustUnknownCards, rustOptionsText, setupOf} from '../../../src/server/ai/rust/rustSetup';
+import {CardName} from '../../../src/common/cards/CardName';
 import {Game} from '../../../src/server/Game';
 import {TestPlayer} from '../../TestPlayer';
 
@@ -38,6 +39,22 @@ describe('rustOptionsText', () => {
     expect(rustOptionsText(options({customCorporationsList: ['CrediCor' as any]}), 2, [], ['corpera'])).deep.eq({text: ''});
     expect(rustOptionsText(options({customCorporationsList: ['Aphrodite' as any]}), 2, [], ['corpera']))
       .deep.eq({unsupported: 'cards the AI does not know in customCorporations'});
+  });
+
+  it('needs Head Start out of the piles once promo and prelude cards are in play', () => {
+    const promo = options({promoCardsOption: true});
+    expect(rustOptionsText(promo, 2, [], ['corpera', 'prelude', 'promo'])).deep.eq({unsupported: 'cards the AI does not know: Head Start'});
+    banRustUnknownCards(promo);
+    expect(promo.bannedCards).deep.eq([CardName.HEAD_START]);
+    expect(rustOptionsText(promo, 2, [], ['corpera', 'prelude', 'promo'])).deep.eq({text: 'promo'});
+    // Without promo cards Head Start is never dealt
+    expect(rustOptionsText(options({}), 2, [], ['corpera', 'prelude', 'promo'])).deep.eq({text: ''});
+  });
+
+  it('refuses Head Start in a custom prelude list, which the banned cards do not reach', () => {
+    const custom = options({promoCardsOption: true, customPreludes: [CardName.HEAD_START, CardName.DONATION]});
+    banRustUnknownCards(custom);
+    expect(rustOptionsText(custom, 2, [], ['corpera', 'prelude', 'promo'])).deep.eq({unsupported: 'cards the AI does not know in customPreludes'});
   });
 });
 

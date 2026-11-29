@@ -623,5 +623,6 @@
   "Place the ocean first": "Előbb az óceánt helyezd le",
   "Place the greenery first": "Előbb a növényzetet helyezd le",
   "${0} could not place a greenery next to the ocean": "${0} nem tudott növényzetet lehelyezni az óceán mellé",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Ez az óceán eróziós lapkákat ad hozzá, így lehet, hogy nem marad hely a növényzetnek. Ha előbb a növényzetet helyezed le, elveszíted az új óceán melletti bónuszát"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Ez az óceán eróziós lapkákat ad hozzá, így lehet, hogy nem marad hely a növényzetnek. Ha előbb a növényzetet helyezed le, elveszíted az új óceán melletti bónuszát",
+  "${0} had no action to take for Head Start": "${0} nem tudott lépést végrehajtani az Előny kártyához"
 }

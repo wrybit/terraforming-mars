@@ -1732,5 +1732,6 @@
   "Place the ocean first": "Първо поставете океана",
   "Place the greenery first": "Първо поставете озеленяването",
   "${0} could not place a greenery next to the ocean": "${0} не успя да постави озеленяване до океана",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Този океан добавя плочки ерозия, които може да не оставят място за озеленяването. Ако първо поставите озеленяването, губите бонуса му за съседство с новия океан"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Този океан добавя плочки ерозия, които може да не оставят място за озеленяването. Ако първо поставите озеленяването, губите бонуса му за съседство с новия океан",
+  "${0} had no action to take for Head Start": "${0} нямаше действие за изпълнение за Преднина"
 }
