@@ -2242,5 +2242,6 @@
   "Goals": "Cele",
   "Goals of this game": "Cele tej rozgrywki",
   "Fits your starting cards:": "Pasujące karty startowe:",
-  "${0} M€ each, max. ${1}": "po ${0} M€, maks. ${1}"
+  "${0} M€ each, max. ${1}": "po ${0} M€, maks. ${1}",
+  "This action is no longer possible. Choose another one.": "Ta akcja nie jest już możliwa. Wybierz inną."
 }
