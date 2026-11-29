@@ -5,6 +5,7 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import {GameId} from '../../../common/Types';
 import {IGame} from '../../IGame';
 import {IPlayer} from '../../IPlayer';
 import {PlayerInput} from '../../PlayerInput';
@@ -262,6 +263,11 @@ export class RustMirror {
     }
     this.rebuildFailures = 0;
     return bot;
+  }
+
+  /** Ends the bots of a game that finished or was deleted; nothing happens for a game without a mirror. */
+  public static closeGame(gameId: GameId): void {
+    RustMirror.mirrors.get(gameId)?.close();
   }
 
   /** The game is over: the bots end, the event file stays (analysis of finished games). */
