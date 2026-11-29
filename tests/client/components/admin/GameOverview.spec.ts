@@ -33,8 +33,25 @@ describe('GameOverview', () => {
 
   it('one cell per column, empty where the player did not play', () => {
     const cells = mountRow().findAll('td').map((cell) => cell.text());
-    // Status, game, generation, last activity, AI program, spectators/result, players 1–6, AI 1–5, delete
-    expect(cells.slice(6, 17)).deep.eq(['Jens🏆76 VP', 'Daniel66 VP', '', '', '', '', '', '', '', '', '']);
+    // Status, game, generation, last activity, AI program, size, spectators/result, players 1–6, AI 1–5, delete
+    expect(cells.slice(7, 18)).deep.eq(['Jens🏆76 VP', 'Daniel66 VP', '', '', '', '', '', '', '', '', '']);
+  });
+
+  it('size: red while stored the old way, a spinner while it is being converted', async () => {
+    const row = mount(GameOverview, {
+      ...globalConfig,
+      attachTo: document.createElement('tbody'),
+      props: {summary: {...summary, storage: {bytes: 37_400_000, compact: false}}, columns: PLAYER_COLUMNS},
+    });
+    const cell = row.find('td.games-overview-size');
+    expect(cell.text()).eq('37 MB');
+    expect(cell.classes()).contains('games-overview-size--old');
+    await row.setProps({summary: {...summary, storage: {bytes: 400_000, compact: true}}});
+    expect(cell.text()).eq('0.4 MB');
+    expect(cell.classes()).not.contains('games-overview-size--old');
+    await row.setProps({isCompacting: true});
+    expect(cell.find('.loading-spinner-ring').exists()).is.true;
+    expect(mountRow().find('td.games-overview-size').text()).eq('–');
   });
 
   it('finished: shows the result instead of watching; running: watch as spectator', () => {

@@ -18,6 +18,11 @@
     <td class="games-overview-activity" :title="activityTitle">{{ activityText }}</td>
     <!-- Which AI program played, with the Rust AI's version: fixed when the game was created -->
     <td class="games-overview-ai">{{ aiEngineText ?? '–' }}</td>
+    <!-- Space in the database; red: still stored the old way, converting saves space -->
+    <td class="games-overview-size" :class="{'games-overview-size--old': summary.storage?.compact === false}" :title="sizeTitle">
+      <span v-if="isCompacting" class="loading-spinner-ring games-overview-size-spinner" role="status"></span>
+      <template v-else>{{ sizeText }}</template>
+    </td>
     <td>
       <!-- Finished: only the result is left to look at; running: watch as a spectator -->
       <a v-if="summary.isFinished && resultUrl !== undefined" :href="resultUrl" target="_blank" class="games-overview-chip games-overview-chip--spectator" v-i18n>Show</a>
@@ -65,6 +70,7 @@ import {getPreferences} from '@/client/utils/PreferencesManager';
 import {shortDateTime} from '@/client/utils/shortDateTime';
 import {aiEngineName} from './aiEngineLabel';
 import {GameShareState} from './trainingShareState';
+import {storageSizeText} from './gameStorage';
 
 export default defineComponent({
   name: 'GameOverview',
@@ -91,6 +97,11 @@ export default defineComponent({
       type: String as () => GameShareState | undefined,
       default: undefined,
     },
+    // This game is being converted right now (games overview, "Convert")
+    isCompacting: {
+      type: Boolean,
+      default: false,
+    },
     // Passed in by the table, which advances it every minute: the relative times stay current
     nowMs: {
       type: Number,
@@ -114,6 +125,13 @@ export default defineComponent({
     activityText(): string {
       const timeMs = this.summary.lastActivityTimeMs;
       return timeMs === undefined ? '–' : relativeTimeText(timeMs, this.nowMs, gameLocaleToIntlLocale(getPreferences().lang));
+    },
+    sizeText(): string {
+      const storage = this.summary.storage;
+      return storage === undefined ? '–' : storageSizeText(storage.bytes, gameLocaleToIntlLocale(getPreferences().lang));
+    },
+    sizeTitle(): string | undefined {
+      return this.summary.storage?.compact === false ? translateText('Old format: converting saves space') : undefined;
     },
     activityTitle(): string | undefined {
       return this.summary.lastActivityTimeMs === undefined ? undefined : shortDateTime(this.summary.lastActivityTimeMs);

@@ -1700,5 +1700,14 @@
   "Goals of this game": "이번 게임의 목표",
   "Fits your starting cards:": "맞는 시작 카드:",
   "${0} M€ each, max. ${1}": "각 ${0} M€, 최대 ${1}개",
-  "This action is no longer possible. Choose another one.": "이 행동은 더 이상 할 수 없습니다. 다른 행동을 선택하세요."
+  "This action is no longer possible. Choose another one.": "이 행동은 더 이상 할 수 없습니다. 다른 행동을 선택하세요.",
+  "Storage": "저장 공간",
+  "${0} games in the old format: ${1}": "이전 형식의 게임 ${0}개: ${1}",
+  "Convert all": "모두 변환",
+  "Stop": "중지",
+  "Stopping…": "중지하는 중…",
+  "Size": "크기",
+  "Old format: converting saves space": "이전 형식: 변환하면 공간이 절약됩니다",
+  "Could not convert ${0}": "${0}을(를) 변환할 수 없습니다",
+  "${0} keeps some saves in the old format (see the server log)": "${0}의 일부 저장이 이전 형식으로 남아 있습니다(서버 로그 참조)"
 }
