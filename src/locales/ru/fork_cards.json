@@ -1422,5 +1422,9 @@
   "Place the greenery first": "Сначала выложить озеленение",
   "${0} could not place a greenery next to the ocean": "${0} не удалось выложить озеленение рядом с океаном",
   "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Этот океан добавляет тайлы эрозии, из-за которых может не остаться места для озеленения. Если сначала выложить озеленение, бонус за соседство с новым океаном теряется",
-  "${0} had no action to take for Head Start": "У ${0} не было доступных действий для Форы"
+  "${0} had no action to take for Head Start": "У ${0} не было доступных действий для Форы",
+  "Select the next player to attack": "Выберите следующего игрока для атаки",
+  "Attack": "Атаковать",
+  "Attack the remaining players in any order": "Атаковать остальных игроков в любом порядке",
+  "${0} has no fighters left on ${1}, so the attack ends": "У ${0} не осталось истребителей на ${1}, атака окончена"
 }

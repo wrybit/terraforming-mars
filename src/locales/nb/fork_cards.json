@@ -964,5 +964,9 @@
   "Place the greenery first": "Plasser skogområdet først",
   "${0} could not place a greenery next to the ocean": "${0} kunne ikke plassere et skogområde ved siden av havet",
   "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Dette havet legger til erosjon-brikker, som kan gjøre at det ikke er plass til skogområdet. Plasserer du skogområdet først, mister du bonusen for å ligge ved siden av det nye havet",
-  "${0} had no action to take for Head Start": "${0} hadde ingen handling å utføre for Forsprang"
+  "${0} had no action to take for Head Start": "${0} hadde ingen handling å utføre for Forsprang",
+  "Select the next player to attack": "Velg neste spiller å angripe",
+  "Attack": "Angrip",
+  "Attack the remaining players in any order": "Angrip de gjenværende spillerne i vilkårlig rekkefølge",
+  "${0} has no fighters left on ${1}, so the attack ends": "${0} har ingen jagerfly igjen på ${1}, så angrepet avsluttes"
 }

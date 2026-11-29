@@ -478,5 +478,9 @@
   "Place the greenery first": "Zuerst die Grünfläche platzieren",
   "${0} could not place a greenery next to the ocean": "${0} konnte keine Grünfläche neben dem Ozean platzieren",
   "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Dieser Ozean erzeugt Erosionsplättchen, die keinen Platz für die Grünfläche lassen könnten. Wer die Grünfläche zuerst platziert, verzichtet auf ihren Bonus neben dem neuen Ozean",
-  "${0} had no action to take for Head Start": "${0} hatte keine Aktion für Vorsprung zur Verfügung"
+  "${0} had no action to take for Head Start": "${0} hatte keine Aktion für Vorsprung zur Verfügung",
+  "Select the next player to attack": "Nächsten Spieler zum Angreifen wählen",
+  "Attack": "Angreifen",
+  "Attack the remaining players in any order": "Die übrigen Spieler in beliebiger Reihenfolge angreifen",
+  "${0} has no fighters left on ${1}, so the attack ends": "${0} hat keine Jäger mehr auf ${1}, der Angriff endet"
 }

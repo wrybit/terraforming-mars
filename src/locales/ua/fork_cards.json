@@ -499,5 +499,9 @@
   "Place the greenery first": "Спочатку розмістити ліс",
   "${0} could not place a greenery next to the ocean": "${0} не вдалося розмістити ліс поруч з океаном",
   "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Цей океан додає тайли ерозії, через які може не залишитися місця для лісу. Якщо спочатку розмістити ліс, бонус за сусідство з новим океаном втрачається",
-  "${0} had no action to take for Head Start": "${0} не мав(ла) жодної дії для Переваги на старті"
+  "${0} had no action to take for Head Start": "${0} не мав(ла) жодної дії для Переваги на старті",
+  "Select the next player to attack": "Оберіть наступного гравця для атаки",
+  "Attack": "Атакувати",
+  "Attack the remaining players in any order": "Атакувати решту гравців у будь-якому порядку",
+  "${0} has no fighters left on ${1}, so the attack ends": "У ${0} не залишилося бійців на ${1}, тож атака завершується"
 }
