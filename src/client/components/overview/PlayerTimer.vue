@@ -1,5 +1,6 @@
 <template>
-  <div class="player-timer">
+  <!-- Ticks every second: the hotkey caps ignore this text (hotkeyIgnore.ts) -->
+  <div class="player-timer" data-hotkey-ignore-content>
     <template v-if="hasHours">
       <div class="player-timer-hours">{{ hours }}</div>
       <div class="timer-delimiter">:</div>
@@ -14,6 +15,7 @@
 import {defineComponent} from 'vue';
 import {Timer} from '@/common/Timer';
 import {TimerModel} from '@/common/models/TimerModel';
+import {secondTick, subscribeSecondClock} from '@/client/utils/secondClock';
 
 export default defineComponent({
   name: 'PlayerTimer',
@@ -29,26 +31,31 @@ export default defineComponent({
   data() {
     return {
       timerText: '',
-      intervalId: undefined as number | undefined,
+      unsubscribe: undefined as (() => void) | undefined,
     };
   },
   mounted() {
     this.updateTimer();
-    this.intervalId = window.setInterval(() => {
+    this.unsubscribe = subscribeSecondClock();
+  },
+  beforeUnmount() {
+    this.unsubscribe?.();
+  },
+  watch: {
+    // All clocks of the page step on the same tick, so they repaint in one frame
+    secondTick() {
       if (this.live) {
         this.updateTimer();
       }
-    }, 1000);
-  },
-  beforeUnmount() {
-    window.clearInterval(this.intervalId);
-  },
-  watch: {
+    },
     timer() {
       this.updateTimer();
     },
   },
   computed: {
+    secondTick(): number {
+      return secondTick.value;
+    },
     hasHours(): number {
       if (this.timerText.split(':').length > 2) {
         return 1;
