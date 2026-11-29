@@ -1,8 +1,8 @@
 <template>
   <div id="games-overview" class="games-overview-container">
     <AdminGate active="games" @ready="loadGames">
-      <!-- Only while games are still stored the old way (or a conversion is running or failed) -->
-      <CompactGamesCard v-if="oldGames.length > 0 || compactState !== 'idle' || compactError !== ''" :count="oldGames.length" :sizeText="oldGamesSizeText"
+      <!-- Only while games are still stored the old way or a conversion is running (a game that failed stays old) -->
+      <CompactGamesCard v-if="oldGames.length > 0 || compactState !== 'idle'" :count="oldGames.length" :sizeText="oldGamesSizeText"
         :state="compactState" :error="compactError" @start="startCompacting" @stop="stopCompacting" />
       <!-- Tools on top: import a result from another server, load a game here again -->
       <div class="games-overview-tools">

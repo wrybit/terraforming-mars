@@ -494,8 +494,9 @@ td.games-overview-size--old {
   color: #ff8a80;
 }
 
-// Spinner in the size cell of the game being converted, as tall as a line of text
-.games-overview-size-spinner {
+// Spinner in the size cell of the game being converted, as tall as a line of text, where the size stands (right).
+// Inline: the ring itself is a block (loading_spinner.less), which ignores the alignment of the cell
+td.games-overview-size .games-overview-size-spinner {
   display: inline-block;
   width: 16px;
   height: 16px;
@@ -503,7 +504,13 @@ td.games-overview-size--old {
   vertical-align: middle;
 }
 
-// "Storage": text left, button right; the button wraps below the text on narrow screens, still on the right
+// "Storage": shown only while games are stored the old way, red like their sizes in the table
+.games-overview-card.games-overview-compact {
+  border-color: rgba(255, 138, 128, 0.55);
+  background: rgba(120, 32, 28, 0.55);
+}
+
+// Text left, button right; the button wraps below the text on narrow screens, still on the right
 .games-overview-compact-row {
   display: flex;
   flex-wrap: wrap;
@@ -520,6 +527,12 @@ td.games-overview-size--old {
   }
 }
 
+// On the red card: plain light text; the reason a conversion stopped stands out by weight, not by another red
+.games-overview-compact .games-overview-note {
+  color: #eee;
+}
+
 .games-overview-compact .games-overview-note--error {
   margin-top: 8px;
+  font-weight: 500;
 }
