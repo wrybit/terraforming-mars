@@ -136,6 +136,8 @@ const BASE_SETTINGS: ReadonlyArray<ServerSettingDefinition> = [
     description: 'Faster inputs of a player are refused (against bots). 0: no limit.'},
   {key: 'IP_BLOCKLIST', group: 'Limits', kind: 'text', label: 'Blocked addresses',
     description: 'IP addresses separated by spaces that get no answer.'},
+  {key: 'QUOTA_EXEMPT', group: 'Limits', kind: 'text', live: true, label: 'Exempt addresses',
+    description: 'IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.'},
 
   {key: 'AI_RUST_EXTRA_WAIT_MS', group: 'AI opponents', section: 'AI program', kind: 'number', live: true, label: 'Standard move after (ms)',
     placeholder: '10000', slider: {minimum: 3000, maximum: 25000, step: 500},

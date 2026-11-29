@@ -1830,5 +1830,7 @@
   "Size": "サイズ",
   "Old format: converting saves space": "旧形式：変換すると容量を節約できます",
   "Could not convert ${0}": "${0} を変換できませんでした",
-  "${0} keeps some saves in the old format (see the server log)": "${0} の一部のセーブは旧形式のままです（サーバーログを参照）"
+  "${0} keeps some saves in the old format (see the server log)": "${0} の一部のセーブは旧形式のままです（サーバーログを参照）",
+  "Exempt addresses": "除外アドレス",
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "スペース区切りの IP アドレスまたはホスト名（例：DynDNS）。ゲーム数の制限と入力の最短間隔が適用されません。ホスト名は 5 分ごとに再解決されます。"
 }
