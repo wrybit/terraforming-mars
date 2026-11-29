@@ -2317,5 +2317,6 @@
   "Goals": "Цели",
   "Goals of this game": "Цели этой партии",
   "Fits your starting cards:": "Подходят ваши стартовые карты:",
-  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}"
+  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}",
+  "This action is no longer possible. Choose another one.": "Это действие больше невозможно. Выберите другое."
 }

@@ -1699,5 +1699,6 @@
   "Goals": "목표",
   "Goals of this game": "이번 게임의 목표",
   "Fits your starting cards:": "맞는 시작 카드:",
-  "${0} M€ each, max. ${1}": "각 ${0} M€, 최대 ${1}개"
+  "${0} M€ each, max. ${1}": "각 ${0} M€, 최대 ${1}개",
+  "This action is no longer possible. Choose another one.": "이 행동은 더 이상 할 수 없습니다. 다른 행동을 선택하세요."
 }

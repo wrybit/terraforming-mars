@@ -1628,5 +1628,6 @@
   "Goals": "Célok",
   "Goals of this game": "A játszma céljai",
   "Fits your starting cards:": "Illő kezdőkártyák:",
-  "${0} M€ each, max. ${1}": "egyenként ${0} M€, max. ${1}"
+  "${0} M€ each, max. ${1}": "egyenként ${0} M€, max. ${1}",
+  "This action is no longer possible. Choose another one.": "Ez a lépés már nem lehetséges. Válassz másikat."
 }

@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {vi} from 'vitest';
 import {useFakeLocalStorage} from './components/FakeLocalStorage';
 import {PreferencesManager} from '../../src/client/utils/PreferencesManager';
 
@@ -12,6 +13,21 @@ describe('PreferencesManager', () => {
   });
   afterEach(() => {
     PreferencesManager.resetForTest();
+  });
+
+  it('takes the browser language until the person picks one, without storing it', () => {
+    const languages = vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['de-DE', 'en-US']);
+    try {
+      PreferencesManager.resetForTest();
+      expect(PreferencesManager.INSTANCE.values().lang).eq('de');
+      expect(global.localStorage.getItem('lang')).is.null;
+
+      PreferencesManager.INSTANCE.set('lang', 'fr');
+      PreferencesManager.resetForTest();
+      expect(PreferencesManager.INSTANCE.values().lang).eq('fr');
+    } finally {
+      languages.mockRestore();
+    }
   });
 
   it('default values', () => {

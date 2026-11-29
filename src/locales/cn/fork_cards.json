@@ -1202,5 +1202,10 @@
   "Place the ocean first": "先放置海洋",
   "Place the greenery first": "先放置森林",
   "${0} could not place a greenery next to the ocean": "${0} 无法在海洋旁放置森林",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "此海洋会添加腐蚀板块，可能导致没有空间放置森林。先放置森林则会失去其与新海洋相邻的奖励"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "此海洋会添加腐蚀板块，可能导致没有空间放置森林。先放置森林则会失去其与新海洋相邻的奖励",
+  "${0} had no action to take for Head Start": "${0} 没有可为先发优势执行的行动",
+  "Select the next player to attack": "选择下一个要攻击的玩家",
+  "Attack": "攻击",
+  "Attack the remaining players in any order": "按任意顺序攻击其余玩家",
+  "${0} has no fighters left on ${1}, so the attack ends": "${0} 在 ${1} 上已没有战斗机，攻击结束"
 }

@@ -4,6 +4,9 @@ import {titleOf} from './rustSteps';
 
 export type ContractChoice = Record<string, any>;
 
+// Option text of PolderTECH Dutch's order question; the Rust engine's replay translator skips the same text
+const POLDERTECH_OCEAN_FIRST = 'Place the ocean first';
+
 const PAYMENT_KEYS = ['auroraiData', 'floaters', 'graphene', 'heat', 'kuiperAsteroids', 'lunaArchivesScience',
   'megacredits', 'microbes', 'plants', 'seeds', 'spireScience', 'steel', 'titanium'];
 
@@ -71,6 +74,12 @@ export function responseFor(input: any, chain: Array<ContractChoice>, position =
     return {type: 'initialCards', responses};
   }
   case 'or': {
+    // PolderTECH Dutch asks for the order of ocean and greenery; the bot always places the ocean first and
+    // already answers with its space, which the following space question takes (the engine skips this step too)
+    const oceanFirst = input.options.findIndex((option: any) => titleOf(option) === POLDERTECH_OCEAN_FIRST);
+    if (oceanFirst >= 0 && choice.kind === 'space') {
+      return {type: 'or', index: oceanFirst, response: {type: 'option'}};
+    }
     let index = -1;
     if (choice.kind === 'menu') {
       index = menuIndex(input.options, choice.option, choice);

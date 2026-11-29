@@ -538,5 +538,10 @@
   "Place the ocean first": "Eerst de oceaan plaatsen",
   "Place the greenery first": "Eerst de groentegel plaatsen",
   "${0} could not place a greenery next to the ocean": "${0} kon geen groentegel naast de oceaan plaatsen",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Deze oceaan voegt erosietegels toe, waardoor er mogelijk geen plek overblijft voor de groentegel. Wie de groentegel eerst plaatst, mist de bonus voor het liggen naast de nieuwe oceaan"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Deze oceaan voegt erosietegels toe, waardoor er mogelijk geen plek overblijft voor de groentegel. Wie de groentegel eerst plaatst, mist de bonus voor het liggen naast de nieuwe oceaan",
+  "${0} had no action to take for Head Start": "${0} had geen actie om uit te voeren voor Vliegende start",
+  "Select the next player to attack": "Kies de volgende speler om aan te vallen",
+  "Attack": "Aanvallen",
+  "Attack the remaining players in any order": "Val de overige spelers in willekeurige volgorde aan",
+  "${0} has no fighters left on ${1}, so the attack ends": "${0} heeft geen jagers meer op ${1}, dus de aanval stopt"
 }

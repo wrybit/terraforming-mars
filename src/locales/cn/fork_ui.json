@@ -2430,5 +2430,6 @@
   "Goals": "目标",
   "Goals of this game": "本局目标",
   "Fits your starting cards:": "符合的起始卡牌：",
-  "${0} M€ each, max. ${1}": "每个${0} M€，最多${1}个"
+  "${0} M€ each, max. ${1}": "每个${0} M€，最多${1}个",
+  "This action is no longer possible. Choose another one.": "此行动已无法执行，请选择其他行动。"
 }

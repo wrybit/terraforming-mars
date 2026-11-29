@@ -785,5 +785,10 @@
   "Place the ocean first": "先に海洋を配置",
   "Place the greenery first": "先に緑地を配置",
   "${0} could not place a greenery next to the ocean": "${0}は海洋の隣に緑地を配置できなかった",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "この海洋は浸食タイルを追加するため、緑地を置く場所が残らない可能性がある。先に緑地を配置すると、新しい海洋に隣接するボーナスを得られない"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "この海洋は浸食タイルを追加するため、緑地を置く場所が残らない可能性がある。先に緑地を配置すると、新しい海洋に隣接するボーナスを得られない",
+  "${0} had no action to take for Head Start": "${0}は幸先の良いスタートで実行できるアクションがありませんでした",
+  "Select the next player to attack": "次に攻撃するプレイヤーを選択",
+  "Attack": "攻撃",
+  "Attack the remaining players in any order": "残りのプレイヤーを任意の順番で攻撃",
+  "${0} has no fighters left on ${1}, so the attack ends": "${0}の${1}に戦闘機が残っていないため、攻撃は終了します"
 }

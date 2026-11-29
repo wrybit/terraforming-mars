@@ -1603,5 +1603,6 @@
   "Goals": "Цілі",
   "Goals of this game": "Цілі цієї партії",
   "Fits your starting cards:": "Підходять стартові карти:",
-  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}"
+  "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}",
+  "This action is no longer possible. Choose another one.": "Ця дія вже неможлива. Оберіть іншу."
 }
