@@ -14,6 +14,11 @@
     <div class="turmoil-board-tab__hemicycle">
       <svg :viewBox="'0 0 ' + HEMICYCLE_WIDTH + ' ' + HEMICYCLE_HEIGHT" class="turmoil-board-tab__svg" role="group">
         <defs>
+          <!-- Free seat as a dashed outline: a dark silhouette looked like a figure (and like the black player) -->
+          <symbol id="turmoil-empty-seat" viewBox="0 0 34 44">
+            <circle cx="17" cy="10.5" r="8.5" />
+            <path d="M10 20H24Q27 20 28 23L30 30Q30.5 32 28.5 32H27L26 27V33L25 42Q25 43 24 43H19.5Q18.5 43 18.5 42L17.5 35H16.5L15.5 42Q15.5 43 14.5 43H10Q9 43 9 42L8 33V27L7 32H5.5Q3.5 32 4 30L6 23Q7 20 10 20Z" />
+          </symbol>
           <radialGradient v-for="party in turmoil.parties" :key="party.name" :id="gradientId(party.name)"
             :cx="CHAIR_CENTER.x" :cy="CHAIR_CENTER.y" :r="GRADIENT_RADIUS" gradientUnits="userSpaceOnUse">
             <stop offset="0.25" :stop-color="PARTY_COLOR[party.name]" stop-opacity=".5" />
@@ -26,7 +31,7 @@
           <template v-for="(seat, seatIndex) in wedges[index].seats" :key="seatIndex">
             <image v-if="seated(party)[seatIndex] !== undefined" :href="figureImage(seated(party)[seatIndex])"
               :x="seat.x - 20" :y="seat.y - 26" width="40" :height="40 * FIGURE_RATIO" />
-            <image v-else :href="figureImage(undefined)" :x="seat.x - 17" :y="seat.y - 22" width="34" :height="34 * FIGURE_RATIO" class="turmoil-board-tab__seat-empty" />
+            <use v-else href="#turmoil-empty-seat" :x="seat.x - 17" :y="seat.y - 22" width="34" :height="34 * FIGURE_RATIO" class="turmoil-board-tab__seat-empty" />
           </template>
           <g :transform="'translate(' + wedges[index].leader.x + ' ' + wedges[index].leader.y + ') rotate(' + (wedges[index].middle - 90) + ')'">
             <rect x="-30" y="-25" width="60" height="50" rx="8" class="turmoil-board-tab__leader-seat" />
