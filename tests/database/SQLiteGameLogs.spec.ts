@@ -85,6 +85,20 @@ describe('SQLiteGameLogs', () => {
     expect((await db.getGameVersion(game.id, 2))).deep.eq(states[2]);
   });
 
+  it('mends a game log an old save written again had shortened', async () => {
+    const [game] = testGame(2);
+    const states = insertOldSaves(db, game, 5);
+    // As left behind by a rebuilt start written back: save 0 converted, the game's log only its start
+    const start = states[0] as {gameLog: Array<unknown>};
+    db.database.prepare('INSERT INTO game_logs (game_id, log) VALUES (?, ?)').run(game.id, JSON.stringify(start.gameLog));
+    db.database.prepare('UPDATE games SET log_length = ? WHERE game_id = ? AND save_id = 0').run(start.gameLog.length, game.id);
+
+    expect((await db.compactGame(game.id))?.compact).is.true;
+    for (let saveId = 0; saveId < states.length; saveId++) {
+      expect(await db.getGameVersion(game.id, saveId)).deep.eq(states[saveId]);
+    }
+  });
+
   it('keeps a save in the old format when its log is not the start of the game log', async () => {
     const [game] = testGame(2);
     insertOldSaves(db, game, 3);
@@ -96,6 +110,32 @@ describe('SQLiteGameLogs', () => {
     expect(result?.compact).is.false;
     expect(rows(db, game.id).map((row) => row.log_length === null)).deep.eq([false, true, false]);
     expect((await db.getGameVersion(game.id, 1)).gameLog[0].message).eq('Other');
+  });
+
+  it('an older save written again never replaces the log of the game', async () => {
+    const [game] = testGame(2);
+    for (let move = 0; move < 3; move++) {
+      game.log('Move ${0}', (builder) => builder.number(move));
+      await db.saveGame(game);
+    }
+    const length = game.gameLog.length;
+    // Save 0 again with its own (shorter) log, as a rebuilt old state would
+    const start = await db.getGameVersion(game.id, 0);
+    const [old] = testGame(2);
+    old.gameLog = start.gameLog;
+    old.lastSaveId = 0;
+    Object.assign(old, {id: game.id});
+    await db.saveGame(old);
+    expect((await db.getGame(game.id)).gameLog.length).eq(length);
+    expect((await db.getGameVersion(game.id, 0)).gameLog).deep.eq(start.gameLog);
+
+    // An older save with a log that is not the start of the game's log keeps its own
+    old.gameLog = [{...start.gameLog[0], message: 'Other'}];
+    old.lastSaveId = 0;
+    await db.saveGame(old);
+    expect(rows(db, game.id)[0].log_length).is.null;
+    expect((await db.getGameVersion(game.id, 0)).gameLog[0].message).eq('Other');
+    expect((await db.getGame(game.id)).gameLog.length).eq(length);
   });
 
   it('never shortens the stored log when a game is saved with a dropped log', async () => {

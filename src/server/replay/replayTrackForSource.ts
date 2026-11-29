@@ -5,6 +5,7 @@ import {ReplayTrackEntry} from '../../common/replay/ReplayTrack';
 import {replayTrackSnapshot} from './replayTrackSnapshot';
 import {replayTrackDifference} from './replayTrackDifference';
 import {emptyReplayTrackState} from '../../common/replay/ReplayTrack';
+import {runInSandbox} from '../ai/simulationSandbox';
 
 export type ReplayTrackForSource = {track: ReadonlyArray<ReplayTrackEntry>, complete: boolean};
 
@@ -24,7 +25,9 @@ export function replayTrackForSource(start: SerializedGame, end: SerializedGame)
   }
   let baseline: ReplayTrackEntry | undefined;
   try {
-    baseline = replayTrackDifference(emptyReplayTrackState(), replayTrackSnapshot(Game.deserialize(start)), 0);
+    // In the sandbox: rebuilding a save may carry on its phase (e.g. research) and save, which would write the old
+    // start of a finished game back into the database
+    baseline = runInSandbox(() => replayTrackDifference(emptyReplayTrackState(), replayTrackSnapshot(Game.deserialize(start)), 0));
   } catch (error) {
     // E.g. a card this server no longer knows: then the replay simply has no start for these parts
     console.warn(`replay: no start state for ${end.id}: ${error instanceof Error ? error.message : String(error)}`);
