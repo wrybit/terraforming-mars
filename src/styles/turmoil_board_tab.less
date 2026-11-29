@@ -105,9 +105,12 @@
   stroke-width: 6;
 }
 
+// Free seat: dashed outline (TurmoilBoard.vue #turmoil-empty-seat), no figure-like silhouette
 .turmoil-board-tab__seat-empty {
-  opacity: 0.18;
-  filter: brightness(0);
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1.2;
+  stroke-dasharray: 2.5 2;
 }
 
 // Seats of the party leaders and the chairman: dark with a light outline, so the white neutral
@@ -281,8 +284,9 @@
 }
 
 // Events in time order (TurmoilEventCard.vue): a row of three below the committee, the rest of the height
+// Cards keep their own height: stretched to the box height they became tall, empty slips
 .turmoil-board-tab__events {
-  flex: 1 0 auto;
+  flex: none;
   min-height: 150px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
@@ -346,7 +350,7 @@
 // Effect: white field like on a card, the card's own icon rendering, centred
 // The icon field spans the whole card width (card-container would otherwise keep a card's own width)
 .turmoil-event__effect {
-  flex: 1 1 auto;
+  flex: none;
   align-self: stretch;
   min-height: 0;
   display: flex;
@@ -479,6 +483,20 @@
     scrollbar-width: thin;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
+    gap: 2px;
+  }
+
+  .turmoil-board-tab__event-arrow {
+    rotate: 90deg;
+    font-size: 16px;
+  }
+}
+
+// Tall, narrow box (tablet, portrait window): three cards side by side would become narrow and tall,
+// so the events lie below each other as wide cards, the time order runs downwards
+@container turmoil-tab (max-aspect-ratio: 4/5) and (min-width: 421px) {
+  .turmoil-board-tab__events {
+    grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
 
