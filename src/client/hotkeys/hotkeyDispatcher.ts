@@ -4,7 +4,7 @@
 import {watch} from 'vue';
 import {isTypingTarget} from '@/client/utils/typingTarget';
 import {hotkeysAvailable} from '@/client/hotkeys/hotkeyAvailability';
-import {isIgnoredAttributeChange} from '@/client/hotkeys/hotkeyIgnore';
+import {isIgnoredChange} from '@/client/hotkeys/hotkeyIgnore';
 import {hotkeyState, actionForKeys} from '@/client/hotkeys/hotkeyStore';
 import {keysOfEvent} from '@/client/hotkeys/hotkeyEvents';
 import {activeHotkeyGroup, hotkeyItems, isVisible, refreshItemNumbers} from '@/client/hotkeys/hotkeyItems';
@@ -296,7 +296,7 @@ export function installHotkeys(): void {
   // pass that changes nothing
   new MutationObserver((records) => {
     // Without hotkeys (phone, tablet) there are no digits to place; the watch below clears them once on switch
-    if (hotkeysAvailable.value && !records.every(isIgnoredAttributeChange)) {
+    if (hotkeysAvailable.value && !records.every(isIgnoredChange)) {
       scheduleNumbers();
     }
   }).observe(document.body, {
