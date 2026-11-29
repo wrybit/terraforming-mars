@@ -5,8 +5,9 @@
   <article :class="['turmoil-event', 'turmoil-event--' + type]" :data-test="'turmoil-event-' + type">
     <div class="turmoil-event__slot"><b>{{ $t('Gen') }} {{ generation }}</b> · {{ $t(label) }}</div>
     <div class="turmoil-event__name">{{ $t(event.name) }}</div>
-    <!-- card-container: the card icon styles (cards_v2.less) only apply inside it -->
-    <div class="turmoil-event__effect card-container">
+    <!-- card-container: the card icon styles (cards_v2.less) only apply inside it;
+         mb-fit-off: mobileFit.ts would scale the field like a whole game card (icons huge and cut off, or tiny) -->
+    <div class="turmoil-event__effect card-container mb-fit-off">
       <div class="card-content turmoil-event__render"><CardRenderData :renderData="event.renderData" /></div>
     </div>
     <div class="turmoil-event__text"><CardDescription :item="event.description" /></div>
