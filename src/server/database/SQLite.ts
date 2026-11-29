@@ -11,11 +11,16 @@ import {daysAgoToSeconds} from './utils';
 import {MultiMap} from 'mnemonist';
 import {Session, SessionId} from '../auth/Session';
 import {toID} from '../../common/utils/utils';
+import {SQLiteGameLogs, StoredSave} from './SQLiteGameLogs';
+import {IGameStorage} from './GameStorage';
+import {AdminGameStorage} from '../../common/admin/AdminGameStorage';
 
 export const IN_MEMORY_SQLITE_PATH = ':memory:';
 
-export class SQLite implements IDatabase {
+export class SQLite implements IDatabase, IGameStorage {
   private _db: BetterSqlite3.Database | undefined;
+  // Game logs once per game instead of in every save (fork, SQLiteGameLogs.ts)
+  private readonly gameLogs = new SQLiteGameLogs(() => this.db);
 
   protected get db(): BetterSqlite3.Database {
     if (this._db === undefined) {
@@ -57,6 +62,7 @@ export class SQLite implements IDatabase {
         expiration_time timestamp not null,
         PRIMARY KEY (session_id)
       )`);
+    this.gameLogs.initialize();
   }
 
   public async getPlayerCount(gameId: GameId): Promise<number> {
@@ -87,11 +93,11 @@ export class SQLite implements IDatabase {
 
   public async getGame(gameId: GameId): Promise<SerializedGame> {
     // Retrieve last save from database
-    const row = await this.asyncGet<{game: string}>('SELECT game game FROM games WHERE game_id = ? ORDER BY save_id DESC LIMIT 1', [gameId]);
+    const row = await this.asyncGet<StoredSave>('SELECT game, log_length FROM games WHERE game_id = ? ORDER BY save_id DESC LIMIT 1', [gameId]);
     if (row === undefined) {
       throw new Error(`bad game id ${gameId}`);
     }
-    return JSON.parse(row.game);
+    return this.gameLogs.compose(gameId, row);
   }
 
   public async getGameId(participantId: ParticipantId): Promise<GameId> {
@@ -116,12 +122,12 @@ export class SQLite implements IDatabase {
   }
 
   public async getGameVersion(gameId: GameId, saveId: number): Promise<SerializedGame> {
-    const sql = 'SELECT game_id, game FROM games WHERE game_id = ? and save_id = ?';
-    const row = await this.asyncGet<{game_id: GameId, game: string}>(sql, [gameId, saveId]);
+    const sql = 'SELECT game_id, game, log_length FROM games WHERE game_id = ? and save_id = ?';
+    const row = await this.asyncGet<StoredSave & {game_id: GameId}>(sql, [gameId, saveId]);
     if (row === undefined || row.game_id === undefined || row.game === undefined) {
       throw new Error(`Game ${gameId} not found`);
     }
-    return JSON.parse(row.game);
+    return this.gameLogs.compose(gameId, row);
   }
 
   async getMaxSaveId(gameId: GameId): Promise<number> {
@@ -158,6 +164,7 @@ export class SQLite implements IDatabase {
         const deleteResult = await this.asyncRun(`DELETE FROM games WHERE game_id in ( ${placeholders} )`, [...gameIds]);
         console.log(`Purged ${deleteResult.changes} rows from games`);
         const deleteParticipantsResult = await this.asyncRun(`DELETE FROM participants WHERE game_id in ( ${placeholders} )`, [...gameIds]);
+        gameIds.forEach((gameId) => this.gameLogs.delete(gameId));
         console.log(`Purged ${deleteParticipantsResult.changes} rows from participants`);
       }
       return gameIds;
@@ -189,6 +196,7 @@ export class SQLite implements IDatabase {
     for (const table of ['games', 'participants', 'game_results', 'completed_game']) {
       await this.asyncRun(`DELETE FROM ${table} WHERE game_id = ?`, [gameId]);
     }
+    this.gameLogs.delete(gameId);
   }
 
   async compressCompletedGame(gameId: GameId): Promise<BetterSqlite3.RunResult> {
@@ -200,18 +208,25 @@ export class SQLite implements IDatabase {
   }
 
   async saveGame(game: IGame): Promise<void> {
-    const gameJSON = JSON.stringify(game.serialize());
-
     // This app has a bad habit of re-saving the same state. It hasn't been fully cleaned, but OK.
     // If this is the first time we're saving the game, then store the participants. No need
     // to store them again.
     const isFirstSave = game.lastSaveId === 0 &&
       await this.asyncGet<unknown>('SELECT 1 FROM games WHERE game_id = ? AND save_id = 0', [game.id]) === undefined;
 
-    // Insert
-    await this.runQuietly(
-      'INSERT INTO games (game_id, save_id, game, players) VALUES (?, ?, ?, ?) ON CONFLICT (game_id, save_id) DO UPDATE SET game = ?',
-      [game.id, game.lastSaveId, gameJSON, game.players.length, gameJSON]);
+    // Insert: the state in the row, the log once per game (SQLiteGameLogs.ts)
+    try {
+      this.db.transaction(() => {
+        const {stateJSON, logLength} = this.gameLogs.store(game.id, game.serialize());
+        this.db.prepare('INSERT INTO games (game_id, save_id, game, players, log_length) VALUES (?, ?, ?, ?, ?) ON CONFLICT (game_id, save_id) DO UPDATE SET game = excluded.game, log_length = excluded.log_length')
+          .run(game.id, game.lastSaveId, stateJSON, game.players.length, logLength);
+      })();
+    } catch (err) {
+      console.error('SQLite:saveGame', err);
+      if (this.throwQuietFailures) {
+        throw err;
+      }
+    }
 
     if (isFirstSave) {
       const participantIds: Array<ParticipantId> = game.players.map(toID);
@@ -236,6 +251,14 @@ export class SQLite implements IDatabase {
       return Promise.resolve();
     }
     return this.runQuietly('DELETE FROM games WHERE rowid IN (SELECT rowid FROM games WHERE game_id = ? ORDER BY save_id DESC LIMIT ?)', [gameId, rollbackCount]);
+  }
+
+  public storageSizes(): Promise<ReadonlyMap<GameId, AdminGameStorage>> {
+    return Promise.resolve(this.gameLogs.storageSizes());
+  }
+
+  public compactGame(gameId: GameId): Promise<AdminGameStorage | undefined> {
+    return this.gameLogs.compactGame(gameId);
   }
 
   public stats(): Promise<{[key: string]: string | number}> {

@@ -1,6 +1,7 @@
 import {Color} from '../Color';
 import {LANGUAGE} from '../constants';
 import {Theme} from '../theme/Theme';
+import {AdminGameStorage} from './AdminGameStorage';
 
 // Contract between admin API (server) and admin overview (client): both sides read and write exactly this shape.
 
@@ -50,6 +51,8 @@ export type AdminGameSummary = {
   aiEngine?: 'rust' | 'typescript';
   /** Version of the Rust AI of that game (aiVersionOfGame) */
   aiVersion?: string;
+  /** Space in the database (local games, where the database can tell it) */
+  storage?: AdminGameStorage;
 };
 
 export type AdminDeleteGameRequest = {

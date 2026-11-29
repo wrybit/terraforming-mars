@@ -1,0 +1,114 @@
+import {expect} from 'chai';
+import BetterSqlite3 = require('better-sqlite3');
+import {IN_MEMORY_SQLITE_PATH, SQLite} from '../../src/server/database/SQLite';
+import {GameId} from '../../src/common/Types';
+import {testGame} from '../TestGame';
+import {IGame} from '../../src/server/IGame';
+
+class TestSQLite extends SQLite {
+  constructor() {
+    super(IN_MEMORY_SQLITE_PATH, true);
+  }
+  public get database(): BetterSqlite3.Database {
+    return this.db;
+  }
+}
+
+function rows(db: TestSQLite, gameId: GameId) {
+  return db.database.prepare<[GameId], {save_id: number, game: string, log_length: number | null}>(
+    'SELECT save_id, game, log_length FROM games WHERE game_id = ? ORDER BY save_id').all(gameId);
+}
+
+/** Saves of the old format: every row the whole game with its log, no log_length, no game_logs entry. */
+function insertOldSaves(db: TestSQLite, game: IGame, moves: number): Array<unknown> {
+  const states: Array<unknown> = [];
+  for (let saveId = 0; saveId < moves; saveId++) {
+    game.log('Move ${0}', (builder) => builder.number(saveId));
+    const serialized = JSON.parse(JSON.stringify(game.serialize()));
+    states.push(serialized);
+    db.database.prepare('INSERT INTO games (game_id, save_id, game, players) VALUES (?, ?, ?, ?)').run(game.id, saveId, JSON.stringify(serialized), game.players.length);
+  }
+  return states;
+}
+
+describe('SQLiteGameLogs', () => {
+  let db: TestSQLite;
+
+  beforeEach(async () => {
+    db = new TestSQLite();
+    await db.initialize();
+  });
+
+  it('stores the log once and still gives every save its own log', async () => {
+    const [game] = testGame(2);
+    const logs: Array<number> = [];
+    for (let move = 0; move < 4; move++) {
+      game.log('Move ${0}', (builder) => builder.number(move));
+      logs.push(game.gameLog.length);
+      await db.saveGame(game);
+    }
+    const stored = rows(db, game.id);
+    expect(stored.map((row) => row.log_length)).deep.eq(logs);
+    expect(stored.every((row) => JSON.parse(row.game).gameLog === undefined)).is.true;
+    for (let saveId = 0; saveId < 4; saveId++) {
+      expect((await db.getGameVersion(game.id, saveId)).gameLog.length).eq(logs[saveId]);
+    }
+    expect((await db.getGame(game.id)).gameLog).deep.eq(JSON.parse(JSON.stringify(game.gameLog)));
+
+    // Undo: the newest saves go, the game goes on from an older one
+    await db.deleteGameNbrSaves(game.id, 2);
+    const restored = await db.getGame(game.id);
+    expect(restored.gameLog.length).eq(logs[1]);
+  });
+
+  it('converts old saves, each exactly as before, and reports the smaller space', async () => {
+    const [game] = testGame(2);
+    const states = insertOldSaves(db, game, 6);
+    const before = (await db.storageSizes()).get(game.id)!;
+    expect(before.compact).is.false;
+
+    const after = await db.compactGame(game.id);
+    expect(after?.compact).is.true;
+    expect(after!.bytes).lessThan(before.bytes);
+    expect(rows(db, game.id).every((row) => row.log_length !== null)).is.true;
+    for (let saveId = 0; saveId < states.length; saveId++) {
+      expect(await db.getGameVersion(game.id, saveId)).deep.eq(states[saveId]);
+    }
+    // Saved again after converting: still one log, still complete
+    game.log('After');
+    game.lastSaveId = states.length;
+    await db.saveGame(game);
+    expect((await db.getGame(game.id)).gameLog.at(-1)?.message).eq('After');
+    expect((await db.getGameVersion(game.id, 2))).deep.eq(states[2]);
+  });
+
+  it('keeps a save in the old format when its log is not the start of the game log', async () => {
+    const [game] = testGame(2);
+    insertOldSaves(db, game, 3);
+    const odd = JSON.parse(rows(db, game.id)[1].game);
+    odd.gameLog[0].message = 'Other';
+    db.database.prepare('UPDATE games SET game = ? WHERE game_id = ? AND save_id = 1').run(JSON.stringify(odd), game.id);
+
+    const result = await db.compactGame(game.id);
+    expect(result?.compact).is.false;
+    expect(rows(db, game.id).map((row) => row.log_length === null)).deep.eq([false, true, false]);
+    expect((await db.getGameVersion(game.id, 1)).gameLog[0].message).eq('Other');
+  });
+
+  it('never shortens the stored log when a game is saved with a dropped log', async () => {
+    const [game] = testGame(2);
+    await db.saveGame(game);
+    const length = game.gameLog.length;
+    game.gameLog = [];
+    await db.saveGame(game);
+    expect((await db.getGame(game.id)).gameLog.length).eq(length);
+  });
+
+  it('forgets the log of a deleted game', async () => {
+    const [game] = testGame(2);
+    await db.saveGame(game);
+    await db.deleteGame(game.id);
+    expect(db.database.prepare('SELECT COUNT(*) AS n FROM game_logs').get()).deep.eq({n: 0});
+    expect(await db.compactGame(game.id)).is.undefined;
+  });
+});

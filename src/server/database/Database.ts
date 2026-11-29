@@ -3,17 +3,30 @@ import {SQLite} from './SQLite';
 import {IDatabase} from './IDatabase';
 import {LocalFilesystem} from './LocalFilesystem';
 import {MetricsDelegate} from './MetricsDelegate';
+import {IGameStorage, isGameStorage} from './GameStorage';
 
 export class Database {
   private static instance: IDatabase;
 
   private constructor() {}
 
+  // The database itself behind the metrics, for what is not part of IDatabase (fork: GameStorage.ts)
+  private static backend: IDatabase | undefined;
+
   public static getInstance() {
     if (!Database.instance) {
-      Database.instance = new MetricsDelegate(Database.createInstance());
+      Database.backend = Database.createInstance();
+      Database.instance = new MetricsDelegate(Database.backend);
     }
     return Database.instance;
+  }
+
+  /** Space per game and storing old games without repetition; undefined where the database cannot. */
+  public static gameStorage(): IGameStorage | undefined {
+    // Tests replace getInstance with their own database, which then stands for the backend
+    const database = Database.getInstance();
+    const backend = Database.backend ?? database;
+    return isGameStorage(backend) ? backend : undefined;
   }
 
   private static createInstance(): IDatabase {
