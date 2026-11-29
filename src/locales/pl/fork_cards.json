@@ -937,5 +937,9 @@
   "Place the greenery first": "Najpierw umieść zieleń",
   "${0} could not place a greenery next to the ocean": "${0} nie może umieścić zieleni obok oceanu",
   "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Ten ocean dodaje obszary erozji, przez co może zabraknąć miejsca na zieleń. Umieszczenie najpierw zieleni oznacza utratę jej premii za sąsiedztwo z nowym oceanem",
-  "${0} had no action to take for Head Start": "${0} nie miał(a) żadnej akcji do wykonania dla Szybkiego Startu"
+  "${0} had no action to take for Head Start": "${0} nie miał(a) żadnej akcji do wykonania dla Szybkiego Startu",
+  "Select the next player to attack": "Wybierz następnego gracza do zaatakowania",
+  "Attack": "Atakuj",
+  "Attack the remaining players in any order": "Zaatakuj pozostałych graczy w dowolnej kolejności",
+  "${0} has no fighters left on ${1}, so the attack ends": "${0} nie ma już myśliwców na ${1}, więc atak się kończy"
 }
