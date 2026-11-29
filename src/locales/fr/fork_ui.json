@@ -1505,5 +1505,7 @@
   "Size": "Taille",
   "Old format: converting saves space": "Ancien format : la conversion libère de l'espace",
   "Could not convert ${0}": "Impossible de convertir ${0}",
-  "${0} keeps some saves in the old format (see the server log)": "${0} garde des sauvegardes dans l'ancien format (voir le journal du serveur)"
+  "${0} keeps some saves in the old format (see the server log)": "${0} garde des sauvegardes dans l'ancien format (voir le journal du serveur)",
+  "Exempt addresses": "Adresses exemptées",
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Adresses IP ou noms d'hôte (p. ex. DynDNS) séparés par des espaces, sans limite de parties ni délai minimum entre les entrées. Les noms d'hôte sont résolus toutes les 5 minutes."
 }

@@ -285,6 +285,16 @@ describe('PlayerInput', () => {
       expect(JSON.parse(res.content).id).eq(RESPONDING_TOO_QUICKLY);
     });
 
+    it('does not limit input from an exempt address', async () => {
+      const handler = new PlayerInput(1000, () => true);
+      player.inputRequestedAt = 5000;
+      clock.millis = 5999;
+
+      await send(handler, player.id, '}{');
+      expect(res.statusCode).eq(statusCode.badRequest);
+      expect(JSON.parse(res.content).id).is.undefined;
+    });
+
     it('a rejected input does not restart the interval', async () => {
       const handler = new PlayerInput(1000);
       player.inputRequestedAt = 5000;
