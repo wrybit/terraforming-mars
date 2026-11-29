@@ -1,4 +1,5 @@
 import contract from './trainingExportContract.json';
+import {ExportedSave} from './trainingExportSaves';
 
 /**
  * Sharing finished games for the AI training (admin settings, tab "Export"): 'off', 'manual' = a button per
@@ -14,7 +15,12 @@ export const TRAINING_SHARE_RECEIVER_URL = 'https://terraforming-mars.baiz.org/a
 /** File format and limits, shared with the receiver (it reads the same JSON file). */
 export const TRAINING_EXPORT_CONTRACT = contract;
 
-/** One exported game: every save, the decisions of AI and humans and the ratings of AI decisions. */
+/**
+ * One exported game: every save, the decisions of AI and humans and the ratings of AI decisions.
+ *
+ * The saves carry no repetition: the game log once, the first save complete and every later one as its change
+ * (read them with `decodeSaves` of trainingExportSaves.ts).
+ */
 export type TrainingExport = {
   format: string,
   version: number,
@@ -24,7 +30,9 @@ export type TrainingExport = {
   /** Player names, the game name, Discord ids and rating texts removed */
   anonymous: boolean,
   meta: TrainingExportMeta,
-  saves: Array<{saveId: number, game: unknown}>,
+  /** Final game log; the log of every save is the start of it */
+  gameLog: Array<unknown>,
+  saves: Array<ExportedSave>,
   decisions: Array<unknown>,
   feedback: Array<unknown>,
 };
