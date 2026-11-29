@@ -783,5 +783,6 @@
   "Place the ocean first": "Placer d'abord l'océan",
   "Place the greenery first": "Placer d'abord la forêt",
   "${0} could not place a greenery next to the ocean": "${0} n'a pas pu placer de forêt à côté de l'océan",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Cet océan ajoute des tuiles Érosion, qui peuvent ne laisser aucune place pour la forêt. Placer la forêt d'abord fait perdre son bonus d'adjacence avec le nouvel océan"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Cet océan ajoute des tuiles Érosion, qui peuvent ne laisser aucune place pour la forêt. Placer la forêt d'abord fait perdre son bonus d'adjacence avec le nouvel océan",
+  "${0} had no action to take for Head Start": "${0} n'avait aucune action possible pour Longueur d'Avance"
 }

@@ -7,7 +7,7 @@ import {RandomMAOptionType} from '../../../common/ma/RandomMAOptionType';
 import {CardName} from '../../../common/cards/CardName';
 import {BotFeature} from '../../../common/ai/aiSupportContract';
 import {rustAiSupportFile} from './rustAiSupportFile';
-import {aiCardListLimits} from '../../../common/ai/aiSetupLimits';
+import {AI_UNKNOWN_CARDS, aiCardListLimits, aiCardModuleOf} from '../../../common/ai/aiSetupLimits';
 import {cardModuleOf} from '../../cards/cardModuleOf';
 
 // Rust board names (its data/board-<name>.json) by TS board name
@@ -38,6 +38,20 @@ const NEUTRAL = new Set<string>([
   ...SWITCHES.map(([option]) => option),
 ]);
 
+// Where the cards the Rust AI does not know (AI_UNKNOWN_CARDS) would be dealt from the piles. The mirror's setup names
+// every card of every pile (`setupOf`), and the bot refuses a setup with a card it does not know.
+const UNKNOWN_CARDS_DEALT: ReadonlyArray<{name: CardName, dealt: (options: GameOptions) => boolean}> = [
+  {name: CardName.HEAD_START, dealt: (options) => options.promoCardsOption && options.preludeExtension},
+];
+
+/** Bans the cards the Rust AI does not know from a game with Rust AI players; the other players don't get them either. */
+export function banRustUnknownCards(options: GameOptions): void {
+  const missing = Array.from(AI_UNKNOWN_CARDS).filter((card) => !options.bannedCards.includes(card));
+  if (missing.length > 0) {
+    options.bannedCards = [...options.bannedCards, ...missing];
+  }
+}
+
 /**
  * The setup in the Rust text form, or a reason why the Rust bot cannot play it (an expansion or variant it does
  * not know). The caller keeps the TS AI for such games.
@@ -59,11 +73,15 @@ export function rustOptionsText(options: GameOptions, playerCount: number,
     return {unsupported: 'custom milestone lists'};
   }
   // Card lists only shape the piles the bot gets dealt; it has to know every listed card (same rule as the form)
-  const modulesOf = (list: ReadonlyArray<CardName>) => list.map(cardModuleOf);
+  const modulesOf = (list: ReadonlyArray<CardName>) => list.map((card) => aiCardModuleOf(card, cardModuleOf));
   const cardLists = aiCardListLimits({customCorporations: modulesOf(options.customCorporationsList),
     customPreludes: modulesOf(options.customPreludes), includedCards: modulesOf(options.includedCards)}, expansions);
   if (cardLists.length > 0) {
     return {unsupported: `cards the AI does not know in ${cardLists.join(', ')}`};
+  }
+  const unknown = UNKNOWN_CARDS_DEALT.filter((card) => card.dealt(options) && !options.bannedCards.includes(card.name));
+  if (unknown.length > 0) {
+    return {unsupported: `cards the AI does not know: ${unknown.map((card) => card.name).join(', ')}`};
   }
   const record = options as unknown as Record<string, unknown>;
   for (const [option, value] of Object.entries(record)) {

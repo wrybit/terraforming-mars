@@ -29,7 +29,7 @@ import {RandomMAOptionType} from '../../common/ma/RandomMAOptionType';
 import {validateCustomMAExpansions} from '../ma/MilestoneAwardSelector';
 import {AiEngineDecision, aiBlockerText, aiOptionsInEffect} from '../../common/ai/aiCompatibility';
 import {decideAiEngine as decideServerAiEngine} from '../ai/aiEngineChoice';
-import {rustOptionsText} from '../ai/rust/rustSetup';
+import {banRustUnknownCards, rustOptionsText} from '../ai/rust/rustSetup';
 import {logGameLifecycle} from '../logs/gameLifecycleLog';
 
 import {isObject} from '@/common/utils/utils';
@@ -256,6 +256,7 @@ export class ApiCreateGame extends Handler {
       if (decision.engine !== 'rust') {
         throw RouteError.badRequest(`AI players are not available with: ${decision.reasons.map(aiBlockerText).join(', ') || 'this server (no Rust AI installed)'}`);
       }
+      banRustUnknownCards(gameOptions);
       // The setup check of the Rust mirror is the last word: what it refuses gets no AI, never a silent TypeScript AI
       const mirror = decision.engine === 'rust' ? rustOptionsText(gameOptions, players.length) : undefined;
       if (mirror !== undefined && 'unsupported' in mirror) {

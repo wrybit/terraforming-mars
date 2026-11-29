@@ -538,5 +538,6 @@
   "Place the ocean first": "Aseta meri ensin",
   "Place the greenery first": "Aseta viheralue ensin",
   "${0} could not place a greenery next to the ocean": "${0} ei voinut asettaa viheraluetta meren viereen",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Tämä meri lisää eroosiolaattoja, jolloin viheralueelle ei ehkä jää tilaa. Jos asetat viheralueen ensin, menetät sen bonuksen uuden meren vieressä olemisesta"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Tämä meri lisää eroosiolaattoja, jolloin viheralueelle ei ehkä jää tilaa. Jos asetat viheralueen ensin, menetät sen bonuksen uuden meren vieressä olemisesta",
+  "${0} had no action to take for Head Start": "${0} ei voinut suorittaa yhtään toimintoa Varaslähtöä varten"
 }
