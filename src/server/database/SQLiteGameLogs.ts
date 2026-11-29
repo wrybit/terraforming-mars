@@ -26,9 +26,40 @@ export class SQLiteGameLogs {
 
   public initialize(): void {
     this.db().exec('CREATE TABLE IF NOT EXISTS game_logs(game_id varchar NOT NULL, log text NOT NULL, PRIMARY KEY (game_id))');
+    // Work left for the next start; 'vacuum': converted games freed space inside the file
+    this.db().exec('CREATE TABLE IF NOT EXISTS game_storage_tasks(name varchar NOT NULL, PRIMARY KEY (name))');
     const columns = this.db().prepare<[], {name: string}>('PRAGMA table_info(games)').all();
     if (!columns.some((column) => column.name === 'log_length')) {
       this.db().exec('ALTER TABLE games ADD COLUMN log_length integer');
+    }
+    this.maybeReclaimSpace();
+  }
+
+  /**
+   * Gives the space of converted games back to the disk (VACUUM). SQLite only reuses freed pages inside the file;
+   * shrinking it rewrites the whole database and blocks the server meanwhile (about a minute for 4 GB), so it
+   * happens once at the start after a conversion, before anybody plays (servers update while nobody plays).
+   */
+  private maybeReclaimSpace(): void {
+    if (this.db().prepare('SELECT 1 FROM game_storage_tasks WHERE name = ?').get('vacuum') === undefined) {
+      return;
+    }
+    const bytes = () => {
+      const pages = this.db().prepare<[], {page_count: number}>('PRAGMA page_count').get()?.page_count ?? 0;
+      const pageSize = this.db().prepare<[], {page_size: number}>('PRAGMA page_size').get()?.page_size ?? 0;
+      return pages * pageSize;
+    };
+    const before = bytes();
+    const startMs = Date.now();
+    try {
+      this.db().exec('VACUUM');
+      // In WAL mode the rewritten pages pass through the log file first; give its space back too
+      this.db().pragma('wal_checkpoint(TRUNCATE)');
+      this.db().prepare('DELETE FROM game_storage_tasks WHERE name = ?').run('vacuum');
+      console.log(`SQLite: space of converted games given back, ${Math.round(before / 1e6)} MB -> ${Math.round(bytes() / 1e6)} MB in ${Math.round((Date.now() - startMs) / 1000)} s`);
+    } catch (error) {
+      // E.g. a full disk: the database stays as it was and the next start tries again
+      console.error('SQLite: giving back the space of converted games failed, tried again at the next start:', error);
     }
   }
 
@@ -128,6 +159,9 @@ export class SQLiteGameLogs {
     }
     if (failures > 0) {
       console.error(`SQLite: ${failures} of ${saveIds.length} saves of game ${gameId} stay in the old format`);
+    }
+    if (failures < saveIds.length) {
+      this.db().prepare('INSERT INTO game_storage_tasks (name) VALUES (?) ON CONFLICT (name) DO NOTHING').run('vacuum');
     }
     this.sizes?.byGame.delete(gameId);
     return this.sizeOf(gameId);
