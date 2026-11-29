@@ -55,7 +55,7 @@ async function probeReceiver(url: string): Promise<void> {
 async function postUpload(url: string, body: Buffer, key: string): Promise<void> {
   const response = await fetch(url, {
     method: 'POST',
-    headers: {'content-type': 'application/json', 'content-encoding': 'gzip', [TRAINING_EXPORT_CONTRACT.uploadHeader]: key},
+    headers: {'content-type': 'application/json', 'content-encoding': TRAINING_EXPORT_CONTRACT.contentEncoding, [TRAINING_EXPORT_CONTRACT.uploadHeader]: key},
     body: new Uint8Array(body),
     signal: AbortSignal.timeout(UPLOAD_TIMEOUT_MS),
   });
