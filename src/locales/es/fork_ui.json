@@ -2722,5 +2722,14 @@
   "Goals of this game": "Metas de esta partida",
   "Fits your starting cards:": "Encaja con tus cartas iniciales:",
   "${0} M€ each, max. ${1}": "${0} M€ cada uno, máx. ${1}",
-  "This action is no longer possible. Choose another one.": "Esta acción ya no es posible. Elige otra."
+  "This action is no longer possible. Choose another one.": "Esta acción ya no es posible. Elige otra.",
+  "Storage": "Almacenamiento",
+  "${0} games in the old format: ${1}": "${0} partidas en el formato antiguo: ${1}",
+  "Convert all": "Convertir todas",
+  "Stop": "Detener",
+  "Stopping…": "Deteniendo…",
+  "Size": "Tamaño",
+  "Old format: converting saves space": "Formato antiguo: convertir ahorra espacio",
+  "Could not convert ${0}": "No se pudo convertir ${0}",
+  "${0} keeps some saves in the old format (see the server log)": "${0} conserva algunas partidas guardadas en el formato antiguo (ver el registro del servidor)"
 }

@@ -1206,5 +1206,14 @@
   "Goals of this game": "Ziele dieser Partie",
   "Fits your starting cards:": "Passt zu deinen Startkarten:",
   "${0} M€ each, max. ${1}": "je ${0} M€, max. ${1}",
-  "This action is no longer possible. Choose another one.": "Diese Aktion ist nicht mehr möglich. Wähle eine andere."
+  "This action is no longer possible. Choose another one.": "Diese Aktion ist nicht mehr möglich. Wähle eine andere.",
+  "Storage": "Speicherplatz",
+  "${0} games in the old format: ${1}": "${0} Partien im alten Format: ${1}",
+  "Convert all": "Alle umwandeln",
+  "Stop": "Stoppen",
+  "Stopping…": "Wird gestoppt…",
+  "Size": "Größe",
+  "Old format: converting saves space": "Altes Format: Umwandeln spart Platz",
+  "Could not convert ${0}": "${0} konnte nicht umgewandelt werden",
+  "${0} keeps some saves in the old format (see the server log)": "${0} behält einige Spielstände im alten Format (siehe Server-Log)"
 }

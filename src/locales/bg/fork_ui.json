@@ -2395,5 +2395,14 @@
   "Goals of this game": "Цели на тази игра",
   "Fits your starting cards:": "Подходящи начални карти:",
   "${0} M€ each, max. ${1}": "по ${0} M€, макс. ${1}",
-  "This action is no longer possible. Choose another one.": "Това действие вече не е възможно. Изберете друго."
+  "This action is no longer possible. Choose another one.": "Това действие вече не е възможно. Изберете друго.",
+  "Storage": "Хранилище",
+  "${0} games in the old format: ${1}": "${0} игри в стария формат: ${1}",
+  "Convert all": "Преобразувай всички",
+  "Stop": "Спри",
+  "Stopping…": "Спиране…",
+  "Size": "Размер",
+  "Old format: converting saves space": "Стар формат: преобразуването освобождава място",
+  "Could not convert ${0}": "${0} не може да се преобразува",
+  "${0} keeps some saves in the old format (see the server log)": "${0} запазва някои записи в стария формат (вижте сървърния дневник)"
 }

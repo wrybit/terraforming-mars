@@ -1821,5 +1821,14 @@
   "Goals of this game": "このゲームの目標",
   "Fits your starting cards:": "合う初期カード：",
   "${0} M€ each, max. ${1}": "各${0} M€、最大${1}",
-  "This action is no longer possible. Choose another one.": "このアクションはもう実行できません。別のアクションを選んでください。"
+  "This action is no longer possible. Choose another one.": "このアクションはもう実行できません。別のアクションを選んでください。",
+  "Storage": "保存容量",
+  "${0} games in the old format: ${1}": "旧形式のゲーム ${0} 件：${1}",
+  "Convert all": "すべて変換",
+  "Stop": "停止",
+  "Stopping…": "停止中…",
+  "Size": "サイズ",
+  "Old format: converting saves space": "旧形式：変換すると容量を節約できます",
+  "Could not convert ${0}": "${0} を変換できませんでした",
+  "${0} keeps some saves in the old format (see the server log)": "${0} の一部のセーブは旧形式のままです（サーバーログを参照）"
 }
