@@ -1444,5 +1444,6 @@
   "Goals": "Tavoitteet",
   "Goals of this game": "Tämän pelin tavoitteet",
   "Fits your starting cards:": "Sopivat aloituskortit:",
-  "${0} M€ each, max. ${1}": "${0} M€ kpl, enint. ${1}"
+  "${0} M€ each, max. ${1}": "${0} M€ kpl, enint. ${1}",
+  "This action is no longer possible. Choose another one.": "Tämä toiminto ei ole enää mahdollinen. Valitse toinen."
 }

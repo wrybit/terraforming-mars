@@ -20,6 +20,7 @@ import {SpendableResource, SPENDABLE_RESOURCES, SPENDABLE_CARD_RESOURCES, Spenda
 import {IAward} from './awards/IAward';
 import {ICard, isIActionCard, IActionCard} from './cards/ICard';
 import {IMilestone} from './milestones/IMilestone';
+import {BaseMerchant} from '@/server/milestones/BaseMerchant';
 import {IProjectCard} from './cards/IProjectCard';
 import {OrOptions} from './inputs/OrOptions';
 import {PartyHooks} from './turmoil/parties/PartyHooks';
@@ -54,6 +55,8 @@ import {UndoActionOption} from './inputs/UndoActionOption';
 import {PathfindersExpansion} from './pathfinders/PathfindersExpansion';
 import {ColoniesHandler} from './colonies/ColoniesHandler';
 import {MonsInsurance} from './cards/promo/MonsInsurance';
+import {HeadStart} from './cards/promo/HeadStart';
+import {InputError} from './inputs/InputError';
 import {InputResponse} from '../common/inputs/InputResponse';
 import {Tags} from './player/Tags';
 import {Colonies} from './player/Colonies';
@@ -90,6 +93,8 @@ import {DevToolsPlayerState, emptyDevToolsPlayerState} from '../common/devtools/
 import {Turmoil} from './turmoil/Turmoil';
 
 const THROW_STATE_ERRORS = Boolean(process.env.THROW_STATE_ERRORS);
+// Answer to an action chosen from a menu that its stock no longer covers; the menu stays open
+const ACTION_NO_LONGER_POSSIBLE = 'This action is no longer possible. Choose another one.';
 const DEFAULT_GLOBAL_PARAMETER_STEPS = {
   [GlobalParameter.OCEANS]: 0,
   [GlobalParameter.OXYGEN]: 0,
@@ -1052,6 +1057,10 @@ export class Player implements IPlayer {
       cards,
       {selectBlueCardAction: true})
       .andThen(([card]) => {
+        // The menu can be older than the stock (e.g. heat spent meanwhile): refused before anything happens
+        if (!card.canAct(this)) {
+          throw new InputError(ACTION_NO_LONGER_POSSIBLE);
+        }
         this.game.log('${0} used ${1} action', (b) => b.player(this).card(card));
         this.inCardContext(card.name, () => this.defer(card.action(this)));
         this.actionsThisGeneration.add(card.name);
@@ -1189,12 +1198,7 @@ export class Player implements IPlayer {
     } else {
       const baseCost = this.milestoneCost();
       const cost = baseCost + ((milestone.name === 'Briber') ? 12 : 0);
-      let reserveUnits = Units.EMPTY;
-      if (milestone.name === 'Merchant') {
-        reserveUnits = Units.every(2);
-      } else if (milestone.name === 'Merchant3') {
-        reserveUnits = Units.every(3);
-      }
+      const reserveUnits = (milestone instanceof BaseMerchant) ? milestone.reserveUnits : Units.EMPTY;
       this.game.defer(new SelectPaymentDeferred(this, cost, {title: 'Select how to pay for milestone', reserveUnits: reserveUnits})).andThen(() => {
         recordClaim();
       });
@@ -1531,12 +1535,7 @@ export class Player implements IPlayer {
   }
 
   private headStartIsInEffect() {
-    if (this.game.phase === Phase.PRELUDES && this.playedCards.has(CardName.HEAD_START)) {
-      if (this.actionsTakenThisRound < 2) {
-        return true;
-      }
-    }
-    return false;
+    return HeadStart.actionsRemaining(this) > 0;
   }
 
   /**
@@ -1632,23 +1631,52 @@ export class Player implements IPlayer {
         }
 
         this.setWaitingFor(orOptions, () => game.drainQueue(() => {
-          if (this.pendingInitialActions.length === 0) {
-            this.incrementActionsTaken();
-          }
           this.timer.rebate(constants.BONUS_SECONDS_PER_ACTION * 1000);
-          this.takeAction();
+          // All of the corporations' first actions together make one action.
+          if (this.pendingInitialActions.length > 0) {
+            this.takeAction();
+          } else {
+            this.finishAction(headStartIsInEffect);
+          }
         }));
+        return;
+      }
+
+      const actions = this.getActions();
+      // Head Start's actions are not optional, so one is only lost when there is nothing to do.
+      if (headStartIsInEffect && actions.options.length === 0) {
+        game.log('${0} had no action to take for Head Start', (b) => b.player(this));
+        this.finishHeadStartAction();
         return;
       }
 
       // Starting point for "Cancel" (actionStart.ts): kept before the action menu is shown
       rememberActionStart(this);
-      this.actionMenu = this.getActions();
-      this.setWaitingFor(this.actionMenu, () => game.drainQueue(() => {
-        this.incrementActionsTaken();
-        this.takeAction();
-      }));
+      this.actionMenu = actions;
+      this.setWaitingFor(this.actionMenu, () => game.drainQueue(() => this.finishAction(headStartIsInEffect)));
     });
+  }
+
+  /** Counts the action the player just took and moves on to their next one. */
+  private finishAction(headStartAction: boolean): void {
+    if (headStartAction) {
+      this.actionsTakenThisGame++;
+      this.finishHeadStartAction();
+    } else {
+      this.incrementActionsTaken();
+      this.takeAction();
+    }
+  }
+
+  /** Uses up one Head Start action and moves on to the player's next action. */
+  private finishHeadStartAction(): void {
+    HeadStart.useAction(this);
+    // Head Start was the last prelude: hand the turn on rather than falling into the action phase.
+    if (this.game.phase === Phase.PRELUDES && !this.headStartIsInEffect() && this.preludeCardsInHand.length === 0) {
+      this.game.playerIsFinishedTakingActions();
+      return;
+    }
+    this.takeAction();
   }
 
   private incrementActionsTaken(): void {
@@ -1657,8 +1685,10 @@ export class Player implements IPlayer {
   }
 
   public /* for testing */ getActions() {
+    const headStartInEffect = this.headStartIsInEffect();
+    const firstAction = headStartInEffect ? HeadStart.actionsRemaining(this) >= 2 : this.actionsTakenThisRound === 0;
     const action = new OrOptions()
-      .setTitle(this.actionsTakenThisRound === 0 ? 'Take your first action' : 'Take your next action')
+      .setTitle(firstAction ? 'Take your first action' : 'Take your next action')
       .setButtonLabel('Take action');
 
     const claimableMilestones = this.claimableMilestones();
@@ -1687,6 +1717,9 @@ export class Player implements IPlayer {
       const convertHeat = new ConvertHeat();
       if (convertHeat.canAct(this)) {
         const option = new SelectOption('Convert 8 heat into temperature', 'Convert heat').andThen(() => {
+          if (!convertHeat.canAct(this)) {
+            throw new InputError(ACTION_NO_LONGER_POSSIBLE);
+          }
           return convertHeat.action(this);
         });
         if (convertHeat.warnings.size > 0) {
@@ -1739,7 +1772,8 @@ export class Player implements IPlayer {
     if (this.game.players.length > 1 &&
       this.actionsTakenThisRound > 0 &&
       !this.game.gameOptions.fastModeOption &&
-      this.allOtherPlayersHavePassed() === false) {
+      this.allOtherPlayersHavePassed() === false &&
+      !headStartInEffect) {
       action.options.push(this.endTurnOption());
     }
 
@@ -1762,11 +1796,16 @@ export class Player implements IPlayer {
       action.options.push(duneActions);
     }
 
-    // Standard Projects
-    action.options.push(this.getStandardProjectOption());
+    // Standard Projects. During Head Start, only options the player can take are offered.
+    const standardProjects = this.getStandardProjectOption();
+    if (standardProjects.config?.enabled?.includes(true) || !headStartInEffect) {
+      action.options.push(standardProjects);
+    }
 
-    // Pass
-    action.options.push(this.passOption());
+    // Pass. Head Start's actions can't be passed.
+    if (!headStartInEffect) {
+      action.options.push(this.passOption());
+    }
 
     // Sell patents
     const sellPatents = new SellPatentsStandardProject();
@@ -1775,7 +1814,7 @@ export class Player implements IPlayer {
     }
 
     // Propose undo action only if you have done one action this turn
-    if (this.actionsTakenThisRound > 0 && this.game.gameOptions.undoOption) {
+    if (this.actionsTakenThisRound > 0 && this.game.gameOptions.undoOption && !headStartInEffect) {
       action.options.push(new UndoActionOption());
     }
 

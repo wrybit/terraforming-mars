@@ -6,6 +6,7 @@ import {Phase} from '../../../common/Phase';
 import {registerGameLoadedHook, registerProcessedHook} from '../aiHook';
 import {isSimulating} from '../simulationSandbox';
 import {RustMirror} from './RustMirror';
+import {onGameGone} from '../../database/gameGone';
 
 function hasRustPlayer(game: IGame): boolean {
   return game.players.some((player: IPlayer) => player.aiEngine === 'rust');
@@ -22,6 +23,8 @@ export function installRustAi(): void {
       mirror?.close();
     }
   });
+  // A running game deleted (admin area, its player in the lobby) leaves no bot processes behind
+  onGameGone((gameId) => RustMirror.closeGame(gameId));
   registerGameLoadedHook((game, loadedSaveId) => {
     if (!isSimulating() && hasRustPlayer(game) && game.phase !== Phase.END) {
       RustMirror.loaded(game, loadedSaveId);

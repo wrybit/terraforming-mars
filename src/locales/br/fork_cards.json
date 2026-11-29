@@ -1412,5 +1412,10 @@
   "Place the ocean first": "Colocar o oceano primeiro",
   "Place the greenery first": "Colocar a vegetação primeiro",
   "${0} could not place a greenery next to the ocean": "${0} não pôde colocar uma vegetação ao lado do oceano",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Este oceano adiciona tiles de erosão, que podem não deixar espaço para a vegetação. Colocar a vegetação primeiro abre mão do bônus por ficar ao lado do novo oceano"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "Este oceano adiciona tiles de erosão, que podem não deixar espaço para a vegetação. Colocar a vegetação primeiro abre mão do bônus por ficar ao lado do novo oceano",
+  "${0} had no action to take for Head Start": "${0} não tinha nenhuma ação para fazer com Começando Antes",
+  "Select the next player to attack": "Escolha o próximo jogador a atacar",
+  "Attack": "Atacar",
+  "Attack the remaining players in any order": "Atacar os jogadores restantes em qualquer ordem",
+  "${0} has no fighters left on ${1}, so the attack ends": "${0} não tem mais naves de caça em ${1}, então o ataque termina"
 }

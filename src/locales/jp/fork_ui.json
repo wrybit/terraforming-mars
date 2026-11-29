@@ -1820,5 +1820,6 @@
   "Goals": "目標",
   "Goals of this game": "このゲームの目標",
   "Fits your starting cards:": "合う初期カード：",
-  "${0} M€ each, max. ${1}": "各${0} M€、最大${1}"
+  "${0} M€ each, max. ${1}": "各${0} M€、最大${1}",
+  "This action is no longer possible. Choose another one.": "このアクションはもう実行できません。別のアクションを選んでください。"
 }

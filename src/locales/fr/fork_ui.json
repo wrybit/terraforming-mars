@@ -1495,5 +1495,6 @@
   "Goals": "Buts",
   "Goals of this game": "Buts de cette partie",
   "Fits your starting cards:": "Correspond à vos cartes de départ :",
-  "${0} M€ each, max. ${1}": "${0} M€ chacun, max. ${1}"
+  "${0} M€ each, max. ${1}": "${0} M€ chacun, max. ${1}",
+  "This action is no longer possible. Choose another one.": "Cette action n'est plus possible. Choisissez-en une autre."
 }

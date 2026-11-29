@@ -1,6 +1,7 @@
 import {reactive} from 'vue';
 import {safeLocalStorage} from '@/client/utils/SafeLocalStorage';
 import {isKnownSlowDevice} from '@/client/utils/slowDevice';
+import {browserLanguage} from '@/client/utils/browserLanguage';
 
 export type Preferences = {
   learner_mode: boolean,
@@ -110,6 +111,10 @@ export class PreferencesManager {
       if (value) {
         this._set(key, value);
       }
+    }
+    // Until the person picks a language, the browser's applies; not stored, so a later browser change still applies
+    if (!safeLocalStorage.getItem('lang')) {
+      this._values.lang = browserLanguage();
     }
   }
 

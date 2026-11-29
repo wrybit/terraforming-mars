@@ -35,8 +35,20 @@ export type AiCardListModules = Record<AiCardList, Array<GameModule | undefined>
 /** Looks up the expansion of a card: the create form from its card data, the server from its card manifests. */
 export type CardModuleLookup = (card: CardName) => GameModule | undefined;
 
+/**
+ * Cards of expansions the Rust AI plays that its card catalog lacks: they count as unknown cards in the card lists.
+ *
+ * Head Start: off upstream until 0da3d71b2. The server also bans them from the piles (rustSetup.ts banRustUnknownCards).
+ */
+export const AI_UNKNOWN_CARDS: ReadonlySet<CardName> = new Set([CardName.HEAD_START]);
+
+/** Looks up the expansion of a card for the AI check of card lists; undefined for the cards the AI does not know. */
+export function aiCardModuleOf(card: CardName, moduleOf: CardModuleLookup): GameModule | undefined {
+  return AI_UNKNOWN_CARDS.has(card) ? undefined : moduleOf(card);
+}
+
 export function aiCardListModules(config: NewGameConfig, moduleOf: CardModuleLookup): AiCardListModules {
-  const modules = (list: ReadonlyArray<CardName> | undefined) => (list ?? []).map(moduleOf);
+  const modules = (list: ReadonlyArray<CardName> | undefined) => (list ?? []).map((card) => aiCardModuleOf(card, moduleOf));
   return {
     customCorporations: modules(config.customCorporationsList),
     customPreludes: modules(config.customPreludes),

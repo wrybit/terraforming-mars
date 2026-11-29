@@ -1077,5 +1077,10 @@
   "Place the ocean first": "해양 먼저 배치",
   "Place the greenery first": "녹지 먼저 배치",
   "${0} could not place a greenery next to the ocean": "${0}은(는) 해양 옆에 녹지를 배치할 수 없었습니다",
-  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "이 해양은 침식 타일을 추가하므로 녹지를 놓을 공간이 남지 않을 수 있습니다. 녹지를 먼저 배치하면 새 해양에 인접한 보너스를 받지 못합니다"
+  "This ocean adds erosion tiles, which may leave no space for the greenery. Placing the greenery first gives up its bonus for being next to the new ocean": "이 해양은 침식 타일을 추가하므로 녹지를 놓을 공간이 남지 않을 수 있습니다. 녹지를 먼저 배치하면 새 해양에 인접한 보너스를 받지 못합니다",
+  "${0} had no action to take for Head Start": "${0} 플레이어는 유리한 출발로 수행할 행동이 없었습니다.",
+  "Select the next player to attack": "다음에 공격할 플레이어를 선택하세요",
+  "Attack": "공격",
+  "Attack the remaining players in any order": "남은 플레이어를 순서에 상관없이 공격",
+  "${0} has no fighters left on ${1}, so the attack ends": "${0} 플레이어의 ${1}에 전투기가 남아 있지 않아 공격이 끝납니다"
 }

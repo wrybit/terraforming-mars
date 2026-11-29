@@ -1809,5 +1809,6 @@
   "Goals": "Mål",
   "Goals of this game": "Mål i dette spillet",
   "Fits your starting cards:": "Passer med startkortene dine:",
-  "${0} M€ each, max. ${1}": "${0} M€ hver, maks. ${1}"
+  "${0} M€ each, max. ${1}": "${0} M€ hver, maks. ${1}",
+  "This action is no longer possible. Choose another one.": "Denne handlingen er ikke lenger mulig. Velg en annen."
 }

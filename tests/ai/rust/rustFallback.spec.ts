@@ -76,6 +76,19 @@ describe('Rust AI fallback', () => {
     mirror.close();
   });
 
+  it('ends the bots of a game that is deleted while it runs', async () => {
+    useFakeBot('answer');
+    const {game, player, mirror} = mirrorOf();
+    await mirror.decide(player, new SelectOption('Take your first action'), 'easy');
+    expect(started).has.length(1);
+    expect(started[0].alive).is.true;
+
+    RustMirror.closeGame(game.id);
+
+    expect(started[0].alive).is.false;
+    expect(RustMirror.of(game)).is.undefined;
+  });
+
   it('leaves a decision to the TypeScript AI when the bot does not answer within thinking time plus extra wait', async () => {
     process.env.AI_RUST_EXTRA_WAIT_MS = '100';
     expect(rustDecisionTimeout('easy' as AiLevel)).eq(750 + 100);

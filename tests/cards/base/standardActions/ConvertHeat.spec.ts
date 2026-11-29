@@ -62,6 +62,28 @@ describe('ConvertHeat', () => {
     expect(player.terraformRating).eq(20);
   });
 
+  it('does not spend heat if the action became unaffordable after it was offered', () => {
+    player.heat = 8;
+    expect(card.canAct(player)).eq(true);
+    player.heat = 1;
+    expect(card.action(player)).is.undefined;
+    expect(player.heat).eq(1);
+    expect(game.getTemperature()).eq(-30);
+  });
+
+  it('refuses the menu choice once the heat is gone, and keeps the menu open', () => {
+    game.phase = Phase.ACTION;
+    player.heat = 8;
+    const menu = player.getActions();
+    player.setWaitingFor(menu);
+    player.heat = 1;
+    const index = menu.options.findIndex((option) => option.title === 'Convert 8 heat into temperature');
+    expect(() => player.process({type: 'or', index, response: {type: 'option'}})).to.throw(/no longer possible/);
+    expect(player.heat).eq(1);
+    expect(game.getTemperature()).eq(-30);
+    expect(player.getWaitingFor()).eq(menu);
+  });
+
   it('canAct adds maxtemp warning at MAX_TEMPERATURE', () => {
     player.heat = 8;
     setTemperature(game, MAX_TEMPERATURE);

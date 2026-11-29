@@ -1,9 +1,12 @@
 import {expect} from 'chai';
 import {nextTick} from 'vue';
 import {PreferencesManager} from '@/client/utils/PreferencesManager';
-import {preferenceClass, startPreferenceClasses} from '@/client/utils/preferenceClasses';
+import {preferenceClass, startPreferenceClasses, stopPreferenceClassesForTest} from '@/client/utils/preferenceClasses';
 
 describe('preferenceClasses', () => {
+  // Another test may have started the classes for an earlier `PreferencesManager.INSTANCE` (App.vue)
+  beforeEach(() => stopPreferenceClassesForTest());
+
   afterEach(() => {
     PreferencesManager.INSTANCE.set('reduced_effects', false);
     PreferencesManager.INSTANCE.set('lang', 'en');
