@@ -1,4 +1,5 @@
 import {startGame} from '../ai/rust/startRustGame';
+import {quotaExemptions} from '../server/QuotaExemptions';
 import {DEFAULT_THEME, THEMES, isTheme, themeConflicts} from '../../common/theme/Theme';
 import {duneModuleConflicts} from '../../common/dune/DuneModule';
 import {aiPlayerName, isAiLevel} from '../../common/ai/AiLevel';
@@ -88,7 +89,8 @@ export class ApiCreateGame extends Handler {
   private quotaHandlers: Array<QuotaHandler>;
 
   public constructor(quotaConfigs: Array<QuotaConfig> = getQuotaConfigs(),
-    private readonly decideAiEngine: (config: NewGameConfig, boardName: BoardName) => AiEngineDecision = decideServerAiEngine) {
+    private readonly decideAiEngine: (config: NewGameConfig, boardName: BoardName) => AiEngineDecision = decideServerAiEngine,
+    private readonly isExempt: (address: string) => boolean = (address) => quotaExemptions().isExempt(address)) {
     super();
     this.quotaHandlers = quotaConfigs.map((config) => new QuotaHandler(config));
   }
@@ -206,6 +208,9 @@ export class ApiCreateGame extends Handler {
 
   /** Whether one more game fits into the quota (GAME_QUOTA) of this client */
   public isWithinQuota(ctx: Context): boolean {
+    if (this.isExempt(ctx.ip)) {
+      return true;
+    }
     return this.quotaHandlers.every((handler) => handler.isWithinQuota(ctx));
   }
 
@@ -313,8 +318,10 @@ export class ApiCreateGame extends Handler {
       });
     }
     ctx.gameLoader.add(game);
-    // Only games that are actually created count against the quota.
-    this.quotaHandlers.forEach((handler) => handler.record(ctx));
+    // Only games that are actually created count against the quota; exempt addresses never do.
+    if (!this.isExempt(ctx.ip)) {
+      this.quotaHandlers.forEach((handler) => handler.record(ctx));
+    }
     const aiCount = players.filter((player) => player.aiLevel !== undefined).length;
     const expansions = Object.entries(gameOptions.expansions)
       .filter(([, enabled]) => enabled)

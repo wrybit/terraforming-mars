@@ -23,6 +23,7 @@ import {GameId} from '../../common/Types';
 import {SerializedGame} from '../SerializedGame';
 import {Database} from '../database/Database';
 import {revealsHiddenInformation} from '../actionStart';
+import {quotaExemptions} from '../server/QuotaExemptions';
 
 export const playerInputMetrics = {
   responseInterval: new prometheus.Histogram({
@@ -36,7 +37,8 @@ export const playerInputMetrics = {
 export class PlayerInput extends Handler {
   public static readonly INSTANCE = new PlayerInput();
 
-  public constructor(private readonly minResponseIntervalMs = stringToNumber(process.env.MIN_RESPONSE_INTERVAL_MS, 0)) {
+  public constructor(private readonly minResponseIntervalMs = stringToNumber(process.env.MIN_RESPONSE_INTERVAL_MS, 0),
+    private readonly isExempt: (address: string) => boolean = (address) => quotaExemptions().isExempt(address)) {
     super();
   }
 
@@ -118,7 +120,7 @@ export class PlayerInput extends Handler {
       if (isServerUpdating()) {
         throw new AppError(SERVER_UPDATING, 'The server is being updated. Please wait a moment.');
       }
-      if (this.isRespondingTooQuickly(responseInterval)) {
+      if (this.isRespondingTooQuickly(responseInterval, ctx.ip)) {
         throw new AppError(RESPONDING_TOO_QUICKLY, "You're responding a little too quickly.");
       }
       const entity = JSON.parse(body) as InputResponse;
@@ -167,8 +169,8 @@ export class PlayerInput extends Handler {
     }
   }
 
-  private isRespondingTooQuickly(responseInterval: number | undefined): boolean {
-    if (this.minResponseIntervalMs <= 0) {
+  private isRespondingTooQuickly(responseInterval: number | undefined, address: string): boolean {
+    if (this.minResponseIntervalMs <= 0 || this.isExempt(address)) {
       return false;
     }
     if (responseInterval === undefined) {

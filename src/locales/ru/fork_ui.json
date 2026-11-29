@@ -2327,5 +2327,7 @@
   "Size": "Размер",
   "Old format: converting saves space": "Старый формат: преобразование освободит место",
   "Could not convert ${0}": "Не удалось преобразовать ${0}",
-  "${0} keeps some saves in the old format (see the server log)": "${0}: часть сохранений осталась в старом формате (см. журнал сервера)"
+  "${0} keeps some saves in the old format (see the server log)": "${0}: часть сохранений осталась в старом формате (см. журнал сервера)",
+  "Exempt addresses": "Исключённые адреса",
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-адреса или имена хостов (например, DynDNS) через пробел, без лимита партий и минимального времени между вводами. Имена хостов проверяются каждые 5 минут."
 }

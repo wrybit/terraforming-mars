@@ -1638,5 +1638,7 @@
   "Size": "Méret",
   "Old format: converting saves space": "Régi formátum: az átalakítás helyet takarít meg",
   "Could not convert ${0}": "${0} nem alakítható át",
-  "${0} keeps some saves in the old format (see the server log)": "${0} néhány mentése régi formátumban marad (lásd a szervernaplót)"
+  "${0} keeps some saves in the old format (see the server log)": "${0} néhány mentése régi formátumban marad (lásd a szervernaplót)",
+  "Exempt addresses": "Kivételezett címek",
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Szóközzel elválasztott IP-címek vagy gépnevek (pl. DynDNS), játéklimit és minimális beviteli időköz nélkül. A gépneveket 5 percenként újra feloldja a szerver."
 }

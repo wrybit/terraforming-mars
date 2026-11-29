@@ -307,6 +307,16 @@ describe('ApiCreateGame', () => {
     expect(res2.content).eq('Quota exceeded');
   });
 
+  it('an exempt address is not limited by the quota', async () => {
+    const apiCreateGame = new ApiCreateGame([{limit: 1, perMs: 120_000}], undefined, () => true);
+
+    for (let i = 0; i < 3; i++) {
+      const res = new MockResponse();
+      await postGame(apiCreateGame, new MockRequest(), res);
+      expect(res.statusCode).eq(statusCode.ok);
+    }
+  });
+
   it('a rejected game does not count against the quota', async () => {
     const apiCreateGame = new ApiCreateGame([{limit: 1, perMs: 120_000}]);
 

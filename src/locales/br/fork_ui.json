@@ -2612,5 +2612,7 @@
   "Size": "Tamanho",
   "Old format: converting saves space": "Formato antigo: converter economiza espaço",
   "Could not convert ${0}": "Não foi possível converter ${0}",
-  "${0} keeps some saves in the old format (see the server log)": "${0} mantém alguns salvamentos no formato antigo (veja o log do servidor)"
+  "${0} keeps some saves in the old format (see the server log)": "${0} mantém alguns salvamentos no formato antigo (veja o log do servidor)",
+  "Exempt addresses": "Endereços isentos",
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Endereços IP ou nomes de host (ex.: DynDNS) separados por espaços, sem limite de partidas nem tempo mínimo entre entradas. Os nomes de host são resolvidos a cada 5 minutos."
 }

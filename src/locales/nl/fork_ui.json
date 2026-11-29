@@ -2077,5 +2077,7 @@
   "Size": "Grootte",
   "Old format: converting saves space": "Oud formaat: omzetten bespaart ruimte",
   "Could not convert ${0}": "${0} kon niet worden omgezet",
-  "${0} keeps some saves in the old format (see the server log)": "${0} houdt enkele opslagpunten in het oude formaat (zie het serverlog)"
+  "${0} keeps some saves in the old format (see the server log)": "${0} houdt enkele opslagpunten in het oude formaat (zie het serverlog)",
+  "Exempt addresses": "Uitgezonderde adressen",
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-adressen of hostnamen (bijv. DynDNS), gescheiden door spaties, zonder spellimiet en minimale tijd tussen invoer. Hostnamen worden elke 5 minuten opnieuw opgezocht."
 }

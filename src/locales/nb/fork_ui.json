@@ -1819,5 +1819,7 @@
   "Size": "Størrelse",
   "Old format: converting saves space": "Gammelt format: konvertering sparer plass",
   "Could not convert ${0}": "Kunne ikke konvertere ${0}",
-  "${0} keeps some saves in the old format (see the server log)": "${0} beholder noen lagringer i det gamle formatet (se serverloggen)"
+  "${0} keeps some saves in the old format (see the server log)": "${0} beholder noen lagringer i det gamle formatet (se serverloggen)",
+  "Exempt addresses": "Unntatte adresser",
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-adresser eller vertsnavn (f.eks. DynDNS) skilt med mellomrom, uten spillgrense og minste tid mellom inndata. Vertsnavn slås opp på nytt hvert 5. minutt."
 }
