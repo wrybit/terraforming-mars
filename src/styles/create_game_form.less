@@ -798,6 +798,24 @@ a.create-game-info-box-more {
   color: #eee;
 }
 
+// Small select at the end of an option row (victory points), as compact as a switch
+.create-game-select {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #eee;
+  font: inherit;
+  cursor: pointer;
+
+  option {
+    background: #222;
+    color: #eee;
+  }
+}
+
 // Switch: a real checkbox, just drawn differently
 .create-game-switch {
   appearance: none;
@@ -910,16 +928,6 @@ a.create-game-info-box-more {
 
   &.create-game-segmented--sub {
     margin: 2px 0 4px 16px;
-  }
-
-  // Inside an option row (victory points): as small as the switches next to it
-  &.create-game-segmented--compact {
-    flex: 0 0 auto;
-    padding: 2px;
-
-    button {
-      padding: 3px 10px;
-    }
   }
 
   // Four segments (manual milestones from an import): single words must not stick out of their segment
