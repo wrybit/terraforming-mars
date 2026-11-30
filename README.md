@@ -2,7 +2,7 @@
 
 A fork of [terraforming-mars/terraforming-mars](https://github.com/terraforming-mars/terraforming-mars) with a redesigned interface, a lobby, a phone layout and AI opponents. Rules and cards are the same as in the original.
 
-**[Showcase Gallery](https://tm.baiz.org/showcase-gallery/)** · screenshots of about 110 views on desktop, tablet and phone, to see the fork before you install it.<br>
+**[Showcase Gallery](https://tm.baiz.org/showcase-gallery/)** · screenshots of most views for desktop, tablet and phone, to see the fork before you install it.<br>
 **[Wiki](https://github.com/wrybit/terraforming-mars/wiki)** · playing, hosting and the admin pages.<br>
 **[Changelog](https://tm.baiz.org/showcase-gallery/feature-log)** · what changed, day by day.
 
