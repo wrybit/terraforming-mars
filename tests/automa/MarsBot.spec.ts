@@ -39,9 +39,9 @@ describe('MarsBot', () => {
   });
 
   for (const run of [
-    {options: {expansions: {venus: true}}, floaters: 2, titan: 0},
-    {options: {expansions: {colonies: true}}, floaters: 0, titan: 2},
-    {options: {expansions: {venus: true, colonies: true}}, floaters: 2, titan: 0},
+    {options: {venusNextExtension: true}, floaters: 2, titan: 0},
+    {options: {coloniesExtension: true}, floaters: 0, titan: 2},
+    {options: {venusNextExtension: true, coloniesExtension: true}, floaters: 2, titan: 0},
   ]) {
     it(`keeps floaters where the expansions put them, ${JSON.stringify(run)}`, () => {
       const marsBot = newMarsBot(run.options);
@@ -54,7 +54,7 @@ describe('MarsBot', () => {
     });
   }
 
-  for (const options of [{expansions: {venus: true}}, {expansions: {colonies: true}}]) {
+  for (const options of [{venusNextExtension: true}, {coloniesExtension: true}]) {
     it(`cannot spend more floaters than it has, ${JSON.stringify(options)}`, () => {
       const marsBot = newMarsBot(options);
       marsBot.addFloaters(1);

@@ -58,8 +58,9 @@ export class MarsBot implements IMarsBot {
     this.humanPlayer = game.players[0];
     this.marsBotBoard = new MarsBotBoard(boardData);
     this.bonusDeck = MarsBotBonusDeck.create(random, {
-      venus: game.gameOptions.expansions.venus,
-      colonies: game.gameOptions.expansions.colonies,
+      // Fork: the server still reads the legacy expansion flags, the expansions record is not filled yet.
+      venus: game.gameOptions.venusNextExtension,
+      colonies: game.gameOptions.coloniesExtension,
       boardName: game.gameOptions.boardName,
       modularMA: game.gameOptions.modularMA,
     });
@@ -108,8 +109,8 @@ export class MarsBot implements IMarsBot {
 
   /** True when the bot keeps its floaters in the Titan storage area: Colonies without Venus Next (rulebook C, p.4-5). */
   private usesTitanStorageForFloaters(): boolean {
-    const expansions = this.game.gameOptions.expansions;
-    return expansions.colonies && !expansions.venus;
+    const options = this.game.gameOptions;
+    return options.coloniesExtension && !options.venusNextExtension;
   }
 
   public advanceTrack(_trackIndex: number): void {

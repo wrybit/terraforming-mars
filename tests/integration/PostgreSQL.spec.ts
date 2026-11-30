@@ -658,7 +658,7 @@ describeDatabaseSuite({
     it('loads a log shorter than the save without holes', async () => {
       const db = dbFactory();
       const player = TestPlayer.BLACK.newPlayer();
-      const game = Game.newInstance('game-id-short-log', [player], player.id, 'spectatorid');
+      const game = Game.newInstance('game-id-short-log', [player], player, 'spectatorid');
       await db.awaitAllSaves();
       const shortLog = JSON.stringify(game.gameLog.slice(0, 2));
       game.log('one more');
