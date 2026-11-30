@@ -9,6 +9,8 @@ export type CommitRow = {
   commit: DashboardCommit,
   /** The commit this server runs */
   live: boolean,
+  /** The update script refused this commit for a missing signature: it can be approved here */
+  blocked: boolean,
 };
 
 export type DeployState = {
@@ -21,7 +23,7 @@ export type DeployState = {
 };
 
 // Abbreviated hashes differ in length between the build and the server checkout: one has to start with the other
-function sameCommit(hash: string, head: string): boolean {
+export function sameCommit(hash: string, head: string): boolean {
   return hash !== '' && head !== '' && (hash.startsWith(head) || head.startsWith(hash));
 }
 
@@ -44,7 +46,8 @@ function liveHash(dashboard: DeployInfo, commits: ReadonlyArray<DashboardCommit>
 export function deployState(dashboard: DeployInfo): DeployState {
   const commits = dashboard.upstream?.commits ?? dashboard.commits;
   const live = liveHash(dashboard, commits);
-  const rows = commits.map((commit) => ({commit, live: sameCommit(commit.hash, live)}));
+  const blocked = blockedCommit(dashboard) ?? '';
+  const rows = commits.map((commit) => ({commit, live: sameCommit(commit.hash, live), blocked: sameCommit(commit.hash, blocked)}));
   if (dashboard.upstream === undefined) {
     return {rows};
   }
@@ -63,10 +66,23 @@ export function canRequestUpdate(dashboard: DeployInfo): boolean {
   return (deployState(dashboard).behind ?? 0) > 0 && !updateInProgress(dashboard);
 }
 
+/**
+ * The commit the update script refused for a missing signature (e.g. a README edit on github.com, signed by GitHub),
+ * while the server is still behind and the script is not busy; undefined otherwise. The admin can approve it.
+ */
+export function blockedCommit(dashboard: DeployInfo): string | undefined {
+  const run = dashboard.deployRun;
+  if (run?.outcome !== 'refused' || updateInProgress(dashboard)) {
+    return undefined;
+  }
+  const commits = dashboard.upstream?.commits ?? dashboard.commits;
+  const live = liveHash(dashboard, commits);
+  const behind = commits.findIndex((commit) => sameCommit(commit.hash, live)) !== 0;
+  return behind ? run.blockedCommit : undefined;
+}
+
 export type DeployProblem = {
   text: string,
-  /** Shell command that resolves it (shown as code, not translated) */
-  command?: string,
   /** Blocks the update for good (red); otherwise only a note (dim) */
   blocking: boolean,
 };
@@ -82,11 +98,7 @@ export function deployProblem(dashboard: DeployInfo): DeployProblem | undefined 
   }
   switch (run.outcome) {
   case 'refused':
-    return {
-      text: translateTextWithParams('Update blocked: commit ${0} is not signed', [run.blockedCommit ?? '?']),
-      command: run.blockedRepository === 'lab' ? 'ops/shared/approve-deploy.sh lab' : 'ops/shared/approve-deploy.sh',
-      blocking: true,
-    };
+    return {text: translateTextWithParams('Update blocked: commit ${0} is not signed', [run.blockedCommit ?? '?']), blocking: true};
   case 'buildFailed':
     return {text: translateText('Build failed – the old version keeps running'), blocking: true};
   case 'postponed':

@@ -1018,7 +1018,6 @@
   "Starts by itself once nobody plays": "Почнеться само, коли ніхто не грає",
   "Checking the new commits…": "Перевірка нових комітів…",
   "Building the new version…": "Збирання нової версії…",
-  "Approve on the Mac:": "Схвалити на Mac:",
   "Binding": "Остаточно",
   "Continue": "Далі",
   "Menu": "Меню",
@@ -1618,5 +1617,9 @@
   "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-адреси або імена хостів (наприклад, DynDNS) через пробіл, без ліміту партій і мінімального часу між введеннями. Імена хостів перевіряються кожні 5 хвилин.",
   "Own": "Власні",
   "hidden vp": "Приховані ПО",
-  "Nobody sees victory points before the end of the game, not even their own.": "До кінця гри ніхто не бачить ПО, навіть свої."
+  "Nobody sees victory points before the end of the game, not even their own.": "До кінця гри ніхто не бачить ПО, навіть свої.",
+  "Approve and update": "Схвалити й оновити",
+  "Yes, approve": "Так, схвалити",
+  "Could not approve the commit:": "Не вдалося схвалити коміт:",
+  "Not signed, the update is blocked": "Не підписано, оновлення заблоковано"
 }

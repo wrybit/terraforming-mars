@@ -2,7 +2,7 @@ import {mount} from '@vue/test-utils';
 import {expect} from 'chai';
 import {globalConfig} from '../../getLocalVue';
 import DashboardCommits from '@/client/components/admin/dashboard/DashboardCommits.vue';
-import {ServerDashboard} from '@/common/admin/ServerDashboard';
+import {DashboardDeployRun, ServerDashboard} from '@/common/admin/ServerDashboard';
 
 const commit = (hash: string) => ({hash, time: '2026-10-13T12:00:00+02:00', title: `Commit ${hash}`});
 
@@ -44,5 +44,16 @@ describe('DashboardCommits', () => {
     await wrapper.findAll('button').find((button) => button.text() === 'Restart server')!.trigger('click');
     expect(wrapper.text()).contains('Players online now: 2');
     expect(wrapper.text()).contains('Yes, restart');
+  });
+
+  it('marks the refused commit and offers its approval right there', () => {
+    const dashboard = dashboardWith('bbbbbbbbb', ['aaaaaaaaa', 'bbbbbbbbb']);
+    const refused: DashboardDeployRun = {measuredAtMs: 0, outcome: 'refused', blockedCommit: 'aaaaaaaaa', blockedRepository: 'game'};
+    dashboard.deployRun = refused;
+    const wrapper = mount(DashboardCommits, {...globalConfig, props: {dashboard}});
+    const blocked = wrapper.findAll('.server-dashboard-commit-blocked');
+    expect(blocked).has.length(1);
+    expect(blocked[0].text()).contains('Not signed, the update is blocked');
+    expect(blocked[0].find('button').text()).eq('Approve and update');
   });
 });

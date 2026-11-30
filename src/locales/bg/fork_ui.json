@@ -1744,7 +1744,6 @@
   "Starts by itself once nobody plays": "Започва само, щом никой не играе",
   "Checking the new commits…": "Проверка на новите къмити…",
   "Building the new version…": "Компилиране на новата версия…",
-  "Approve on the Mac:": "Одобрете на Mac:",
   "Binding": "Окончателно",
   "Continue": "Напред",
   "Menu": "Меню",
@@ -2409,5 +2408,9 @@
   "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP адреси или имена на хостове (напр. DynDNS), разделени с интервал, без лимит на игри и минимално време между ходовете. Имената на хостове се проверяват на всеки 5 минути.",
   "Own": "Свои",
   "hidden vp": "Скрити ТП",
-  "Nobody sees victory points before the end of the game, not even their own.": "Никой не вижда ТП до края на играта, дори своите."
+  "Nobody sees victory points before the end of the game, not even their own.": "Никой не вижда ТП до края на играта, дори своите.",
+  "Approve and update": "Одобри и обнови",
+  "Yes, approve": "Да, одобри",
+  "Could not approve the commit:": "Къмитът не можа да бъде одобрен:",
+  "Not signed, the update is blocked": "Не е подписан, обновяването е блокирано"
 }

@@ -1197,7 +1197,6 @@
   "Starts by itself once nobody plays": "Starter av seg selv når ingen spiller",
   "Checking the new commits…": "Sjekker de nye commitene…",
   "Building the new version…": "Bygger den nye versjonen…",
-  "Approve on the Mac:": "Godkjenn på Mac-en:",
   "Binding": "Bindende",
   "Continue": "Fortsett",
   "Menu": "Meny",
@@ -1824,5 +1823,9 @@
   "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-adresser eller vertsnavn (f.eks. DynDNS) skilt med mellomrom, uten spillgrense og minste tid mellom inndata. Vertsnavn slås opp på nytt hvert 5. minutt.",
   "Own": "Egne",
   "hidden vp": "Skjulte seierspoeng",
-  "Nobody sees victory points before the end of the game, not even their own.": "Ingen ser seierspoeng før spillet er slutt, heller ikke sine egne."
+  "Nobody sees victory points before the end of the game, not even their own.": "Ingen ser seierspoeng før spillet er slutt, heller ikke sine egne.",
+  "Approve and update": "Godkjenn og oppdater",
+  "Yes, approve": "Ja, godkjenn",
+  "Could not approve the commit:": "Kunne ikke godkjenne commiten:",
+  "Not signed, the update is blocked": "Ikke signert, oppdateringen er blokkert"
 }

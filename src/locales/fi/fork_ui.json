@@ -845,7 +845,6 @@
   "Starts by itself once nobody plays": "Alkaa itsestään, kun kukaan ei pelaa",
   "Checking the new commits…": "Tarkistetaan uusia committeja…",
   "Building the new version…": "Kootaan uutta versiota…",
-  "Approve on the Mac:": "Hyväksy Macilla:",
   "Binding": "Sitova",
   "Continue": "Jatka",
   "Menu": "Valikko",
@@ -1459,5 +1458,9 @@
   "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Välilyönnein erotetut IP-osoitteet tai isäntänimet (esim. DynDNS), ilman pelirajaa ja syötteiden vähimmäisväliä. Isäntänimet selvitetään uudelleen 5 minuutin välein.",
   "Own": "Omat",
   "hidden vp": "piilotetut VP",
-  "Nobody sees victory points before the end of the game, not even their own.": "Kukaan ei näe VP:itä ennen pelin loppua, ei edes omiaan."
+  "Nobody sees victory points before the end of the game, not even their own.": "Kukaan ei näe VP:itä ennen pelin loppua, ei edes omiaan.",
+  "Approve and update": "Hyväksy ja päivitä",
+  "Yes, approve": "Kyllä, hyväksy",
+  "Could not approve the commit:": "Commitia ei voitu hyväksyä:",
+  "Not signed, the update is blocked": "Ei allekirjoitettu, päivitys on estetty"
 }

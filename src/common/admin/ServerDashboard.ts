@@ -25,6 +25,12 @@ export const UPDATE_REQUEST_FILE = 'update-request.json';
 
 export type UpdateRequest = {
   requestedAtMs: number,
+  /**
+   * Commit the update script refused (deployRun.blockedCommit) that the admin approves with this request: the script
+   * adds it to its approvals next to verify-signed.sh before it updates. Without it the admin had to run
+   * ops/shared/approve-deploy.sh on the Mac, e.g. after a README edit on github.com (signed by GitHub, not by Jens).
+   */
+  approveCommit?: string,
 };
 
 /**
