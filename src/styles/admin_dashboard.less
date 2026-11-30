@@ -387,6 +387,20 @@
   }
 }
 
+// Under the title of the refused commit: reason left, approval right (buttons always right), wraps on phones
+.server-dashboard-commit-blocked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: @dashboard-row-gap 12px;
+  margin-top: 6px;
+
+  .server-dashboard-approve {
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+}
+
 .server-dashboard-commit-hash code {
   // Not the red of code samples: a hash is a quiet reference, not a warning
   color: @dashboard-dim;

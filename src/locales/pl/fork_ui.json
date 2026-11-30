@@ -1619,7 +1619,6 @@
   "Starts by itself once nobody plays": "Ruszy sama, gdy nikt nie gra",
   "Checking the new commits…": "Sprawdzanie nowych commitów…",
   "Building the new version…": "Budowanie nowej wersji…",
-  "Approve on the Mac:": "Zatwierdź na Macu:",
   "Binding": "Wiążące",
   "Continue": "Dalej",
   "Log": "Dziennik",
@@ -2257,5 +2256,9 @@
   "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Adresy IP lub nazwy hostów (np. DynDNS) oddzielone spacjami, bez limitu gier i minimalnego odstępu między ruchami. Nazwy hostów są sprawdzane co 5 minut.",
   "Own": "Własne",
   "hidden vp": "Ukryte PZ",
-  "Nobody sees victory points before the end of the game, not even their own.": "Nikt nie widzi PZ do końca gry, nawet własnych."
+  "Nobody sees victory points before the end of the game, not even their own.": "Nikt nie widzi PZ do końca gry, nawet własnych.",
+  "Approve and update": "Zatwierdź i aktualizuj",
+  "Yes, approve": "Tak, zatwierdź",
+  "Could not approve the commit:": "Nie udało się zatwierdzić commita:",
+  "Not signed, the update is blocked": "Niepodpisany, aktualizacja zablokowana"
 }

@@ -20,7 +20,14 @@
       <tr v-for="row in state.rows" :key="row.commit.hash" :class="{'server-dashboard-commit-live': row.live}">
         <td class="server-dashboard-commit-time">{{ formatDateTime(row.commit.time) }}</td>
         <td class="server-dashboard-commit-hash"><code>{{ row.commit.hash }}</code></td>
-        <td>{{ row.commit.title }}</td>
+        <td>
+          {{ row.commit.title }}
+          <!-- The commit that holds the update back, with the approval right at it -->
+          <div v-if="row.blocked" class="server-dashboard-commit-blocked">
+            <span class="server-dashboard-deploy-problem server-dashboard-deploy-problem--blocking" v-i18n>Not signed, the update is blocked</span>
+            <DashboardApproveCommit :dashboard="dashboard" :commit="row.commit.hash" @changed="$emit('changed')" />
+          </div>
+        </td>
       </tr>
     </table>
   </section>
@@ -33,6 +40,7 @@ import {translateText} from '@/client/directives/i18n';
 import {formatDateTime} from '@/client/components/admin/dashboard/dashboardFormat';
 import {deployState, DeployState, deployStatusText} from '@/client/components/admin/dashboard/deployState';
 import {restartServer} from '@/client/components/admin/adminActions';
+import DashboardApproveCommit from '@/client/components/admin/dashboard/DashboardApproveCommit.vue';
 
 // After this the restarted server answers again: then the dashboard loads anew
 const RELOAD_AFTER_RESTART_MILLISECONDS = 12000;
@@ -46,6 +54,7 @@ type DataModel = {
 
 export default defineComponent({
   name: 'DashboardCommits',
+  components: {DashboardApproveCommit},
   props: {
     dashboard: {type: Object as PropType<DashboardSectionData['deploy']>, required: true},
   },

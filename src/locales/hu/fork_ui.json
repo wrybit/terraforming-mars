@@ -1024,7 +1024,6 @@
   "Starts by itself once nobody plays": "Magától indul, ha senki sem játszik",
   "Checking the new commits…": "Új commitok ellenőrzése…",
   "Building the new version…": "Új verzió készítése…",
-  "Approve on the Mac:": "Jóváhagyás a Macen:",
   "Binding": "Kötelező",
   "Continue": "Tovább",
   "Menu": "Menü",
@@ -1643,5 +1642,9 @@
   "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Szóközzel elválasztott IP-címek vagy gépnevek (pl. DynDNS), játéklimit és minimális beviteli időköz nélkül. A gépneveket 5 percenként újra feloldja a szerver.",
   "Own": "Saját",
   "hidden vp": "Rejtett GyP",
-  "Nobody sees victory points before the end of the game, not even their own.": "A játék végéig senki sem látja a GyP-t, a sajátját sem."
+  "Nobody sees victory points before the end of the game, not even their own.": "A játék végéig senki sem látja a GyP-t, a sajátját sem.",
+  "Approve and update": "Jóváhagyás és frissítés",
+  "Yes, approve": "Igen, jóváhagyás",
+  "Could not approve the commit:": "Nem sikerült jóváhagyni a commitot:",
+  "Not signed, the update is blocked": "Nincs aláírva, a frissítés blokkolva"
 }
