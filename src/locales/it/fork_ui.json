@@ -2722,5 +2722,6 @@
   "Approve and update": "Approva e aggiorna",
   "Yes, approve": "Sì, approva",
   "Could not approve the commit:": "Impossibile approvare il commit:",
-  "Not signed, the update is blocked": "Non firmato, l'aggiornamento è bloccato"
+  "Not signed, the update is blocked": "Non firmato, l'aggiornamento è bloccato",
+  "Search milestones and awards": "Cerca traguardi e riconoscimenti"
 }

@@ -1223,5 +1223,6 @@
   "Approve and update": "Freigeben und updaten",
   "Yes, approve": "Ja, freigeben",
   "Could not approve the commit:": "Commit konnte nicht freigegeben werden:",
-  "Not signed, the update is blocked": "Nicht signiert, das Update ist blockiert"
+  "Not signed, the update is blocked": "Nicht signiert, das Update ist blockiert",
+  "Search milestones and awards": "Meilensteine und Auszeichnungen suchen"
 }

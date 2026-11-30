@@ -1646,5 +1646,6 @@
   "Approve and update": "Jóváhagyás és frissítés",
   "Yes, approve": "Igen, jóváhagyás",
   "Could not approve the commit:": "Nem sikerült jóváhagyni a commitot:",
-  "Not signed, the update is blocked": "Nincs aláírva, a frissítés blokkolva"
+  "Not signed, the update is blocked": "Nincs aláírva, a frissítés blokkolva",
+  "Search milestones and awards": "Mérföldkövek és díjak keresése"
 }

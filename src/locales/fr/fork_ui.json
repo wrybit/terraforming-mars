@@ -1513,5 +1513,6 @@
   "Approve and update": "Approuver et mettre à jour",
   "Yes, approve": "Oui, approuver",
   "Could not approve the commit:": "Impossible d’approuver le commit :",
-  "Not signed, the update is blocked": "Non signé, la mise à jour est bloquée"
+  "Not signed, the update is blocked": "Non signé, la mise à jour est bloquée",
+  "Search milestones and awards": "Chercher objectifs et récompenses"
 }

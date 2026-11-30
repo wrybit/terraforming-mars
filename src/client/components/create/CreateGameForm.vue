@@ -171,7 +171,7 @@
               </template>
               <!-- Exactly the board the game gets (same board seed); a cloned game brings its own board -->
               <CreateGameBoardPreview v-if="!seededGame" :config="boardPreviewConfig" :isRandom="randomBoard || shuffleMapOption" :showBoardName="randomBoard"
-                :boardColorClass="getBoardColorClass" @reroll="boardSeed = Math.random()" @drawn="drawnBoard = $event" />
+                :boardColorClass="getBoardColorClass" @reroll="boardSeed = Math.random()" @drawn="drawnBoard = $event" @goals="boardGoals = $event" />
             </section>
           </Teleport>
           <Teleport :to="columnTarget('setup')">
@@ -260,9 +260,8 @@
               <CollapsibleSection title="Milestones & Awards" storageKey="milestones" :changed="milestonesNote">
                 <template #actions><InfoLink :href="wikiUrls.randomMilestonesAndAwards" /></template>
                 <SegmentedControl v-if="theme === 'dune'" v-model="duneMilestones" :options="DUNE_MILESTONE_OPTIONS" />
-                <SegmentedControl v-else v-model="randomMA" :options="milestoneOptions" :class="{'create-game-segmented--fit': isManualMA}" />
-                <!-- Manual milestones and awards only come from an imported setting -->
-                <div v-if="theme !== 'dune' && isManualMA" class="create-game-note" v-i18n>Manual milestones and awards are not configurable in the UI yet.</div>
+                <SegmentedControl v-else v-model="randomMA" :options="milestoneOptions" class="create-game-segmented--fit create-game-segmented--ma" />
+                <ManualGoalPicker v-if="theme !== 'dune' && isManualMA" v-model="customMA" :expansions="expansions" />
                 <div v-if="theme === 'dune' && isRandomMAEnabled()" class="create-game-note">
                   <span v-i18n>Drawn from the goals of Arrakis, the module Milestones & awards of Arrakis and one milestone of each module in play.</span>
                 </div>
@@ -505,6 +504,8 @@ import AiSettingChips from './AiSettingChips.vue';
 import ColoniesFilter from '@/client/components/create/ColoniesFilter.vue';
 import {ColonyName} from '@/common/colonies/ColonyName';
 import CardsFilter from '@/client/components/create/CardsFilter.vue';
+import ManualGoalPicker from '@/client/components/create/ManualGoalPicker.vue';
+import {CustomMA} from '@/common/ma/CustomMA';
 import AppButton from '@/client/components/common/AppButton.vue';
 import PlayerCube from '@/client/components/common/PlayerCube.vue';
 import {AiLevel, aiPlayerMarker} from '@/common/ai/AiLevel';
@@ -578,6 +579,8 @@ type FormModel = {
   boardSeed: number;
   /** Board the preview drew (random board) */
   drawnBoard: BoardName | undefined;
+  /** Milestones and awards of that board: the start of a hand-picked selection */
+  boardGoals: CustomMA | undefined;
   /** Create card sticks to the bottom edge (stickyBottomObserver.ts) */
   createCardStuck: boolean;
   /** Summary chips start open (viewport at least TALL_VIEWPORT_PX high) */
@@ -633,6 +636,7 @@ export default defineComponent({
       lastFixedBoard: BoardName.THARSIS,
       boardSeed: Math.random(),
       drawnBoard: undefined,
+      boardGoals: undefined,
       createCardStuck: false,
       summaryOpenByDefault: typeof window === 'undefined' || window.innerHeight >= TALL_VIEWPORT_PX,
       createButtonBelow: false,
@@ -674,6 +678,7 @@ export default defineComponent({
     SeatIcon,
     PlayerCube,
     CardsFilter,
+    ManualGoalPicker,
     ChoiceChip,
     ColoniesFilter,
     ExpansionGroupMenu,
@@ -701,6 +706,10 @@ export default defineComponent({
     randomMA(value: RandomMAOptionType) {
       if (value !== RandomMAOptionType.MANUAL) {
         this.customMA = undefined;
+      } else if (this.customMA === undefined) {
+        // Hand-picked starts from the goals of the board (Jens 30.11.), the preview knows them
+        this.customMA = this.boardGoals === undefined ? {milestones: [], awards: []} :
+          {milestones: [...this.boardGoals.milestones], awards: [...this.boardGoals.awards]};
       }
     },
     // A setting the AI cannot handle removes the AI players right away
@@ -1067,7 +1076,7 @@ export default defineComponent({
       return this.randomMA === RandomMAOptionType.MANUAL;
     },
     milestoneOptions(): ReadonlyArray<SegmentOption> {
-      return this.isManualMA ? [...MILESTONE_OPTIONS, MANUAL_MILESTONE_OPTION] : MILESTONE_OPTIONS;
+      return [...MILESTONE_OPTIONS, MANUAL_MILESTONE_OPTION];
     },
     DUNE_MILESTONE_OPTIONS(): typeof DUNE_MILESTONE_OPTIONS {
       return DUNE_MILESTONE_OPTIONS;

@@ -39,7 +39,7 @@ const MAX_PLANET_SHARE = 0.9;
 export default defineComponent({
   name: 'CreateGameBoardPreview',
   components: {ScaledBoard},
-  emits: ['reroll', 'drawn'],
+  emits: ['reroll', 'drawn', 'goals'],
   props: {
     config: {type: Object as PropType<NewGameConfig>, required: true},
     // Shown when the board or its bonuses are drawn: offers a new draw
@@ -92,6 +92,7 @@ export default defineComponent({
           this.preview = preview;
           this.failed = false;
           this.$emit('drawn', preview.boardName);
+          this.$emit('goals', {milestones: preview.milestones, awards: preview.awards});
         }
       } catch (error) {
         console.error(error);

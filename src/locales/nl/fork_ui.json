@@ -2085,5 +2085,6 @@
   "Approve and update": "Goedkeuren en bijwerken",
   "Yes, approve": "Ja, goedkeuren",
   "Could not approve the commit:": "Commit kon niet worden goedgekeurd:",
-  "Not signed, the update is blocked": "Niet ondertekend, de update is geblokkeerd"
+  "Not signed, the update is blocked": "Niet ondertekend, de update is geblokkeerd",
+  "Search milestones and awards": "Mijlpalen en prijzen zoeken"
 }

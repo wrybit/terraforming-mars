@@ -1838,5 +1838,6 @@
   "Approve and update": "承認して更新",
   "Yes, approve": "はい、承認",
   "Could not approve the commit:": "コミットを承認できませんでした:",
-  "Not signed, the update is blocked": "未署名のため更新がブロックされています"
+  "Not signed, the update is blocked": "未署名のため更新がブロックされています",
+  "Search milestones and awards": "マイルストーンとアワードを検索"
 }
