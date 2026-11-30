@@ -15,6 +15,7 @@ import {RandomBoardOption} from '@/common/boards/RandomBoardOption';
 import {boardOptions} from '@/common/boards/randomBoardOptions';
 import {CustomMA} from '@/common/ma/CustomMA';
 import {isShowVP, showVPFromLegacy} from '@/common/game/ShowVP';
+import {DUNE_LINK_FLAGS} from './settingsLink/settingsLinkFields';
 
 function safeBoolean(val: JSONValue): boolean {
   if (typeof val === 'boolean') {
@@ -181,6 +182,9 @@ export class JSONProcessor {
       if (k in this.model) {
         // This is safe because of the in check, above.
         Object.assign(this.model, {[k]: json[k]});
+      } else if ((DUNE_LINK_FLAGS as ReadonlyArray<string>).includes(k)) {
+        // Dune options of a link made on the dune server: nothing to set without Dune
+        continue;
       } else {
         this.warnings.push(translateTextWithParams('Unknown property: ${0}', [k]));
       }
