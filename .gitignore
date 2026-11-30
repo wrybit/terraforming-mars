@@ -32,6 +32,7 @@ node_modules/
 # For any local work you don't want caught up in git.
 /_tmp/
 /_ai-batch/
+/_ai-runner/
 
 # Large downloaded datasets (BGA game logs), never committed
 _data/
