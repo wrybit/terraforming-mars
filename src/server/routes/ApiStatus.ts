@@ -5,7 +5,7 @@ import {Request} from '../Request';
 import {Response} from '../Response';
 import {ServerStatusModel} from '../../common/models/ServerStatusModel';
 import {isServerUpdating, serverStartedAt, serverUpdateCommits} from '../server/serverUpdate';
-import {activeParticipantCount, noteActiveParticipant} from '../server/activeParticipants';
+import {GAME_IDLE_LIMIT_MILLISECONDS, activeParticipantCount, noteActiveParticipant} from '../server/activeParticipants';
 import {presenceRecord} from '../admin/dashboard/presenceRecord';
 import {isLanguage, noteParticipantLanguage} from '../server/participantLanguages';
 import {isPlayerId} from '../../common/Types';
@@ -24,8 +24,12 @@ export class ApiStatus extends Handler {
     if (id !== undefined && isPlayerId(id)) {
       const game = await ctx.gameLoader.getGame(id);
       if (game !== undefined && game.phase !== Phase.END) {
-        noteActiveParticipant(id);
-        presenceRecord.notePlayer(id);
+        const gameActivityMs = game.lastActivityTime.getTime();
+        noteActiveParticipant(id, gameActivityMs);
+        // Daily presence chart: only players who actually play, not forgotten tabs
+        if (Date.now() - gameActivityMs <= GAME_IDLE_LIMIT_MILLISECONDS) {
+          presenceRecord.notePlayer(id);
+        }
         // Language from the player's settings: flag in the admin overview
         const lang = ctx.urlParams.stringOrUndefined('lang');
         if (isLanguage(lang)) {
