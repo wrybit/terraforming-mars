@@ -519,13 +519,13 @@ describe('CreateGameForm', () => {
     expect((savedSettings?.players as Array<{name: string}>).map((player) => player.name)).deep.eq(['Alice', 'Bob']);
     expect(wrapper.emitted('open-in-lobby')).has.length(1);
   });
-  it('offers the manual milestone segment only for manual milestones and awards', async () => {
+  it('always offers manual milestones and awards', async () => {
     const wrapper = shallowMount(CreateGameForm, {
       ...globalConfig,
     });
     const model = wrapper.vm as unknown as CreateGameModel;
     const values = () => (wrapper.vm as any).milestoneOptions.map((option: {value: string}) => option.value);
-    expect(values()).not.to.include(RandomMAOptionType.MANUAL);
+    expect(values()).to.include(RandomMAOptionType.MANUAL);
 
     model.randomMA = RandomMAOptionType.MANUAL;
     model.customMA = {milestones: ['Terraformer'], awards: ['Banker']};
@@ -547,7 +547,17 @@ describe('CreateGameForm', () => {
     model.randomMA = RandomMAOptionType.LIMITED;
     await nextTick();
     expect(model.customMA).is.undefined;
-    expect((wrapper.vm as any).milestoneOptions.map((option: {value: string}) => option.value)).not.to.include(RandomMAOptionType.MANUAL);
+  });
+
+  it('manual milestones and awards start from the goals of the board', async () => {
+    const wrapper = shallowMount(CreateGameForm, {
+      ...globalConfig,
+    });
+    const model = wrapper.vm as unknown as CreateGameModel;
+    (wrapper.vm as any).boardGoals = {milestones: ['Terraformer', 'Mayor'], awards: ['Banker']};
+    model.randomMA = RandomMAOptionType.MANUAL;
+    await nextTick();
+    expect(model.customMA).deep.eq({milestones: ['Terraformer', 'Mayor'], awards: ['Banker']});
   });
 
   it('solo games ignore the milestone and award settings', async () => {

@@ -1739,3 +1739,87 @@ a.create-game-summary-chip:hover {
 .create-game-board-preview .hide-tile-button-container {
   display: none;
 }
+
+// Milestones & awards: four segments; on a phone two rows of two instead of squeezed words
+@media (max-width: @max-below-tablet) {
+  .create-game-segmented.create-game-segmented--ma {
+    flex-wrap: wrap;
+
+    button {
+      flex: 1 1 calc(50% - 2px);
+    }
+  }
+}
+
+// Hand-picked milestones and awards (ManualGoalPicker.vue): goal rows like "Goals of this game"
+.manual-goals {
+  margin-top: 10px;
+
+  .setup-goals-groups {
+    margin-top: 10px;
+  }
+
+  // Awards like milestones: one per row with their rule (the start screen packs them two per row)
+  &.setup-goals--list .setup-goals-group--award .setup-goals-list {
+    display: flex;
+  }
+
+  &.setup-goals--list .setup-goals-group--award .setup-goal-rule {
+    display: block;
+  }
+}
+
+.manual-goals-search {
+  position: relative;
+}
+
+.manual-goals-matches {
+  margin-top: 6px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.manual-goals-match {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.manual-goals-kind {
+  flex: none;
+  font-size: 0.8em;
+  color: @create-game-dim;
+}
+
+.manual-goals-count {
+  font-variant-numeric: tabular-nums;
+  color: @create-game-dim;
+
+  &.manual-goals-count--bad {
+    color: #ff8a80;
+  }
+}
+
+.manual-goals-remove {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eee;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 80, 80, 0.35);
+  }
+}
