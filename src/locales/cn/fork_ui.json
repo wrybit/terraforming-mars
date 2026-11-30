@@ -2448,5 +2448,6 @@
   "Approve and update": "批准并更新",
   "Yes, approve": "是，批准",
   "Could not approve the commit:": "无法批准该提交：",
-  "Not signed, the update is blocked": "未签名，更新被阻止"
+  "Not signed, the update is blocked": "未签名，更新被阻止",
+  "Search milestones and awards": "搜索里程碑和奖项"
 }

@@ -2335,5 +2335,6 @@
   "Approve and update": "Одобрить и обновить",
   "Yes, approve": "Да, одобрить",
   "Could not approve the commit:": "Не удалось одобрить коммит:",
-  "Not signed, the update is blocked": "Не подписан, обновление заблокировано"
+  "Not signed, the update is blocked": "Не подписан, обновление заблокировано",
+  "Search milestones and awards": "Поиск этапов и наград"
 }

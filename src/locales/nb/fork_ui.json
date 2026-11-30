@@ -1827,5 +1827,6 @@
   "Approve and update": "Godkjenn og oppdater",
   "Yes, approve": "Ja, godkjenn",
   "Could not approve the commit:": "Kunne ikke godkjenne commiten:",
-  "Not signed, the update is blocked": "Ikke signert, oppdateringen er blokkert"
+  "Not signed, the update is blocked": "Ikke signert, oppdateringen er blokkert",
+  "Search milestones and awards": "Søk etter milepæler og priser"
 }

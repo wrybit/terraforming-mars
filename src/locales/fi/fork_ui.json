@@ -1462,5 +1462,6 @@
   "Approve and update": "Hyväksy ja päivitä",
   "Yes, approve": "Kyllä, hyväksy",
   "Could not approve the commit:": "Commitia ei voitu hyväksyä:",
-  "Not signed, the update is blocked": "Ei allekirjoitettu, päivitys on estetty"
+  "Not signed, the update is blocked": "Ei allekirjoitettu, päivitys on estetty",
+  "Search milestones and awards": "Etsi virstanpylväitä ja palkintoja"
 }

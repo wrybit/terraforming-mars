@@ -2260,5 +2260,6 @@
   "Approve and update": "Zatwierdź i aktualizuj",
   "Yes, approve": "Tak, zatwierdź",
   "Could not approve the commit:": "Nie udało się zatwierdzić commita:",
-  "Not signed, the update is blocked": "Niepodpisany, aktualizacja zablokowana"
+  "Not signed, the update is blocked": "Niepodpisany, aktualizacja zablokowana",
+  "Search milestones and awards": "Szukaj kamieni milowych i nagród"
 }

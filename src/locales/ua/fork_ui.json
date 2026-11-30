@@ -1621,5 +1621,6 @@
   "Approve and update": "Схвалити й оновити",
   "Yes, approve": "Так, схвалити",
   "Could not approve the commit:": "Не вдалося схвалити коміт:",
-  "Not signed, the update is blocked": "Не підписано, оновлення заблоковано"
+  "Not signed, the update is blocked": "Не підписано, оновлення заблоковано",
+  "Search milestones and awards": "Пошук етапів і нагород"
 }

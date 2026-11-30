@@ -12,6 +12,8 @@ import {GameSetup} from '../GameSetup';
 import {ApiCreateGame} from './ApiCreateGame';
 import {boardRandom, pickBoard} from '../boards/newGameBoard';
 import {boardSpaceModels} from '../boards/boardSpaceModels';
+import {chooseMilestonesAndAwards} from '../ma/MilestoneAwardSelector';
+import {RandomMAOptionType} from '../../common/ma/RandomMAOptionType';
 
 /**
  * Board preview of the "Create game" page: takes the same request as creating the game and builds the board
@@ -27,7 +29,8 @@ export class ApiBoardPreview extends Handler {
     const boardRng = boardRandom(gameReq.boardSeed);
     const gameOptions = Game.resolveOptions(ApiCreateGame.gameOptions(gameReq, pickBoard(gameReq, boardRng)));
     const board = GameSetup.newBoard(gameOptions, boardRng);
-    return {boardName: gameOptions.boardName, spaces: boardSpaceModels(board)};
+    const goals = chooseMilestonesAndAwards({...gameOptions, randomMA: RandomMAOptionType.NONE, customMA: undefined});
+    return {boardName: gameOptions.boardName, spaces: boardSpaceModels(board), milestones: goals.milestones, awards: goals.awards};
   }
 
   public override async post(req: Request, res: Response, ctx: Context): Promise<void> {

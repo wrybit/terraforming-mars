@@ -2412,5 +2412,6 @@
   "Approve and update": "Одобри и обнови",
   "Yes, approve": "Да, одобри",
   "Could not approve the commit:": "Къмитът не можа да бъде одобрен:",
-  "Not signed, the update is blocked": "Не е подписан, обновяването е блокирано"
+  "Not signed, the update is blocked": "Не е подписан, обновяването е блокирано",
+  "Search milestones and awards": "Търсене на етапи и награди"
 }

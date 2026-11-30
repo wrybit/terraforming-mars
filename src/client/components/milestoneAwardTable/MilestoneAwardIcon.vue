@@ -1,5 +1,5 @@
 <template>
-  <span class="ma-table-icon">
+  <span :class="['ma-table-icon', 'ma-table-icon--parts-' + parts.length]">
     <!-- Two plain images: one half each in one icon, so it stays as large as the others -->
     <span v-if="split" class="ma-table-icon-split" data-test="split">
       <img v-for="(part, index) in parts" :key="index" :src="imagePath(part)" alt="">
