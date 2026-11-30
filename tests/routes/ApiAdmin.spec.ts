@@ -87,7 +87,7 @@ describe('ApiAdmin', () => {
     };
     clearActiveParticipants();
     expect(await online()).is.false;
-    noteActiveParticipant(game!.players[0].id);
+    noteActiveParticipant(game!.players[0].id, Date.now());
     expect(await online()).is.true;
     clearActiveParticipants();
   });

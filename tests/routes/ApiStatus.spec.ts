@@ -5,7 +5,7 @@ import * as path from 'path';
 import {ApiStatus} from '../../src/server/routes/ApiStatus';
 import {MockResponse} from './HttpMocks';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
-import {clearActiveParticipants} from '../../src/server/server/activeParticipants';
+import {GAME_IDLE_LIMIT_MILLISECONDS, clearActiveParticipants, hasGamePageOpen, isActiveParticipant} from '../../src/server/server/activeParticipants';
 import {clearServerUpdateFlag, serverStartedAt} from '../../src/server/server/serverUpdate';
 import {ServerStatusModel} from '../../src/common/models/ServerStatusModel';
 import {Game} from '../../src/server/Game';
@@ -91,6 +91,22 @@ describe('ApiStatus', () => {
     await scaffolding.ctx.gameLoader.add(game);
     await status('/api/status?id=' + player.id);
     expect((await status('/api/status')).activeParticipants).eq(0);
+  });
+
+  it('does not count players whose game rested for over an hour (forgotten tab)', async () => {
+    const player = TestPlayer.BLUE.newPlayer();
+    const game = Game.newInstance('game-id', [player], player, 'spectatorid');
+    game.lastActivityTime = new Date(Date.now() - GAME_IDLE_LIMIT_MILLISECONDS - 1000);
+    await scaffolding.ctx.gameLoader.add(game);
+    await status('/api/status?id=' + player.id);
+    expect((await status('/api/status')).activeParticipants).eq(0);
+    expect(isActiveParticipant(player.id)).is.false;
+    // The lobby still sees the open page
+    expect(hasGamePageOpen(player.id)).is.true;
+    // A move makes the player count again
+    game.lastActivityTime = new Date();
+    await status('/api/status?id=' + player.id);
+    expect((await status('/api/status')).activeParticipants).eq(1);
   });
 
   it('remembers the language of players of running games, also after a restart', async () => {
