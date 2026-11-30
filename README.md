@@ -8,21 +8,6 @@ A fork of [terraforming-mars/terraforming-mars](https://github.com/terraforming-
 
 Changes from the original are merged regularly. Afterwards the affected screenshots in the Showcase Gallery are updated automatically.
 
-## Install
-
-```bash
-curl https://terraforming-mars.baiz.org/install | sh        # Linux / macOS
-```
-
-```powershell
-irm https://terraforming-mars.baiz.org/install | iex        # Windows
-```
-
-The installer asks a few questions, sets up the game server and the AI and starts it. Run it again in the same folder to update. Step by step, Docker and settings: see the wiki.
-
-| [Installation](https://github.com/wrybit/terraforming-mars/wiki/Installation) | [Updating](https://github.com/wrybit/terraforming-mars/wiki/Updating) | [Docker](https://github.com/wrybit/terraforming-mars/wiki/Docker) | [Configuration](https://github.com/wrybit/terraforming-mars/wiki/Configuration) | [Databases](https://github.com/wrybit/terraforming-mars/wiki/Databases) | [Admin](https://github.com/wrybit/terraforming-mars/wiki/Admin) |
-|---|---|---|---|---|---|
-
 ## What changes
 
 - **Lobby:** open games, quick start, waiting room with chat. No account, the profile lives in your browser. [More](https://github.com/wrybit/terraforming-mars/wiki/Lobby)
@@ -96,6 +81,23 @@ English UI. Desktop at 1920 px width, phone at 390 px. More in the [Showcase Gal
 <td><img src="docs/screenshots/stats-phone.webp" width="180" alt="Statistics on a phone"></td>
 </tr>
 </table>
+
+## Install
+
+```bash
+curl https://terraforming-mars.baiz.org/install | sh        # Linux / macOS
+```
+
+```powershell
+irm https://terraforming-mars.baiz.org/install | iex        # Windows
+```
+
+<img src="docs/screenshots/installer.webp" width="560" alt="The installer after a finished installation">
+
+The installer asks a few questions, sets up the game server and the AI and starts it. Run it again in the same folder to update. Step by step, Docker and settings: see the wiki.
+
+| [Installation](https://github.com/wrybit/terraforming-mars/wiki/Installation) | [Updating](https://github.com/wrybit/terraforming-mars/wiki/Updating) | [Docker](https://github.com/wrybit/terraforming-mars/wiki/Docker) | [Configuration](https://github.com/wrybit/terraforming-mars/wiki/Configuration) | [Databases](https://github.com/wrybit/terraforming-mars/wiki/Databases) | [Admin](https://github.com/wrybit/terraforming-mars/wiki/Admin) |
+|---|---|---|---|---|---|
 
 ## Original and legal
 
