@@ -97,10 +97,6 @@ English UI. Desktop at 1920 px width, phone at 390 px. More in the [Showcase Gal
 </tr>
 </table>
 
-## Development
-
-After one `npm run build`, `npm run dev` rebuilds on every change. Checks: `npm run lint` and `npm run test`. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ## Original and legal
 
 - Rules, cards and community: see the original [terraforming-mars/terraforming-mars](https://github.com/terraforming-mars/terraforming-mars).
