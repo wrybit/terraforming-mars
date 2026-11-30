@@ -2,7 +2,7 @@ import {CreateGameModel} from '../CreateGameModel';
 import {bytesToBase64Url} from './base64Url';
 import {ByteWriter} from './ByteWriter';
 import {codeTableValues, writeCodedList, writeCodedValue} from './settingsLinkCodes';
-import {BOOLEAN_FIELDS, CARD_LIST_FIELDS, ESCAPE_VELOCITY_FIELDS, NUMBER_FIELDS, PLAYER_AI_LEVEL_SHIFT, PLAYER_BEGINNER_FLAG, SETTINGS_LINK_FORMAT_VERSION} from './settingsLinkFields';
+import {BOOLEAN_FIELDS, linkFlag, CARD_LIST_FIELDS, ESCAPE_VELOCITY_FIELDS, NUMBER_FIELDS, PLAYER_AI_LEVEL_SHIFT, PLAYER_BEGINNER_FLAG, SETTINGS_LINK_FORMAT_VERSION} from './settingsLinkFields';
 import {AI_LEVELS} from '@/common/ai/AiLevel';
 import {randomOptionOf, singleBoardValue} from '@/common/boards/boardPool';
 
@@ -15,7 +15,7 @@ export function encodeSettingsLink(model: CreateGameModel): string {
   const writer = new ByteWriter();
   writer.writeUnsigned(SETTINGS_LINK_FORMAT_VERSION);
 
-  writer.writeFlags(BOOLEAN_FIELDS.map((field) => model[field] === true));
+  writer.writeFlags(BOOLEAN_FIELDS.map((field) => linkFlag(model, field)));
   writer.writeFlags(codeTableValues('expansions').map((expansion) => model.expansions[expansion as keyof typeof model.expansions] === true));
 
   // Single board value as before; a pool that is neither one board nor a random option follows at the end

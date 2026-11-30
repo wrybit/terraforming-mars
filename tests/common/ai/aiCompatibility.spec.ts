@@ -53,7 +53,7 @@ describe('aiSettingsOf', () => {
     showTimers: true,
     undoOption: true,
     fastModeOption: true,
-    showOtherPlayersVP: true,
+    showVP: 'all',
     aiAnalysis: true,
     altVenusBoard: true,
     randomMA: RandomMAOptionType.NONE,

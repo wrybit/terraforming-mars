@@ -37,6 +37,7 @@ import {banRustUnknownCards, rustOptionsText} from '../ai/rust/rustSetup';
 import {logGameLifecycle} from '../logs/gameLifecycleLog';
 
 import {isObject} from '@/common/utils/utils';
+import {isShowVP, showVPFromLegacy} from '@/common/game/ShowVP';
 
 function parseQuotaConfig(struct: unknown): QuotaConfig {
   if (!isObject(struct)) {
@@ -137,7 +138,8 @@ export class ApiCreateGame extends Handler {
       removeNegativeGlobalEventsOption: gameReq.removeNegativeGlobalEventsOption,
       requiresMoonTrackCompletion: gameReq.requiresMoonTrackCompletion,
       requiresVenusTrackCompletion: gameReq.requiresVenusTrackCompletion,
-      showOtherPlayersVP: gameReq.showOtherPlayersVP,
+      // Fork: a create form loaded before the update still sends the boolean showOtherPlayersVP
+      showVP: isShowVP(gameReq.showVP) ? gameReq.showVP : showVPFromLegacy((gameReq as {showOtherPlayersVP?: boolean}).showOtherPlayersVP),
       showTimers: gameReq.showTimers,
       // Only meaningful with an AI player; never opens up the private log of humans
       aiAnalysis: gameReq.aiAnalysis === true && gameReq.players.some((p) => isAiLevel(p.aiLevel)),
@@ -291,7 +293,7 @@ export class ApiCreateGame extends Handler {
     }
 
     try {
-      validateCustomMA(gameOptions.customMA, gameOptions.randomMA, gameOptions.venusNextExtension);
+      validateCustomMA(gameOptions.customMA, gameOptions.randomMA);
       // Upstream (01398fd91) only checks this while building the game, which ends in a 500 here.
       // Checking it up front keeps the precise message as a 400 the create form can show.
       if (gameOptions.randomMA === RandomMAOptionType.MANUAL) {

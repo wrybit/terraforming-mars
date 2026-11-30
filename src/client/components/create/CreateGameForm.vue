@@ -217,7 +217,14 @@
               </div>
               <OptionRow label="Show timers"><SwitchInput v-model="showTimers" /></OptionRow>
               <template v-if="playersCount > 1">
-                <OptionRow label="Show real-time VP" :href="wikiUrls.showRealtimeVP"><SwitchInput v-model="showOtherPlayersVP" /></OptionRow>
+                <OptionRow label="Show real-time VP" :href="wikiUrls.showRealtimeVP">
+                  <select v-model="showVP" class="create-game-select" :aria-label="$t('Show real-time VP')">
+                    <option v-for="option in SHOW_VP_OPTIONS" :key="option.value" :value="option.value">{{ $t(option.label) }}</option>
+                  </select>
+                </OptionRow>
+                <div v-if="showVP === 'none'" class="create-game-note">
+                  <span v-i18n>Nobody sees victory points before the end of the game, not even their own.</span>
+                </div>
                 <OptionRow label="Fast mode" :href="wikiUrls.fastMode"><SwitchInput v-model="fastModeOption" /></OptionRow>
               </template>
               <OptionRow label="Escape Velocity" iconClass="expansion-icon-escape-velocity" :href="wikiUrls.escapeVelocity">
@@ -538,7 +545,7 @@ import NumberStepper from './NumberStepper.vue';
 import OptionRow from './OptionRow.vue';
 import SegmentedControl from './SegmentedControl.vue';
 import SwitchInput from './SwitchInput.vue';
-import {AGENDA_OPTIONS, AI_LEVEL_OPTIONS, DUNE_MILESTONE_OPTIONS, ExpansionChoice, FAN_EXPANSIONS, MILESTONE_OPTIONS, MANUAL_MILESTONE_OPTION, OFFICIAL_BOARDS, ALPHA_BOARDS, PLAYER_COUNT_OPTIONS, RANDOM_BOARD_OPTIONS, SegmentOption, FAN_BOARDS} from './createGameChoices';
+import {AGENDA_OPTIONS, AI_LEVEL_OPTIONS, DUNE_MILESTONE_OPTIONS, ExpansionChoice, FAN_EXPANSIONS, MILESTONE_OPTIONS, MANUAL_MILESTONE_OPTION, OFFICIAL_BOARDS, ALPHA_BOARDS, PLAYER_COUNT_OPTIONS, RANDOM_BOARD_OPTIONS, SegmentOption, FAN_BOARDS, SHOW_VP_OPTIONS} from './createGameChoices';
 import {ExpansionGroup, ExpansionGrouping, ExpansionTile, groupExpansions, loadExpansionGrouping, saveExpansionGrouping} from './expansionGrouping';
 import {ContentLinePart, contentLine} from './expansionContentLine';
 import {ContentKey, TraitKey} from '@/common/game/expansionFacts';
@@ -904,7 +911,7 @@ export default defineComponent({
         players: this.players.slice(0, this.playersCount),
         expansions: this.expansions,
         draftVariant: this.draftVariant,
-        showOtherPlayersVP: this.showOtherPlayersVP,
+        showVP: this.showVP,
         customCorporationsList: this.customCorporations,
         customColoniesList: this.customColonies,
         customCeos: this.customCeos,
@@ -1076,6 +1083,9 @@ export default defineComponent({
     },
     AGENDA_OPTIONS(): typeof AGENDA_OPTIONS {
       return AGENDA_OPTIONS;
+    },
+    SHOW_VP_OPTIONS(): typeof SHOW_VP_OPTIONS {
+      return SHOW_VP_OPTIONS;
     },
     ALPHA_BOARDS(): typeof ALPHA_BOARDS {
       return ALPHA_BOARDS;

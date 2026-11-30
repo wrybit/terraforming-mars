@@ -153,6 +153,25 @@ describe('ApiCreateGame', () => {
     return {...config, players: [config.players[0], {...config.players[0], name: 'Robot 2', color: 'red', first: false}]};
   }
 
+  for (const [legacy, expected] of [[true, 'all'], [false, 'yours']] as const) {
+    it(`reads the boolean showOtherPlayersVP ${legacy} of a form loaded before showVP as ${expected}`, async () => {
+      const config: Record<string, unknown> = {...twoPlayerConfig(), showOtherPlayersVP: legacy};
+      delete config.showVP;
+      await postConfig(config);
+      expect(res.statusCode).eq(statusCode.ok);
+      const model = JSON.parse(res.content) as SimpleGameModel;
+      const game = await scaffolding.ctx.gameLoader.getGame(model.id);
+      expect(game!.gameOptions.showVP).eq(expected);
+    });
+  }
+
+  it('keeps showVP none', async () => {
+    await postConfig({...twoPlayerConfig(), showVP: 'none'});
+    const model = JSON.parse(res.content) as SimpleGameModel;
+    const game = await scaffolding.ctx.gameLoader.getGame(model.id);
+    expect(game!.gameOptions.showVP).eq('none');
+  });
+
   it('uses custom milestones and awards', async () => {
     await postConfig({...twoPlayerConfig(), randomMA: RandomMAOptionType.MANUAL, customMA});
     expect(res.statusCode).eq(statusCode.ok);
@@ -166,7 +185,7 @@ describe('ApiCreateGame', () => {
     await postConfig({...twoPlayerConfig(), randomMA: RandomMAOptionType.MANUAL, customMA: {...customMA, awards: ['Banker']}});
     // Fork: the route checks customMA up front, so the create form gets a 400 with the reason
     expect(res.statusCode).eq(statusCode.badRequest);
-    expect(res.content).contains('customMA must have 5 awards');
+    expect(res.content).contains('You must have between 3 and 8 custom awards');
   });
 
   it('rejects custom milestones and awards from missing expansions', async () => {

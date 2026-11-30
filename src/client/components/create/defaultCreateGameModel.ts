@@ -26,7 +26,7 @@ export function defaultCreateGameModel(): CreateGameModel {
     randomMA: RandomMAOptionType.NONE,
     modularMA: false,
     randomFirstPlayer: true,
-    showOtherPlayersVP: false,
+    showVP: 'yours',
     // beginnerOption: false,
     showCeosList: false,
     showColoniesList: false,

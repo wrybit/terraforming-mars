@@ -22,7 +22,7 @@ const OPTIONS: GameSetupOptions = {
   removeNegativeGlobalEvents: false, requiresMoonTrackCompletion: false, moonStandardProjectVariant1: false, moonStandardProjectVariant: false,
   aresExtremeVariant: false, startingCorporations: 2, startingPreludes: 4, startingCeos: 3, twoCorpsVariant: false, draftVariant: true,
   initialDraftVariant: false, preludeDraftVariant: false, ceosDraftVariant: false, solarPhaseOption: false, soloTR: false, undoOption: false,
-  showTimers: true, aiAnalysis: false, showOtherPlayersVP: false, fastModeOption: false, escapeVelocity: false,
+  showTimers: true, aiAnalysis: false, showVP: 'yours', fastModeOption: false, escapeVelocity: false,
   randomMA: RandomMAOptionType.NONE, modularMA: false, includeFanMA: false, customCardPool: false,
 };
 

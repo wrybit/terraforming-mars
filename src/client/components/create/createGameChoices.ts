@@ -124,3 +124,10 @@ export const AGENDA_OPTIONS: ReadonlyArray<SegmentOption> = [
   {value: 'Random', label: 'Random'},
   {value: 'Chairman', label: 'Chairman'},
 ];
+
+// Victory points during the game: nobody, own only (default), everybody
+export const SHOW_VP_OPTIONS: ReadonlyArray<SegmentOption> = [
+  {value: 'none', label: 'None'},
+  {value: 'yours', label: 'Own'},
+  {value: 'all', label: 'All'},
+];
