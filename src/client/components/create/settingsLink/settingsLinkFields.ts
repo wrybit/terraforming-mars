@@ -17,7 +17,13 @@ type NumberModelField = {
  * Flags that are not a boolean of the model: showVP has three values. The old flag keeps its place ('all'),
  * 'none' was appended later, so old links still read 'yours' or 'all'.
  */
-export type VirtualLinkFlag = 'showOtherPlayersVP' | 'hideAllVP';
+/**
+ * Places of the Dune options (dune branch, AK1). main keeps them empty, so a link means the same on
+ * both servers; the dune model fills them.
+ */
+export const DUNE_LINK_FLAGS = ['duneBazaar', 'duneWorm', 'duneKanly', 'duneSchemes', 'duneChoam', 'duneSmuggling', 'duneGoals'] as const;
+
+export type VirtualLinkFlag = 'showOtherPlayersVP' | 'hideAllVP' | typeof DUNE_LINK_FLAGS[number];
 
 export const BOOLEAN_FIELDS: ReadonlyArray<BooleanModelField | VirtualLinkFlag> = [
   'draftVariant',
@@ -44,6 +50,7 @@ export const BOOLEAN_FIELDS: ReadonlyArray<BooleanModelField | VirtualLinkFlag> 
   'twoCorpsVariant',
   'escapeVelocityMode',
   'aiAnalysis',
+  ...DUNE_LINK_FLAGS,
   'hideAllVP',
 ];
 
@@ -55,7 +62,8 @@ export function linkFlag(model: CreateGameModel, field: BooleanModelField | Virt
   case 'hideAllVP':
     return model.showVP === 'none';
   default:
-    return model[field] === true;
+    // A Dune flag is only a model field on the dune branch
+    return (model as unknown as Record<string, unknown>)[field] === true;
   }
 }
 

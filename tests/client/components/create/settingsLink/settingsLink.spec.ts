@@ -6,6 +6,7 @@ import {readSettingsFromHash, settingsHash} from '@/client/components/create/set
 import {defaultCreateGameModel} from '@/client/components/create/defaultCreateGameModel';
 import {CreateGameModel} from '@/client/components/create/CreateGameModel';
 import {JSONProcessor} from '@/client/components/create/JSONProcessor';
+import {BOOLEAN_FIELDS, DUNE_LINK_FLAGS} from '@/client/components/create/settingsLink/settingsLinkFields';
 import {BoardName} from '@/common/boards/BoardName';
 import {RandomBoardOption} from '@/common/boards/RandomBoardOption';
 import {boardOptions} from '@/common/boards/randomBoardOptions';
@@ -75,6 +76,19 @@ describe('settings link', () => {
       expect(applyLink(encodeSettingsLink(original)).model.showVP).eq(showVP);
     });
   }
+
+  it('keeps the places of the Dune flags, so hideAllVP is at the same place as on the dune server', () => {
+    const json = decodeSettingsLink(encodeSettingsLink({...sampleModel(), showVP: 'none'}));
+    expect(BOOLEAN_FIELDS.indexOf('hideAllVP')).eq(BOOLEAN_FIELDS.indexOf('aiAnalysis') + 1 + DUNE_LINK_FLAGS.length);
+    expect(json.hideAllVP).is.true;
+    // A link from the dune server with Dune options set opens here without warnings
+    const fromDune = {...json, duneBazaar: true, duneGoals: true};
+    const model = defaultCreateGameModel();
+    const processor = new JSONProcessor(model);
+    processor.applyJSON(fromDune);
+    expect(processor.warnings).deep.eq([]);
+    expect(model.showVP).eq('none');
+  });
 
   it('reads the old victory point flag of links made before showVP', () => {
     // Old links only have the showOtherPlayersVP flag at its place and no hideAllVP flag at the end
