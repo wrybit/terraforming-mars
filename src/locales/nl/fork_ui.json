@@ -1470,7 +1470,6 @@
   "Starts by itself once nobody plays": "Start vanzelf zodra niemand speelt",
   "Checking the new commits…": "Nieuwe commits controleren…",
   "Building the new version…": "Nieuwe versie bouwen…",
-  "Approve on the Mac:": "Goedkeuren op de Mac:",
   "Binding": "Bindend",
   "Continue": "Doorgaan",
   "Log": "Logboek",
@@ -2079,5 +2078,9 @@
   "Could not convert ${0}": "${0} kon niet worden omgezet",
   "${0} keeps some saves in the old format (see the server log)": "${0} houdt enkele opslagpunten in het oude formaat (zie het serverlog)",
   "Exempt addresses": "Uitgezonderde adressen",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-adressen of hostnamen (bijv. DynDNS), gescheiden door spaties, zonder spellimiet en minimale tijd tussen invoer. Hostnamen worden elke 5 minuten opnieuw opgezocht."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-adressen of hostnamen (bijv. DynDNS), gescheiden door spaties, zonder spellimiet en minimale tijd tussen invoer. Hostnamen worden elke 5 minuten opnieuw opgezocht.",
+  "Approve and update": "Goedkeuren en bijwerken",
+  "Yes, approve": "Ja, goedkeuren",
+  "Could not approve the commit:": "Commit kon niet worden goedgekeurd:",
+  "Not signed, the update is blocked": "Niet ondertekend, de update is geblokkeerd"
 }

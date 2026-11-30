@@ -642,7 +642,6 @@
   "Starts by itself once nobody plays": "Startet von selbst, sobald niemand spielt",
   "Checking the new commits…": "Prüfe die neuen Commits…",
   "Building the new version…": "Baue die neue Version…",
-  "Approve on the Mac:": "Auf dem Mac freigeben:",
   "Binding": "Verbindlich",
   "Continue": "Weiter",
   "Menu": "Menü",
@@ -1217,5 +1216,9 @@
   "Could not convert ${0}": "${0} konnte nicht umgewandelt werden",
   "${0} keeps some saves in the old format (see the server log)": "${0} behält einige Spielstände im alten Format (siehe Server-Log)",
   "Exempt addresses": "Ausgenommene Adressen",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-Adressen oder Hostnamen (z. B. DynDNS), durch Leerzeichen getrennt, ohne Partienlimit und Mindestabstand zwischen Eingaben. Hostnamen werden alle 5 Minuten neu aufgelöst."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-Adressen oder Hostnamen (z. B. DynDNS), durch Leerzeichen getrennt, ohne Partienlimit und Mindestabstand zwischen Eingaben. Hostnamen werden alle 5 Minuten neu aufgelöst.",
+  "Approve and update": "Freigeben und updaten",
+  "Yes, approve": "Ja, freigeben",
+  "Could not approve the commit:": "Commit konnte nicht freigegeben werden:",
+  "Not signed, the update is blocked": "Nicht signiert, das Update ist blockiert"
 }

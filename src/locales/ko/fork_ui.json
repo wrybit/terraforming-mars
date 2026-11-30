@@ -1106,7 +1106,6 @@
   "Starts by itself once nobody plays": "아무도 플레이하지 않으면 자동 시작",
   "Checking the new commits…": "새 커밋 확인 중…",
   "Building the new version…": "새 버전 빌드 중…",
-  "Approve on the Mac:": "Mac에서 승인:",
   "Binding": "확정",
   "Continue": "계속",
   "Menu": "메뉴",
@@ -1711,5 +1710,9 @@
   "Could not convert ${0}": "${0}을(를) 변환할 수 없습니다",
   "${0} keeps some saves in the old format (see the server log)": "${0}의 일부 저장이 이전 형식으로 남아 있습니다(서버 로그 참조)",
   "Exempt addresses": "예외 주소",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "공백으로 구분한 IP 주소 또는 호스트 이름(예: DynDNS). 게임 수 제한과 최소 입력 간격이 적용되지 않습니다. 호스트 이름은 5분마다 다시 조회합니다."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "공백으로 구분한 IP 주소 또는 호스트 이름(예: DynDNS). 게임 수 제한과 최소 입력 간격이 적용되지 않습니다. 호스트 이름은 5분마다 다시 조회합니다.",
+  "Approve and update": "승인 후 업데이트",
+  "Yes, approve": "예, 승인",
+  "Could not approve the commit:": "커밋을 승인할 수 없음:",
+  "Not signed, the update is blocked": "서명 없음, 업데이트가 차단됨"
 }

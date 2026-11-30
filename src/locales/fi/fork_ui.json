@@ -863,7 +863,6 @@
   "Starts by itself once nobody plays": "Alkaa itsestään, kun kukaan ei pelaa",
   "Checking the new commits…": "Tarkistetaan uusia committeja…",
   "Building the new version…": "Kootaan uutta versiota…",
-  "Approve on the Mac:": "Hyväksy Macilla:",
   "Binding": "Sitova",
   "Continue": "Jatka",
   "Menu": "Valikko",
@@ -1456,5 +1455,9 @@
   "Could not convert ${0}": "${0} ei voitu muuntaa",
   "${0} keeps some saves in the old format (see the server log)": "${0} säilyttää osan tallennuksista vanhassa muodossa (katso palvelimen loki)",
   "Exempt addresses": "Vapautetut osoitteet",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Välilyönnein erotetut IP-osoitteet tai isäntänimet (esim. DynDNS), ilman pelirajaa ja syötteiden vähimmäisväliä. Isäntänimet selvitetään uudelleen 5 minuutin välein."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "Välilyönnein erotetut IP-osoitteet tai isäntänimet (esim. DynDNS), ilman pelirajaa ja syötteiden vähimmäisväliä. Isäntänimet selvitetään uudelleen 5 minuutin välein.",
+  "Approve and update": "Hyväksy ja päivitä",
+  "Yes, approve": "Kyllä, hyväksy",
+  "Could not approve the commit:": "Commitia ei voitu hyväksyä:",
+  "Not signed, the update is blocked": "Ei allekirjoitettu, päivitys on estetty"
 }

@@ -1797,7 +1797,6 @@
   "Starts by itself once nobody plays": "无人游戏时自动开始",
   "Checking the new commits…": "正在检查新提交…",
   "Building the new version…": "正在构建新版本…",
-  "Approve on the Mac:": "在 Mac 上批准：",
   "Binding": "确定",
   "Continue": "继续",
   "Menu": "菜单",
@@ -2442,5 +2441,9 @@
   "Could not convert ${0}": "无法转换 ${0}",
   "${0} keeps some saves in the old format (see the server log)": "${0} 有部分存档仍为旧格式（见服务器日志）",
   "Exempt addresses": "豁免地址",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "以空格分隔的 IP 地址或主机名（如 DynDNS），不受游戏数量限制和最短输入间隔限制。主机名每 5 分钟重新解析一次。"
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "以空格分隔的 IP 地址或主机名（如 DynDNS），不受游戏数量限制和最短输入间隔限制。主机名每 5 分钟重新解析一次。",
+  "Approve and update": "批准并更新",
+  "Yes, approve": "是，批准",
+  "Could not approve the commit:": "无法批准该提交：",
+  "Not signed, the update is blocked": "未签名，更新被阻止"
 }

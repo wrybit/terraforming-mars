@@ -49,12 +49,12 @@ describe('DashboardUpdateButton', () => {
     expect(wrapper.find('.loading-bar').exists()).is.true;
   });
 
-  it('names the unsigned commit and the approval command when the update was refused', () => {
+  it('names the unsigned commit and offers to approve it instead of a plain update', () => {
     const refused: DashboardDeployRun = {measuredAtMs: 0, outcome: 'refused', blockedCommit: 'd145c0d5e', blockedRepository: 'lab'};
     const wrapper = mount(DashboardUpdateButton, {...globalConfig, props: {dashboard: dashboardWith('bbbbbbbbb', false, refused)}});
     expect(wrapper.find('.server-dashboard-deploy-problem--blocking').text()).contains('d145c0d5e');
-    expect(wrapper.find('code').text()).eq('ops/shared/approve-deploy.sh lab');
-    expect(wrapper.find('button').text()).eq('Update to latest');
+    expect(wrapper.find('code').exists()).is.false;
+    expect(wrapper.find('button').text()).eq('Approve and update');
   });
 
   it('shows no problem once the server is current', () => {

@@ -1224,7 +1224,6 @@
   "Starts by itself once nobody plays": "誰もプレイしていないときに自動で開始",
   "Checking the new commits…": "新しいコミットを確認中…",
   "Building the new version…": "新しいバージョンをビルド中…",
-  "Approve on the Mac:": "Mac で承認：",
   "Binding": "確定",
   "Continue": "続行",
   "Menu": "メニュー",
@@ -1832,5 +1831,9 @@
   "Could not convert ${0}": "${0} を変換できませんでした",
   "${0} keeps some saves in the old format (see the server log)": "${0} の一部のセーブは旧形式のままです（サーバーログを参照）",
   "Exempt addresses": "除外アドレス",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "スペース区切りの IP アドレスまたはホスト名（例：DynDNS）。ゲーム数の制限と入力の最短間隔が適用されません。ホスト名は 5 分ごとに再解決されます。"
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "スペース区切りの IP アドレスまたはホスト名（例：DynDNS）。ゲーム数の制限と入力の最短間隔が適用されません。ホスト名は 5 分ごとに再解決されます。",
+  "Approve and update": "承認して更新",
+  "Yes, approve": "はい、承認",
+  "Could not approve the commit:": "コミットを承認できませんでした:",
+  "Not signed, the update is blocked": "未署名のため更新がブロックされています"
 }

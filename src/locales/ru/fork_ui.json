@@ -1685,7 +1685,6 @@
   "Starts by itself once nobody plays": "Начнётся само, когда никто не играет",
   "Checking the new commits…": "Проверка новых коммитов…",
   "Building the new version…": "Сборка новой версии…",
-  "Approve on the Mac:": "Одобрить на Mac:",
   "Binding": "Окончательно",
   "Continue": "Далее",
   "Menu": "Меню",
@@ -2329,5 +2328,9 @@
   "Could not convert ${0}": "Не удалось преобразовать ${0}",
   "${0} keeps some saves in the old format (see the server log)": "${0}: часть сохранений осталась в старом формате (см. журнал сервера)",
   "Exempt addresses": "Исключённые адреса",
-  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-адреса или имена хостов (например, DynDNS) через пробел, без лимита партий и минимального времени между вводами. Имена хостов проверяются каждые 5 минут."
+  "IP addresses or host names (e.g. DynDNS) separated by spaces, without game limit and minimum time between inputs. Host names are looked up every 5 minutes.": "IP-адреса или имена хостов (например, DynDNS) через пробел, без лимита партий и минимального времени между вводами. Имена хостов проверяются каждые 5 минут.",
+  "Approve and update": "Одобрить и обновить",
+  "Yes, approve": "Да, одобрить",
+  "Could not approve the commit:": "Не удалось одобрить коммит:",
+  "Not signed, the update is blocked": "Не подписан, обновление заблокировано"
 }
