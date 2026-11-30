@@ -8,7 +8,7 @@ import {CardName} from '@/common/cards/CardName';
 import {Color} from '@/common/Color';
 import {emptyTags, fakeGameModel, fakePublicPlayerModel, fakeViewModel} from '../testHelpers';
 
-function mountRow(options: {showOtherPlayersVP: boolean, setVisibilityState?: (key: string, value: boolean) => void, firstForGen?: boolean, actionLabel?: 'passed' | 'active', extraTableau?: Array<CardName>}) {
+function mountRow(options: {showOtherPlayersVP: boolean | 'none', setVisibilityState?: (key: string, value: boolean) => void, firstForGen?: boolean, actionLabel?: 'passed' | 'active', extraTableau?: Array<CardName>}) {
   const me = fakePublicPlayerModel({color: 'blue' as Color});
   const other = fakePublicPlayerModel({
     color: 'red' as Color,
@@ -21,7 +21,7 @@ function mountRow(options: {showOtherPlayersVP: boolean, setVisibilityState?: (k
   const playerView = fakeViewModel({
     players: [other, me],
     thisPlayer: me,
-    game: fakeGameModel({gameOptions: {showOtherPlayersVP: options.showOtherPlayersVP}}),
+    game: fakeGameModel({gameOptions: {showVP: options.showOtherPlayersVP === 'none' ? 'none' : options.showOtherPlayersVP ? 'all' : 'yours'}}),
   });
   return shallowMount(PlayersTableRow, {
     ...globalConfig,
@@ -84,6 +84,11 @@ describe('PlayersTableRow', () => {
   it('shows other players victory points when the game allows it', () => {
     const wrapper = mountRow({showOtherPlayersVP: true});
     expect(wrapper.find('[data-test="vp"]').text()).to.eq('20');
+  });
+
+  it('hides other players victory points by default and for nobody-sees-points games', () => {
+    expect(mountRow({showOtherPlayersVP: false}).find('[data-test="vp"]').text()).to.eq('?');
+    expect(mountRow({showOtherPlayersVP: 'none'}).find('[data-test="vp"]').text()).to.eq('?');
   });
 
   it('opens the played cards on click', async () => {

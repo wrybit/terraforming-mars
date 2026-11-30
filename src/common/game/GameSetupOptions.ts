@@ -3,6 +3,7 @@ import {DuneModule} from '../dune/DuneModule';
 import {RandomMAOptionType} from '../ma/RandomMAOptionType';
 import {GameOptionsModel} from '../models/GameOptionsModel';
 import {NewGameConfig} from './NewGameConfig';
+import {isShowVP, ShowVP, showVPFromLegacy} from './ShowVP';
 
 // Contract for the setup chips: the create form (from its NewGameConfig) and the stats (from the finished game's
 // GameOptionsModel) fill exactly this shape, so both show the same chips for the same settings.
@@ -35,7 +36,7 @@ export type GameSetupOptions = {
   undoOption: boolean;
   showTimers: boolean;
   aiAnalysis: boolean;
-  showOtherPlayersVP: boolean;
+  showVP: ShowVP;
   fastModeOption: boolean;
   escapeVelocity: boolean;
   // Milestones & awards
@@ -86,7 +87,7 @@ export function setupOptionsFromConfig(config: NewGameConfig): GameSetupOptions 
     undoOption: config.undoOption,
     showTimers: config.showTimers,
     aiAnalysis: config.aiAnalysis === true,
-    showOtherPlayersVP: config.showOtherPlayersVP,
+    showVP: config.showVP,
     fastModeOption: config.fastModeOption,
     escapeVelocity: config.escapeVelocity !== undefined,
     randomMA: config.randomMA,
@@ -122,7 +123,8 @@ export function setupOptionsFromGame(options: GameOptionsModel): GameSetupOption
     undoOption: options.undoOption === true,
     showTimers: options.showTimers === true,
     aiAnalysis: options.aiAnalysis === true,
-    showOtherPlayersVP: options.showOtherPlayersVP === true,
+    // Games saved before showVP have the boolean showOtherPlayersVP
+    showVP: isShowVP(options.showVP) ? options.showVP : showVPFromLegacy((options as {showOtherPlayersVP?: boolean}).showOtherPlayersVP),
     fastModeOption: options.fastModeOption === true,
     escapeVelocity: options.escapeVelocity !== undefined,
     randomMA: options.randomMA ?? RandomMAOptionType.NONE,

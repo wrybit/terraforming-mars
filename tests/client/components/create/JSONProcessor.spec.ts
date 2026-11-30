@@ -115,7 +115,7 @@ const TEMPLATE_EXPECTED: CreateGameModel = {
   randomMA: 'No randomization' as RandomMAOptionType,
   modularMA: false,
   randomFirstPlayer: true,
-  showOtherPlayersVP: false,
+  showVP: 'yours',
   showColoniesList: false,
   showCorporationList: false,
   showPreludesList: false,

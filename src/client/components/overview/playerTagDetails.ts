@@ -1,4 +1,5 @@
 import {ViewModel, PublicPlayerModel} from '@/common/models/PlayerModel';
+import {Phase} from '@/common/Phase';
 import {GameModel} from '@/common/models/GameModel';
 import {Tag} from '@/common/cards/Tag';
 import {SpecialTags} from '@/client/cards/SpecialTags';
@@ -187,9 +188,20 @@ export function buildTagDetails(player: PublicPlayerModel, playerView: ViewModel
   };
 }
 
-// Other players' victory points stay hidden if the game option requires it
+// Victory points stay hidden as the game option says: none (until the end), only your own, or all.
+// The server does not send hidden points either (ServerModel.isVictoryPointsVisible).
 export function isVictoryPointCountHidden(player: PublicPlayerModel, playerView: ViewModel): boolean {
-  return !playerView.game.gameOptions.showOtherPlayersVP && player.color !== playerView.thisPlayer?.color;
+  if (playerView.game.phase === Phase.END) {
+    return false;
+  }
+  switch (playerView.game.gameOptions.showVP) {
+  case 'all':
+    return false;
+  case 'none':
+    return true;
+  default:
+    return player.color !== playerView.thisPlayer?.color;
+  }
 }
 
 // Label of the hand discount badge: the discount for every card (e.g. '-1'), '*' when conditional discounts exist

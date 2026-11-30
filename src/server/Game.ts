@@ -68,6 +68,7 @@ import {ColonyDeserializer} from './colonies/ColonyDeserializer';
 import {GameLoader} from './database/GameLoader';
 import {DEFAULT_GAME_OPTIONS, GameOptions} from './game/GameOptions';
 import {CorporationDeck, PreludeDeck, ProjectDeck, CeoDeck} from '@/server/cards/Decks';
+import {isShowVP, showVPFromLegacy} from '@/common/game/ShowVP';
 import {Logger} from './logs/Logger';
 import {addDays, stringToNumber} from './database/utils';
 import {Tag} from '../common/cards/Tag';
@@ -1845,6 +1846,13 @@ export class Game implements IGame, Logger {
     if (gameOptions.escapeVelocity !== undefined) {
       gameOptions.escapeVelocity = sanitizeEscapeVelocityOptions(gameOptions.escapeVelocity);
     }
+    // TODO(kberg): Remove after 2027-02-01
+    // Older games store the boolean showOtherPlayersVP instead of showVP.
+    const legacyOptions: GameOptions & {showOtherPlayersVP?: boolean} = gameOptions;
+    if (!isShowVP(legacyOptions.showVP)) {
+      gameOptions.showVP = showVPFromLegacy(legacyOptions.showOtherPlayersVP);
+    }
+    delete legacyOptions.showOtherPlayersVP;
     const players = d.players.map((element) => Player.deserialize(element));
     // MarsBot isn't serialized with the players, so it is recreated from the game id.
     const marsBotPlayer = gameOptions.automa ? AutomaGameSetup.createMarsBotPlayer(d.id) : undefined;

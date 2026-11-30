@@ -22,6 +22,7 @@ import CardPreviewGrid from './CardPreviewGrid.vue';
 import {byType, getCards} from '@/client/cards/ClientCardManifest';
 import {CardType} from '@/common/cards/CardType';
 import {inplaceRemove, toName} from '@/common/utils/utils';
+import {translateText} from '@/client/directives/i18n';
 
 const ALL_CARDS: Array<CardName> = [
   ...getCards(byType(CardType.AUTOMATED)),
@@ -128,9 +129,11 @@ export default defineComponent({
         return;
       }
 
+      // The card name in English or in the language of the page (cards show translated names)
       const searchTermLowercase = value.toLowerCase();
       for (const candidate of ALL_CARDS) {
-        if (candidate.toLowerCase().indexOf(searchTermLowercase) >= 0) {
+        if (candidate.toLowerCase().includes(searchTermLowercase) ||
+          translateText(candidate).toLowerCase().includes(searchTermLowercase)) {
           this.searchMatches.push(candidate);
         }
         if (this.searchMatches.length === 8) {

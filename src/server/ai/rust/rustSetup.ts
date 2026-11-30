@@ -32,7 +32,7 @@ const SWITCHES: Array<[keyof GameOptions, string]> = [
 // Options that change nothing the bot plays (display, timers, analysis log, deal sizes at their default)
 const NEUTRAL = new Set<string>([
   'boardName', 'bannedCards', 'includedCards', 'clonedGamedId', 'corporateEra', 'draftVariant', 'preludeExtension',
-  'expansions', 'fastModeOption', 'showOtherPlayersVP', 'showTimers', 'aiAnalysis', 'undoOption', 'randomMA',
+  'expansions', 'fastModeOption', 'showVP', 'showTimers', 'aiAnalysis', 'undoOption', 'randomMA',
   'politicalAgendasExtension', 'startingCorporations', 'startingPreludes', 'startingCeos', 'aresHazards', 'name',
   'theme', 'duneModules', 'customMA', 'customCorporationsList', 'customPreludes',
   ...SWITCHES.map(([option]) => option),

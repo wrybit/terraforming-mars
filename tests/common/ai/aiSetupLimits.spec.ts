@@ -19,7 +19,7 @@ function config(changes: Partial<NewGameConfig> = {}): NewGameConfig {
     expansions: {corpera: true, promo: false, venus: false, colonies: false, prelude: false, prelude2: false, turmoil: false, community: false,
       ares: false, moon: false, pathfinders: false, ceo: false, starwars: false, underworld: false, deltaProject: false},
     boards: [BoardName.THARSIS], seed: 0, randomFirstPlayer: false, clonedGamedId: undefined, undoOption: false, showTimers: false,
-    fastModeOption: false, showOtherPlayersVP: false, aresExtremeVariant: false, politicalAgendasExtension: 'Standard',
+    fastModeOption: false, showVP: 'yours', aresExtremeVariant: false, politicalAgendasExtension: 'Standard',
     solarPhaseOption: false, removeNegativeGlobalEventsOption: false, modularMA: false, draftVariant: false, initialDraft: false,
     preludeDraftVariant: false, ceosDraftVariant: false, startingCorporations: 2, shuffleMapOption: false,
     randomMA: RandomMAOptionType.NONE, includeFanMA: false, soloTR: false, customCorporationsList: [], bannedCards: [], includedCards: [],

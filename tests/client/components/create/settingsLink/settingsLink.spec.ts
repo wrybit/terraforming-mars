@@ -68,6 +68,23 @@ describe('settings link', () => {
     expect(model.escapeVelocityMode).is.false;
   });
 
+  for (const showVP of ['none', 'yours', 'all'] as const) {
+    it('round-trips the victory point display ' + showVP, () => {
+      const original = sampleModel();
+      original.showVP = showVP;
+      expect(applyLink(encodeSettingsLink(original)).model.showVP).eq(showVP);
+    });
+  }
+
+  it('reads the old victory point flag of links made before showVP', () => {
+    // Old links only have the showOtherPlayersVP flag at its place and no hideAllVP flag at the end
+    const json = decodeSettingsLink(encodeSettingsLink(sampleModel()));
+    expect(json.hideAllVP).is.false;
+    const model = defaultCreateGameModel();
+    new JSONProcessor(model).applyJSON({...json, hideAllVP: undefined, showOtherPlayersVP: true} as never);
+    expect(model.showVP).eq('all');
+  });
+
   it('round-trips a random board option as before and a pool picked board by board', () => {
     const official = sampleModel();
     official.boards = boardOptions(RandomBoardOption.OFFICIAL);

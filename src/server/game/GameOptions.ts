@@ -10,6 +10,7 @@ import {EscapeVelocityOptions} from '../../common/game/NewGameConfig';
 import {DEFAULT_THEME, Theme} from '../../common/theme/Theme';
 import {DuneModule} from '../../common/dune/DuneModule';
 import {CustomMA} from '../../common/ma/CustomMA';
+import {ShowVP} from '../../common/game/ShowVP';
 
 export type GameOptions = {
   boardName: BoardName;
@@ -21,7 +22,7 @@ export type GameOptions = {
   // Analysis game: private log lines of AI players are visible to everybody and can be rated
   aiAnalysis: boolean;
   fastModeOption: boolean;
-  showOtherPlayersVP: boolean;
+  showVP: ShowVP;
 
   // Extensions -- Deprecated, except when importing JSON
   corporateEra: boolean;
@@ -144,7 +145,7 @@ export const DEFAULT_GAME_OPTIONS: GameOptions = {
   requiresMoonTrackCompletion: false,
   removeNegativeGlobalEventsOption: false,
   requiresVenusTrackCompletion: false,
-  showOtherPlayersVP: false,
+  showVP: 'yours',
   showTimers: true,
   aiAnalysis: false,
   shuffleMapOption: false,

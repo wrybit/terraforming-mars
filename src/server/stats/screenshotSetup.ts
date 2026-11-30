@@ -67,7 +67,7 @@ export function withScreenshotSetup(details: StatsGameDetails, corporations: Rea
     undoOption: false,
     showTimers: details.players.length > 0 && details.players.every((player) => player.timeSeconds !== undefined && player.timeSeconds !== null),
     aiAnalysis: false,
-    showOtherPlayersVP: false,
+    showVP: 'yours',
     fastModeOption: false,
     escapeVelocity: false,
     randomMA: RandomMAOptionType.NONE,
