@@ -3,13 +3,13 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/wrybit/terraforming-mars/main/scripts/install/install.sh | bash
 #
-# Checks Git and Node 22, installs what is missing after asking, then starts the wizard
+# Checks Git and Node 26, installs what is missing after asking, then starts the wizard
 # (scripts/install/wizard/installer.mjs), which asks everything else. Options are passed on,
 # e.g. `bash install.sh --help`.
 set -euo pipefail
 
 REPOSITORY_URL="https://github.com/wrybit/terraforming-mars.git"
-NODE_MAJOR=22
+NODE_MAJOR=26
 
 fail() { printf '\033[31m✖ %s\033[0m\n' "$*" >&2; exit 1; }
 

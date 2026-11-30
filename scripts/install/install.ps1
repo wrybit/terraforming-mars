@@ -2,12 +2,12 @@
 #
 #   irm https://raw.githubusercontent.com/wrybit/terraforming-mars/main/scripts/install/install.ps1 | iex
 #
-# Checks Git and Node 22, installs what is missing with winget after asking, then starts the wizard
+# Checks Git and Node 26, installs what is missing with winget after asking, then starts the wizard
 # (scripts/install/wizard/installer.mjs), which asks everything else.
 $ErrorActionPreference = 'Stop'
 
 $RepositoryUrl = 'https://github.com/wrybit/terraforming-mars.git'
-$NodeMajor = '22'
+$NodeMajor = '26'
 
 function Write-Failure($message) {
   Write-Host "X $message" -ForegroundColor Red
@@ -43,7 +43,7 @@ function Use-Fnm {
 # Stays silent while everything is there, so the wizard starts with its own header
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {
   if (-not (Get-Command git -ErrorAction SilentlyContinue) -or (Get-NodeMajor) -ne $NodeMajor) {
-    Write-Failure 'winget is missing. Install "App Installer" from the Microsoft Store, or install Git and Node.js 22 yourself.'
+    Write-Failure 'winget is missing. Install "App Installer" from the Microsoft Store, or install Git and Node.js 26 yourself.'
   }
 }
 

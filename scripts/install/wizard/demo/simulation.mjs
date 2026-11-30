@@ -30,7 +30,7 @@ export async function simulateRequirements(missing) {
   if (missing === 'none') {
     return;
   }
-  const tools = missing === 'both' ? ['Git', 'Node.js 22'] : ['Node.js 22'];
+  const tools = missing === 'both' ? ['Git', 'Node.js 26'] : ['Node.js 26'];
   for (const tool of tools) {
     const install = await confirm({message: `${tool} is missing. Install it now?`, yes: 'Install', no: 'Cancel'});
     if (!install) {
