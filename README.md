@@ -10,14 +10,25 @@ Changes from the original are merged regularly. Afterwards the affected screensh
 
 ## What changes
 
-- **Lobby:** open games, quick start, waiting room with chat. No account, the profile lives in your browser. [More](https://github.com/wrybit/terraforming-mars/wiki/Lobby)
-- **AI opponents** in three strengths, mixed with human players. [More](https://github.com/wrybit/terraforming-mars/wiki/AI-opponents)
-- **Phone layout** on touch devices and narrow windows: one task at a time, bottom navigation, turn drawer. [More](https://github.com/wrybit/terraforming-mars/wiki/Mobile-view)
-- **Two columns** from 1400 px: actions left; Mars, milestones, awards and log right.
-- **Expansion boards** (Colonies, Turmoil, Moon, Pathfinders, …) as tabs above Mars.
-- **Create game** with compact cards, shareable settings link and AI seats. [More](https://github.com/wrybit/terraforming-mars/wiki/Game-options)
-- **Cards:** filter and sorting in one row, hand sortable by drag and drop, payment with a clear balance.
-- **Statistics** across all games on the server, and an **admin area** for games, players, AI and settings.
+<p align="center"><img src="docs/clips/intro.webp" width="760" alt="Start page with intro animation and planet buttons"></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/clips/boards.webp" width="100%" alt="Switching between expansion boards"><br><b>🪐 Every board one click away</b><br>Colonies, Turmoil, Moon, Planets and Delta as tabs above Mars, each with a live preview.</td>
+<td width="50%" valign="top"><img src="docs/clips/attack.webp" width="100%" alt="Removing plants from another player"><br><b>⚔️ See who you hit</b><br>Targets as tiles in the player's color with stock and production. Every change flashes for everyone.</td>
+</tr>
+<tr>
+<td valign="top"><img src="docs/clips/drag.webp" width="100%" alt="Sorting hand cards by drag and drop"><br><b>🃏 Your hand, your order</b><br>Drag cards where you want them. Filter and sorting fit in one row.</td>
+<td valign="top"><img src="docs/clips/amount.webp" width="100%" alt="Choosing an amount with a slider"><br><b>🎚️ Choices you can read</b><br>Sliders between both values instead of number fields, payment with a clear balance.</td>
+</tr>
+<tr>
+<td valign="top" align="center"><img src="docs/clips/drawer.webp" width="240" alt="Turn drawer on a phone"></td>
+<td valign="top"><b>📱 Made for phones</b><br>One task at a time: the turn drawer slides up, the rest stays visible. <a href="https://github.com/wrybit/terraforming-mars/wiki/Mobile-view">More</a><br><br>
+<b>🛰️ Lobby</b><br>Open games, quick start, waiting room with chat. No account needed. <a href="https://github.com/wrybit/terraforming-mars/wiki/Lobby">More</a><br><br>
+<b>🤖 AI opponents</b><br>Three strengths, mixed freely with human players. <a href="https://github.com/wrybit/terraforming-mars/wiki/AI-opponents">More</a><br><br>
+<b>📊 Statistics and admin</b><br>Wins, corporations and boards across all games, plus an admin area for games, players, AI and settings. <a href="https://github.com/wrybit/terraforming-mars/wiki/Admin">More</a></td>
+</tr>
+</table>
 
 ## Screenshots
 
