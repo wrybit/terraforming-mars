@@ -179,7 +179,9 @@
               <OptionRow label="Show timers"><SwitchInput v-model="showTimers" /></OptionRow>
               <template v-if="playersCount > 1">
                 <OptionRow label="Show real-time VP" :href="wikiUrls.showRealtimeVP">
-                  <SegmentedControl v-model="showVP" :options="SHOW_VP_OPTIONS" class="create-game-segmented--compact" />
+                  <select v-model="showVP" class="create-game-select" :aria-label="$t('Show real-time VP')">
+                    <option v-for="option in SHOW_VP_OPTIONS" :key="option.value" :value="option.value">{{ $t(option.label) }}</option>
+                  </select>
                 </OptionRow>
                 <div v-if="showVP === 'none'" class="create-game-note">
                   <span v-i18n>Nobody sees victory points before the end of the game, not even their own.</span>
