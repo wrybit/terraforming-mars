@@ -18,7 +18,7 @@ Without questions (scripts, AI agents): `node scripts/install/wizard/installer.m
 
 | File | Purpose |
 |---|---|
-| `install.sh` / `install.ps1` | Check Git + Node 22, install them if missing, start the wizard |
+| `install.sh` / `install.ps1` | Check Git + Node 26, install them if missing, start the wizard |
 | `wizard/installer.mjs` | Entry: questions → summary → install |
 | `wizard/questions.mjs` | All questions (menu and command-line options use the same list) |
 | `wizard/update.mjs` | Update of an existing installation: panel with installed vs. newest, update steps |

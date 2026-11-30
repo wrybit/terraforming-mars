@@ -30,8 +30,8 @@ export async function askDemoScenario() {
     {label: 'Linux', value: 'linux'}, {label: 'macOS', value: 'mac'}, {label: 'Windows', value: 'windows'},
   ]});
   const missing = await select({message: 'Requirements', progress: progress(2), initial: 'none', choices: [
-    {label: 'Git and Node 22 there', value: 'none'},
-    {label: 'Node 22 missing', value: 'node'},
+    {label: 'Git and Node 26 there', value: 'none'},
+    {label: 'Node 26 missing', value: 'node'},
     {label: 'Git and Node missing', value: 'both'},
   ]});
   const hasDocker = await select({message: 'Docker', progress: progress(3), initial: false, choices: [
