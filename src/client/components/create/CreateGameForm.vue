@@ -132,7 +132,7 @@
               </template>
               <!-- Exactly the board the game gets (same board seed); a cloned game brings its own board -->
               <CreateGameBoardPreview v-if="!seededGame" :config="boardPreviewConfig" :isRandom="randomBoard || shuffleMapOption" :showBoardName="randomBoard"
-                :boardColorClass="getBoardColorClass" @reroll="boardSeed = Math.random()" @drawn="drawnBoard = $event" @goals="boardGoals = $event" />
+                :boardColorClass="getBoardColorClass" @reroll="boardSeed = Math.random()" @drawn="onBoardDrawn" @goals="boardGoals = $event" />
             </section>
           </Teleport>
           <Teleport :to="columnTarget('setup')">
@@ -657,9 +657,19 @@ export default defineComponent({
           {milestones: [...this.boardGoals.milestones], awards: [...this.boardGoals.awards]};
       }
     },
-    // A setting the AI cannot handle removes the AI players right away
+    // The support arrives after a restored random board may already have been drawn
+    aiSupportReady(ready: boolean) {
+      if (ready) {
+        this.ensureAiCompatibleRandomBoard();
+      }
+    },
+    // A setting the AI cannot handle removes the AI players right away – unless a compatible random board can be drawn
     aiBlockers(blockers: Array<AiBlocker>) {
       if (blockers.length > 0 && this.aiPlayersCount > 0) {
+        if (this.canRerollDrawnBoard()) {
+          this.rerollDrawnBoard();
+          return;
+        }
         this.setSeatCounts(this.humanPlayersCount, 0, 'ai');
       }
     },
@@ -968,8 +978,15 @@ export default defineComponent({
     aiDecision(): AiEngineDecision {
       return aiEngineFor(this.aiSettings, this.aiSupports, this.aiAdmin);
     },
+    // Whether the server has told us which boards the AI knows; no judgement before that
+    aiSupportReady(): boolean {
+      return aiSupportInfo.value !== undefined;
+    },
     // Settings no AI can play here; a stand-in TypeScript AI is invisible to players
     aiBlockers(): Array<AiBlocker> {
+      if (!this.aiSupportReady) {
+        return [];
+      }
       return this.aiDecision.engine === 'none' ? this.aiDecision.reasons : [];
     },
     aiBlockerChips(): Array<AiBlockerChip> {
@@ -1364,6 +1381,30 @@ export default defineComponent({
     // A colour that another player already has can't be chosen
     isColorTaken(color: Color, index: number): boolean {
       return this.getPlayers().some((player, otherIndex) => otherIndex !== index && player.color === color);
+    },
+    // A random draw the AI cannot play: draw again while the pool has a board it knows
+    canRerollDrawnBoard(boardName?: BoardName): boolean {
+      const drawn = boardName ?? this.drawnBoard;
+      if (drawn === undefined || !this.randomBoard || this.aiPlayersCount === 0 || !this.aiSupportReady) {
+        return false;
+      }
+      return !this.aiCan('board', drawn) && this.boards.some((board) => this.aiCan('board', board));
+    },
+    rerollDrawnBoard(): void {
+      this.drawnBoard = undefined;
+      this.boardSeed = Math.random();
+    },
+    ensureAiCompatibleRandomBoard(): void {
+      if (this.canRerollDrawnBoard()) {
+        this.rerollDrawnBoard();
+      }
+    },
+    onBoardDrawn(boardName: BoardName): void {
+      if (this.canRerollDrawnBoard(boardName)) {
+        this.rerollDrawnBoard();
+        return;
+      }
+      this.drawnBoard = boardName;
     },
     // Fixed board: the chip becomes the board. Random board: the chip joins or leaves the pool;
     // the last but one leaving makes the remaining board the fixed one
