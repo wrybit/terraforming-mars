@@ -132,6 +132,9 @@ describe('replayPlacedSpaces', () => {
 });
 
 describe('replayAddress', () => {
+  // The client tests share one window (isolate: false): back to the start address, else later tests run on /replay
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
   it('reads and writes the perspective of the replay address', () => {
     window.history.replaceState(null, '', '/replay?id=g1');
     expect(readReplayPlayer(['red', 'blue'])).is.undefined;
