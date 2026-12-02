@@ -57,7 +57,9 @@ describe('AI rating chain', () => {
 
     const decision = JSON.parse(fs.readFileSync(decisionLogFileName(path.join(directory, 'decisions'), game.id), 'utf8').trim());
     const rating: AiFeedbackRecord = JSON.parse(fs.readFileSync(AiFeedbackStore.getInstance().fileOf(game.id), 'utf8').trim());
-    expect(decision.decisionId).eq(`${game.id}:1`);
+    // The running number is unique per game id in the process; test games share the id "game-id", so other test
+    // files in the same worker may have counted before (mocha --parallel): compare with the game's own counter
+    expect(decision.decisionId).eq(`${game.id}:${game.aiDecisionCount}`);
     expect(rating.decisionId).eq(decision.decisionId);
     expect(line.aiDecisionId).eq(decision.decisionId);
     expect(rating.saveId).is.a('number');

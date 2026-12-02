@@ -1,10 +1,11 @@
 // Random outcomes the Rust bot cannot reproduce (it has its own random generator): reshuffled project piles and
-// the numbers the Dune modules draw. They are recorded per game and sent along with the event that caused them.
+// the numbers the Dune modules draw, and reshuffled global event discards. They are recorded per game and sent along with the event that caused them.
 // Games without a Rust player pay one boolean check per random number.
 import {SeededRandom, StrongRandom} from '../../../common/utils/Random';
 import {Deck} from '../../cards/Deck';
+import {isIGlobalEvent} from '../../turmoil/globalEvents/IGlobalEvent';
 
-export type RandomRecord = {duneDraws: Array<number>, shuffles: Array<Array<string>>};
+export type RandomRecord = {duneDraws: Array<number>, shuffles: Array<Array<string>>, eventShuffles: Array<Array<string>>};
 
 // rng of a game with a Rust player -> its record (game copies of the TS AI have their own rng and stay out)
 const records = new WeakMap<object, RandomRecord>();
@@ -32,16 +33,22 @@ for (const generator of [SeededRandom, StrongRandom]) {
 const originalShuffle = Deck.shuffle;
 Deck.shuffle = (array: Array<any>, random: any) => {
   originalShuffle(array, random);
-  // Project piles only: corporations and preludes are dealt at setup, global events (no card type) reshuffle
-  // their own discard pile since upstream 86ef27d60 and are no project pile of the Rust game
-  if (recordedGames > 0 && setupRecord === undefined && array.length > 0 && array[0].type !== undefined && !['corporation', 'prelude'].includes(array[0].type)) {
-    records.get(random)?.shuffles.push(array.map((card: any) => card.name));
+  if (recordedGames === 0 || setupRecord !== undefined || array.length === 0) {
+    return;
+  }
+  const names = () => array.map((card: any) => card.name);
+  if (isIGlobalEvent(array[0])) {
+    // Global events reshuffle their own discard pile when the draw pile runs dry (upstream 86ef27d60)
+    records.get(random)?.eventShuffles.push(names());
+  } else if (array[0].type !== undefined && !['corporation', 'prelude'].includes(array[0].type)) {
+    // Project piles; corporations and preludes are only dealt at setup
+    records.get(random)?.shuffles.push(names());
   }
 };
 
 /** Runs the creation of a game and returns the Dune numbers drawn meanwhile. */
 export function recordSetup<T>(create: () => T): {result: T, duneDraws: Array<number>} {
-  setupRecord = {duneDraws: [], shuffles: []};
+  setupRecord = {duneDraws: [], shuffles: [], eventShuffles: []};
   try {
     return {result: create(), duneDraws: setupRecord.duneDraws};
   } finally {
@@ -53,7 +60,7 @@ export function recordSetup<T>(create: () => T): {result: T, duneDraws: Array<nu
 export function recordRandom(rng: object): RandomRecord {
   let record = records.get(rng);
   if (record === undefined) {
-    record = {duneDraws: [], shuffles: []};
+    record = {duneDraws: [], shuffles: [], eventShuffles: []};
     records.set(rng, record);
     recordedGames++;
   }
@@ -61,13 +68,16 @@ export function recordRandom(rng: object): RandomRecord {
 }
 
 /** The outcomes since the last call (to attach to the event that caused them). */
-export function takeRandom(record: RandomRecord): {random?: Array<number>, shuffles?: Array<Array<string>>} {
-  const result: {random?: Array<number>, shuffles?: Array<Array<string>>} = {};
+export function takeRandom(record: RandomRecord): {random?: Array<number>, shuffles?: Array<Array<string>>, eventShuffles?: Array<Array<string>>} {
+  const result: {random?: Array<number>, shuffles?: Array<Array<string>>, eventShuffles?: Array<Array<string>>} = {};
   if (record.duneDraws.length > 0) {
     result.random = record.duneDraws.splice(0);
   }
   if (record.shuffles.length > 0) {
     result.shuffles = record.shuffles.splice(0);
+  }
+  if (record.eventShuffles.length > 0) {
+    result.eventShuffles = record.eventShuffles.splice(0);
   }
   return result;
 }

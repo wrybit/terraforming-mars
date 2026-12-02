@@ -67,6 +67,11 @@ export abstract class Draft {
       player.needsToDraft = true;
       this.askPlayerToDraft(player, false);
     }
+    // Nobody has a choice this round (the project deck ran dry): the round ends by itself
+    if (!this.game.players.some((p) => p.needsToDraft)) {
+      this.finishRound();
+      return;
+    }
     if (save) {
       this.game.save();
     }
@@ -92,7 +97,8 @@ export abstract class Draft {
     for (const player of players) {
       if (player.needsToDraft) {
         this.askPlayerToDraft(player, false);
-      } else if (anybodyStillNeedsToDraft) {
+      } else if (anybodyStillNeedsToDraft && player.draftHand.length > 0) {
+        // (an empty hand: the player had no choice this round, see askPlayerToDraft)
         this.askPlayerToDraft(player, true);
       }
     }
@@ -118,6 +124,22 @@ export abstract class Draft {
   private askPlayerToDraft(player: IPlayer, repick: boolean): void {
     const giveTo = this.givingTo(player);
     const cardsToKeep = this.cardsToKeep(player);
+
+    // When the project deck runs dry the hands differ in size (Draft.draw deals what is left). A player without
+    // cards has nothing to pick (the old input could not be answered and the game stood still), a single card is
+    // taken as is. Full hands never get here with one card: their last card is passed on at the end of the round.
+    // The Rust AI plays the same way (engine flow.rs apply_draft_pick).
+    if (!repick && player.draftHand.length === 0) {
+      player.needsToDraft = false;
+      return;
+    }
+    if (!repick && player.draftHand.length === 1 && cardsToKeep === 1) {
+      const card = player.draftHand.splice(0, 1)[0];
+      player.draftedCards.push(card);
+      player.needsToDraft = false;
+      LogHelper.logPrivately(player, '${0} drafted ${1}', (b) => b.cards([card]));
+      return;
+    }
 
     let cardsToConsider: Array<IProjectCard>;
     let enabled: Array<boolean> | undefined;
@@ -194,7 +216,11 @@ export abstract class Draft {
       this.game.save();
       return;
     }
+    this.finishRound();
+  }
 
+  /** Every player has picked (or had nothing to pick): the hands go on to the next round or the draft ends. */
+  private finishRound(): void {
     // The first pick of the initial draft starts the clocks (upstream #8757): until then the
     // timers were off for the whole initial draft and only started with the corporation choice.
     if (this.type === 'initial' && this.game.initialDraftIteration === 1 && this.game.draftRound === 1) {
@@ -203,9 +229,12 @@ export abstract class Draft {
       }
     }
 
-    // Picks are final now: each player reads what they took and what they passed on
+    // Picks are final now: each player reads what they took and what they passed on (an empty hand: no pick,
+    // or a single card taken, logged then)
     for (const p of this.game.players) {
-      this.logPick(p);
+      if (p.draftHand.length > 0) {
+        this.logPick(p);
+      }
     }
 
     // Clear all pending Repick waitingFor.
@@ -216,7 +245,8 @@ export abstract class Draft {
     }
 
     // If more than 1 card is to be passed to the next player, that means we're still drafting
-    if (player.draftHand.length > 1) {
+    // (any player: the hands differ in size when the deck ran dry)
+    if (this.game.players.some((p) => p.draftHand.length > 1)) {
       this.game.draftRound++;
       this.startDraft();
       return;

@@ -10,6 +10,7 @@ import {SelectCard} from '../src/server/inputs/SelectCard';
 import {SelectInitialCards} from '../src/server/inputs/SelectInitialCards';
 import {TestPlayer} from './TestPlayer';
 import {Message} from '@/common/logs/Message';
+import {Phase} from '../src/common/Phase';
 
 // Tests for drafting
 describe('drafting', () => {
@@ -114,6 +115,40 @@ describe('drafting', () => {
 
     // A nice next step would be to show that those cards above are for purchase, and acquiring them puts them in cardsInHand
     // and that the rest of them are discarded.
+  });
+
+  it('2 player - project draft when the deck runs dry', () => {
+    const [game, player, otherPlayer] = testGame(2, {
+      skipInitialShuffling: true,
+      draftVariant: true,
+    });
+    // Three cards in the pile and one discarded: the first player is dealt all four, the second none
+    game.projectDeck.drawPile.splice(0);
+    unshiftCards(game.projectDeck.drawPile, [CardName.ACQUIRED_COMPANY, CardName.CAPITAL, CardName.FISH]);
+    game.projectDeck.discardPile.push(...cardsFromJSON([CardName.HACKERS]));
+
+    game.generation = 1;
+    finishGeneration(game);
+
+    expect(draftSelection(player)).deep.eq([CardName.ACQUIRED_COMPANY, CardName.CAPITAL, CardName.FISH, CardName.HACKERS]);
+    // Nothing to pick: before, this player got an input it could not answer and the game stood still
+    expect(otherPlayer.needsToDraft).is.false;
+    expect(otherPlayer.getWaitingFor()).not.instanceOf(SelectCard);
+
+    selectCard(player, CardName.CAPITAL);
+    // The hands move on: now only the other player has cards
+    expect(player.getWaitingFor()).is.undefined;
+    expect(draftSelection(otherPlayer)).deep.eq([CardName.ACQUIRED_COMPANY, CardName.FISH, CardName.HACKERS]);
+
+    selectCard(otherPlayer, CardName.FISH);
+    expect(otherPlayer.getWaitingFor()).is.undefined;
+    expect(draftSelection(player)).deep.eq([CardName.ACQUIRED_COMPANY, CardName.HACKERS]);
+
+    selectCard(player, CardName.HACKERS);
+    // The last card goes on to the other player, and the research phase starts
+    expect(game.phase).eq(Phase.RESEARCH);
+    expect(draftSelection(player)).deep.eq([CardName.CAPITAL, CardName.HACKERS]);
+    expect(draftSelection(otherPlayer)).deep.eq([CardName.FISH, CardName.ACQUIRED_COMPANY]);
   });
 
   it('2 player - project draft - reselect card', () => {

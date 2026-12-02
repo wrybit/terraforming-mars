@@ -7,6 +7,9 @@ import {BoardName} from '@/common/boards/BoardName';
 import {GlobalParameter} from '@/common/GlobalParameter';
 
 describe('GameEnd', () => {
+  // GameEnd opens the replay on a replay address; the client tests share one window (isolate: false)
+  beforeEach(() => window.history.replaceState(null, '', '/'));
+
   it('mounts without errors', () => {
     const wrapper = shallowMount(GameEnd, {
       ...globalConfig,
