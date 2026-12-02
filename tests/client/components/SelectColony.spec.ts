@@ -1,4 +1,6 @@
 import {shallowMount} from '@vue/test-utils';
+import {ColonyName} from '@/common/colonies/ColonyName';
+import {fakeColony} from './colonies/coloniesFixtures';
 import {expect} from 'chai';
 import {globalConfig} from './getLocalVue';
 import SelectColony from '@/client/components/SelectColony.vue';
@@ -27,7 +29,7 @@ describe('SelectColony', () => {
   it('shows colonies as choice tiles and previews building on the board', async () => {
     const {fakePlayerViewModel} = await import('./testHelpers');
     const {colonyTradeState} = await import('@/client/components/colonies/colonyTradeState');
-    const luna = {name: 'Luna', isActive: true, trackPosition: 1, colonies: ['red'], visitor: undefined} as any;
+    const luna = fakeColony(ColonyName.LUNA, {colonies: ['red']});
     const wrapper = shallowMount(SelectColony, {
       ...globalConfig,
       props: {

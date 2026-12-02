@@ -1,4 +1,5 @@
 import {shallowMount} from '@vue/test-utils';
+import {defineComponent} from 'vue';
 import {expect} from 'chai';
 import {globalConfig} from './getLocalVue';
 import PlayerHome from '@/client/components/PlayerHome.vue';
@@ -12,12 +13,12 @@ describe('PlayerHome', () => {
   it('mounts without errors', () => {
     const wrapper = shallowMount(PlayerHome, {
       ...globalConfig,
-      parentComponent: {
+      parentComponent: defineComponent({
         methods: {
           getVisibilityState: () => true,
           setVisibilityState: () => {},
         },
-      } as any,
+      }),
       props: {
         playerView: fakePlayerViewModel(),
         settings: raw_settings,

@@ -34,17 +34,17 @@ describe('TradeColony', () => {
   });
 
   it('opens the colonies board, offers only tradeable colonies and answers both inputs', async () => {
-    let saved: any;
+    let saved: unknown;
     const playerView = fakePlayerViewModel({game: fakeGameModel({colonies: [luna, io]}), thisPlayer: fakePublicPlayerModel({megacredits: 20, energy: 4})});
-    const wrapper = mount(TradeColony, {...globalConfig, props: {playerView, playerinput: tradeModel(), onsave: (out: any) => saved = out, showsave: true}});
+    const wrapper = mount(TradeColony, {...globalConfig, props: {playerView, playerinput: tradeModel(), onsave: (out: unknown) => saved = out, showsave: true}});
     expect(boardTabState.active).eq('colonies');
     expect(wrapper.find('[data-test="trade-offer-Io"]').attributes('disabled')).is.not.undefined;
-    expect((wrapper.vm as any).canSave()).is.false;
+    expect(wrapper.vm.canSave()).is.false;
 
     await wrapper.find('[data-test="trade-fee-energy"]').trigger('click');
     await wrapper.find('[data-test="trade-offer-Luna"]').trigger('click');
     expect(wrapper.find('.trade-colony__receipt').text()).contains('+4');
-    (wrapper.vm as any).saveData();
+    wrapper.vm.saveData();
     expect(saved).deep.eq({type: 'and', responses: [{type: 'or', index: 1, response: {type: 'option'}}, {type: 'colony', colonyName: 'Luna'}]});
   });
 

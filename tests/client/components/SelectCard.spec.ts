@@ -3,6 +3,7 @@ import {expect} from 'chai';
 import {globalConfig} from './getLocalVue';
 import SelectCard from '@/client/components/SelectCard.vue';
 import {fakePlayerViewModel} from './testHelpers';
+import {CardName} from '@/common/cards/CardName';
 
 describe('SelectCard', () => {
   it('mounts without errors', () => {
@@ -40,7 +41,7 @@ describe('SelectCard', () => {
           title: 'Select a card',
           buttonLabel: 'Save',
           type: 'card',
-          cards: [{name: 'Ants'}, {name: 'Birds'}],
+          cards: [{name: CardName.ANTS}, {name: CardName.BIRDS}],
           max: 1,
           min,
           showOnlyInLearnerMode: false,
@@ -52,7 +53,7 @@ describe('SelectCard', () => {
         showsave: true,
         showtitle: true,
       },
-    } as any);
+    });
   }
 
   it('disables the save button until the required card is selected', async () => {
@@ -60,7 +61,7 @@ describe('SelectCard', () => {
     // First button = main button ("Select all" is off here)
     const saveButton = () => wrapper.findAllComponents({name: 'AppButton'})[0];
     expect(saveButton().props('disabled')).to.be.true;
-    await wrapper.setData({cards: {name: 'Ants'}});
+    await wrapper.setData({cards: {name: CardName.ANTS}});
     expect(saveButton().props('disabled')).to.be.false;
   });
 
@@ -69,18 +70,18 @@ describe('SelectCard', () => {
     const buttons = () => wrapper.findAllComponents({name: 'AppButton'});
     expect(buttons()[0].props('disabled')).to.be.true;
     expect(buttons()[1].props('disabled')).to.be.false;
-    await wrapper.setData({cards: [{name: 'Ants'}]});
+    await wrapper.setData({cards: [{name: CardName.ANTS}]});
     expect(buttons()[0].props('disabled')).to.be.false;
     expect(buttons()[1].props('disabled')).to.be.true;
   });
 
   // Header row: "Select all" on the left, hand sorting on the right
-  function mountSelection(max: number, hand: Array<string>, buttonLabel = 'Sell', extraProps: Record<string, unknown> = {}) {
-    const cards = [{name: 'Ants'}, {name: 'Birds'}, {name: 'Cartel'}];
+  function mountSelection(max: number, hand: Array<CardName>, buttonLabel = 'Sell', extraProps: Record<string, unknown> = {}) {
+    const cards = [{name: CardName.ANTS}, {name: CardName.BIRDS}, {name: CardName.CARTEL}];
     return shallowMount(SelectCard, {
       ...globalConfig,
       props: {
-        playerView: fakePlayerViewModel({cardsInHand: hand.map((name) => ({name})) as any}),
+        playerView: fakePlayerViewModel({cardsInHand: hand.map((name) => ({name}))}),
         playerinput: {
           title: 'Sell patents',
           buttonLabel,
@@ -98,26 +99,25 @@ describe('SelectCard', () => {
         showtitle: false,
         ...extraProps,
       },
-    } as any);
+    });
   }
 
   it('offers select all when every card may be chosen, and selects them all', async () => {
     const wrapper = mountSelection(3, []);
-    // @vue/test-utils 2.5 types a selector lookup as DOMWrapper; the toolbar button is a component
-    const selectAll = wrapper.findComponent('.select-card-toolbar__select-all' as any) as any;
-    expect(selectAll.exists()).is.true;
-    selectAll.vm.$emit('click');
+    const selectAll = wrapper.findAllComponents({name: 'AppButton'}).find((button) => button.classes('select-card-toolbar__select-all'));
+    expect(selectAll).is.not.undefined;
+    selectAll?.vm.$emit('click');
     await wrapper.vm.$nextTick();
-    expect((wrapper.vm as any).cards).to.have.length(3);
+    expect(wrapper.vm.cards).to.have.length(3);
   });
 
   // The confirm button counts the chosen cards and, when buying, shows the total price
   it('shows chosen cards and the total price in the buy button', async () => {
     const wrapper = mountSelection(3, [], 'Buy');
-    (wrapper.props('playerView') as any).thisPlayer.cardCost = 3;
-    (wrapper.vm as any).cards = [{name: 'Ants'}, {name: 'Birds'}];
+    wrapper.props('playerView').thisPlayer.cardCost = 3;
+    wrapper.vm.cards = [{name: CardName.ANTS}, {name: CardName.BIRDS}];
     await wrapper.vm.$nextTick();
-    expect((wrapper.vm as any).buttonCounts()).to.deep.eq([
+    expect(wrapper.vm.buttonCounts()).to.deep.eq([
       {kind: 'card', value: 2},
       {kind: 'megacredits', value: 6, gain: undefined, word: 'for'},
     ]);
@@ -125,9 +125,9 @@ describe('SelectCard', () => {
 
   it('shows the income when selling patents', async () => {
     const wrapper = mountSelection(3, []);
-    (wrapper.vm as any).cards = [{name: 'Ants'}];
+    wrapper.vm.cards = [{name: CardName.ANTS}];
     await wrapper.vm.$nextTick();
-    expect((wrapper.vm as any).buttonCounts()).to.deep.eq([
+    expect(wrapper.vm.buttonCounts()).to.deep.eq([
       {kind: 'card', value: 1},
       {kind: 'megacredits', value: 1, gain: true, word: 'for'},
     ]);
@@ -150,8 +150,8 @@ describe('SelectCard', () => {
   });
 
   it('shows the filter and sort row only for cards from the hand', () => {
-    expect(mountSelection(3, ['Ants', 'Birds', 'Cartel']).findComponent({name: 'CardFilterBar'}).exists()).is.true;
-    expect(mountSelection(3, ['Ants']).findComponent({name: 'CardFilterBar'}).exists()).is.false;
+    expect(mountSelection(3, [CardName.ANTS, CardName.BIRDS, CardName.CARTEL]).findComponent({name: 'CardFilterBar'}).exists()).is.true;
+    expect(mountSelection(3, [CardName.ANTS]).findComponent({name: 'CardFilterBar'}).exists()).is.false;
   });
 
   it('disables buying and offers discarding when the money is not enough', async () => {
@@ -164,7 +164,7 @@ describe('SelectCard', () => {
           title: 'You cannot afford any cards',
           buttonLabel: 'Ok',
           type: 'card',
-          cards: [{name: 'Industrial Center'}],
+          cards: [{name: CardName.INDUSTRIAL_CENTER}],
           max: 0,
           min: 0,
           showOnlyInLearnerMode: false,
@@ -178,13 +178,13 @@ describe('SelectCard', () => {
         showsave: true,
         showtitle: true,
       },
-    } as any);
+    });
     expect(wrapper.find('.select-card-unaffordable').exists()).is.true;
     expect(wrapper.find('.cardbox--unaffordable').exists()).is.true;
     const buttons = wrapper.findAllComponents({name: 'AppButton'});
     expect(buttons[0].props('disabled')).is.true;
     expect(buttons[1].props('disabled')).is.not.true;
-    (wrapper.vm as any).saveData();
+    wrapper.vm.saveData();
     expect(saved).is.true;
   });
 
@@ -194,14 +194,14 @@ describe('SelectCard', () => {
       props: {
         playerView: fakePlayerViewModel(),
         playerinput: {
-          title: 'Select card(s) to buy', buttonLabel: 'Buy', type: 'card', cards: [{name: 'Greenhouses'}],
+          title: 'Select card(s) to buy', buttonLabel: 'Buy', type: 'card', cards: [{name: CardName.GREENHOUSES}],
           max: 1, min: 0, showOnlyInLearnerMode: false, selectBlueCardAction: false, showOwner: false, showSelectAll: false,
         },
         onsave: () => {},
         showsave: true,
         showtitle: true,
       },
-    } as any);
+    });
     const buttons = wrapper.findAllComponents({name: 'AppButton'});
     expect(buttons[0].props('disabled')).is.true;
     expect(buttons[1].props('title')).eq('Discard');
@@ -218,7 +218,7 @@ describe('SelectCard', () => {
           title: 'Perform an action from a played card',
           buttonLabel: 'Take action',
           type: 'card',
-          cards: [{name: 'Ants'}],
+          cards: [{name: CardName.ANTS}],
           max: 1,
           min: 1,
           showOnlyInLearnerMode: false,
@@ -230,7 +230,7 @@ describe('SelectCard', () => {
         showsave: true,
         showtitle: false,
       },
-    } as any);
+    });
     // Filter of the played cards, without the cost filter
     const bar = wrapper.findComponent({name: 'CardFilterBar'});
     expect(bar.exists()).is.true;

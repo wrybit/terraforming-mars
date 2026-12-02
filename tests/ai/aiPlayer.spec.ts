@@ -25,7 +25,7 @@ describe('AI player', () => {
     human.setWaitingFor(new SelectOption('test'));
     expect(Server.getPlayerModel(human).waitingFor).is.not.undefined;
     // Assigned directly: setWaitingFor would make the AI answer right away
-    (ai as any).waitingFor = new SelectOption('test');
+    (ai as unknown as {waitingFor: SelectOption}).waitingFor = new SelectOption('test');
     expect(Server.getPlayerModel(ai).waitingFor).is.undefined;
   });
 

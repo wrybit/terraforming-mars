@@ -140,7 +140,7 @@ export function replaceIncompatibleBoardMAs(drawn: DrawnMilestonesAndAwards, gam
   const [candidateMilestones, candidateAwards] = getCandidates(gameOptions);
   const taken: Array<MilestoneName | AwardName> = [...drawn.milestones, ...drawn.awards];
 
-  function replace<T extends MilestoneName | AwardName>(names: ReadonlyArray<T>, manifest: MAManifest<T, any>, candidates: Array<T>): Array<T> {
+  function replace<T extends MilestoneName | AwardName>(names: ReadonlyArray<T>, manifest: MAManifest<T, unknown>, candidates: Array<T>): Array<T> {
     // Random order, so the same board does not always get the same substitute.
     inplaceShuffle(candidates, UnseededRandom.INSTANCE);
     return names.map((name) => {

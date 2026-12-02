@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {IPlayer} from '../../src/server/IPlayer';
 import {testGame} from '../TestGame';
 import {SelectOption} from '../../src/server/inputs/SelectOption';
 import {aiStandIns} from '../../src/server/ai/aiStandIns';
@@ -30,9 +31,11 @@ describe('AI stand-ins', () => {
     const input = new SelectOption('Pass') as PlayerInput;
     const processed: Array<InputResponse> = [];
     let waiting = true;
-    const player = {
+    const [game, real] = testGame(2);
+    const player: Pick<IPlayer, 'process' | 'getWaitingFor' | 'name' | 'game' | 'id'> = {
       name: 'Bot',
-      game: {id: 'g1'},
+      id: real.id,
+      game,
       getWaitingFor: () => waiting ? input : undefined,
       process: (response: InputResponse) => {
         if ((response as {type: string}).type === 'bad') {
@@ -41,7 +44,7 @@ describe('AI stand-ins', () => {
         processed.push(response);
         waiting = false;
       },
-    } as any;
+    };
     const reasons: Array<string> = [];
     const quick = {type: 'option'} as InputResponse;
     processWithFallback(player, input, {chosen: {type: 'bad'} as unknown as InputResponse, fromRust: true},

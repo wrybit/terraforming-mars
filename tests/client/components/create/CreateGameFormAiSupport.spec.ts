@@ -25,7 +25,7 @@ describe('CreateGameForm and the AI support', () => {
 
   async function formWithAiSeat() {
     const wrapper = shallowMount(CreateGameForm, {...globalConfig});
-    const vm = wrapper.vm as any;
+    const vm = wrapper.vm;
     vm.expansions = {...vm.expansions, corpera: true, prelude: false, venus: false, promo: false};
     vm.boards = [BoardName.THARSIS];
     vm.randomBoard = false;
@@ -81,7 +81,7 @@ describe('CreateGameForm and the AI support', () => {
   it('redraws a random board the AI cannot play and keeps the AI seats', async () => {
     serverAnswers('rust', false);
     const wrapper = shallowMount(CreateGameForm, {...globalConfig});
-    const vm = wrapper.vm as any;
+    const vm = wrapper.vm;
     vm.expansions = {...vm.expansions, corpera: true, prelude: false, venus: false, promo: false};
     vm.boards = [BoardName.THARSIS, BoardName.HELLAS];
     vm.initialDraft = false;
@@ -110,6 +110,6 @@ describe('CreateGameForm and the AI support', () => {
     expect(vm.aiPlayersCount).eq(0);
     expect(wrapper.text()).contains('AI not yet compatible with:');
     // Venus switches World Government Terraforming on along with it
-    expect(vm.aiBlockerChips.map((chip: any) => chip.label)).deep.eq(['Venus Next', 'World Government Terraforming']);
+    expect(vm.aiBlockerChips.map((chip) => chip.label)).deep.eq(['Venus Next', 'World Government Terraforming']);
   });
 });

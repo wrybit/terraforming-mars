@@ -158,6 +158,11 @@ export abstract class Board {
     return {megacredits: 0, production: {...EMPTY_ARES_PRODUCTION_COST}, tr: {}};
   }
 
+  /** What placing on `space` costs by itself, before the player's situation (the Rust AI setup reads it). */
+  public ownSpaceCosts(space: Space): SpaceCosts {
+    return this.spaceCosts(space);
+  }
+
   private computeAdditionalCosts(player: IPlayer, space: Space, multiplier: number | undefined, subjectToHazardAdjacency: boolean): SpaceCosts {
     const costs: SpaceCosts = this.spaceCosts(space);
     if (player.isMarsBot) {

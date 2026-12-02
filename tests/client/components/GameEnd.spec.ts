@@ -33,17 +33,17 @@ describe('GameEnd', () => {
     tileButton.className = 'hide-tile-button';
     board.element.appendChild(tileButton);
     tileButton.click();
-    expect((wrapper.vm as any).boardZoomOpen).to.be.false;
+    expect(wrapper.vm.boardZoomOpen).to.be.false;
 
     await board.trigger('click');
-    expect((wrapper.vm as any).boardZoomOpen).to.be.true;
-    expect((wrapper.vm as any).zoomBoard).to.eq('mars');
+    expect(wrapper.vm.boardZoomOpen).to.be.true;
+    expect(wrapper.vm.zoomBoard).to.eq('mars');
   });
 
   it('scales the global parameter chart to the board maximums', () => {
     // Amazonis Planitia raises the maximums: completed parameters are 100%, not more
     const participant = fakePlayerViewModel();
-    const game = participant.game as any;
+    const game = participant.game;
     game.gameOptions = {...game.gameOptions, boardName: BoardName.AMAZONIS_PLANITIA, expansions: {...game.gameOptions.expansions, venus: true}};
     game.globalsPerGeneration = [{
       [GlobalParameter.TEMPERATURE]: 14,
@@ -55,7 +55,7 @@ describe('GameEnd', () => {
       ...globalConfig,
       props: {participant},
     });
-    const datasets = (wrapper.vm as any).globalsDataset;
-    expect(datasets.map((dataset: {data: Array<number>}) => dataset.data[0])).deep.eq([100, 100, 100, 100]);
+    const datasets = wrapper.vm.globalsDataset;
+    expect(datasets.map((dataset) => dataset.data[0])).deep.eq([100, 100, 100, 100]);
   });
 });

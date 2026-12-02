@@ -3,6 +3,7 @@ import {testGame} from '../../TestGame';
 import {OrOptions} from '../../../src/server/inputs/OrOptions';
 import {SelectOption} from '../../../src/server/inputs/SelectOption';
 import {snapshot, setDecisionRecorder, DecisionRecord} from '../../../src/server/ai/decisionTrace';
+import {CardName} from '../../../src/common/cards/CardName';
 import {contractLabel, optionsOf, rustDecisionSummary, RustDecisionRecord} from '../../../src/server/ai/rust/rustDecisionTrace';
 
 describe('Rust AI decision trace (analysis games)', () => {
@@ -24,8 +25,8 @@ describe('Rust AI decision trace (analysis games)', () => {
     const [/* game */, player] = testGame(2);
     expect(contractLabel({kind: 'menu', option: 'Fund an award', name: 'Banker'}, player)).eq('Fund an award: Banker');
     expect(contractLabel({kind: 'cards', cards: []}, player)).eq('(keine)');
-    expect(contractLabel({kind: 'cards', cards: ['Ants', 'Birds']}, player)).eq('Ants, Birds');
-    expect(contractLabel({kind: 'initial', corporation: 'Teractor', preludes: ['Donation', 'Loan'], cards: ['Ants']}, player))
+    expect(contractLabel({kind: 'cards', cards: [CardName.ANTS, CardName.BIRDS]}, player)).eq('Ants, Birds');
+    expect(contractLabel({kind: 'initial', corporation: CardName.TERACTOR, preludes: [CardName.DONATION, CardName.LOAN], cards: [CardName.ANTS]}, player))
       .eq('Teractor + Donation + Loan | Ants');
   });
 
