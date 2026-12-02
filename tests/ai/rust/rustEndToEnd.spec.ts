@@ -56,7 +56,8 @@ function create(config: NewGameConfig, board: BoardName): IGame {
   const options = ApiCreateGame.gameOptions(config, board);
   // like ApiCreateGame: cards the Rust catalog lacks leave the piles of games with AI seats
   banRustUnknownCards(options);
-  const mirror = rustOptionsText(options, config.players.length);
+  // The support named in RUST_E2E_SUPPORT, like the form check: the server's own file next to the binary may be missing
+  const mirror = rustOptionsText(options, config.players.length, support.botFeatures, support.expansions);
   if ('unsupported' in mirror) {
     throw new Error(`server refuses the AI: ${mirror.unsupported}`);
   }
