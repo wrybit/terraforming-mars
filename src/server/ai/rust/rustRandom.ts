@@ -1,7 +1,7 @@
 // Random outcomes the Rust bot cannot reproduce (it has its own random generator): reshuffled project piles and
 // the numbers the Dune modules draw. They are recorded per game and sent along with the event that caused them.
 // Games without a Rust player pay one boolean check per random number.
-import {SeededRandom} from '../../../common/utils/Random';
+import {SeededRandom, StrongRandom} from '../../../common/utils/Random';
 import {Deck} from '../../cards/Deck';
 
 export type RandomRecord = {duneDraws: Array<number>, shuffles: Array<Array<string>>};
@@ -14,22 +14,27 @@ let setupRecord: RandomRecord | undefined;
 
 const DUNE_CODE = /[\\/]src[\\/](server|common)[\\/]dune[\\/]/;
 
-const originalNext = SeededRandom.prototype.next;
-SeededRandom.prototype.next = function(this: SeededRandom): number {
-  const value = originalNext.call(this);
-  if (setupRecord !== undefined || recordedGames > 0) {
-    const record = setupRecord ?? records.get(this);
-    if (record !== undefined && DUNE_CODE.test(new Error().stack ?? '')) {
-      record.duneDraws.push(value);
+// Both game generators: old saves keep SeededRandom, new games run on StrongRandom (upstream cf847c5fd)
+for (const generator of [SeededRandom, StrongRandom]) {
+  const originalNext = generator.prototype.next;
+  generator.prototype.next = function(this: SeededRandom | StrongRandom): number {
+    const value = originalNext.call(this);
+    if (setupRecord !== undefined || recordedGames > 0) {
+      const record = setupRecord ?? records.get(this);
+      if (record !== undefined && DUNE_CODE.test(new Error().stack ?? '')) {
+        record.duneDraws.push(value);
+      }
     }
-  }
-  return value;
-};
+    return value;
+  };
+}
 
 const originalShuffle = Deck.shuffle;
 Deck.shuffle = (array: Array<any>, random: any) => {
   originalShuffle(array, random);
-  if (recordedGames > 0 && setupRecord === undefined && array.length > 0 && !['corporation', 'prelude'].includes(array[0].type)) {
+  // Project piles only: corporations and preludes are dealt at setup, global events (no card type) reshuffle
+  // their own discard pile since upstream 86ef27d60 and are no project pile of the Rust game
+  if (recordedGames > 0 && setupRecord === undefined && array.length > 0 && array[0].type !== undefined && !['corporation', 'prelude'].includes(array[0].type)) {
     records.get(random)?.shuffles.push(array.map((card: any) => card.name));
   }
 };

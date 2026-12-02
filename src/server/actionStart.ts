@@ -3,6 +3,7 @@ import {IPlayer} from './IPlayer';
 import {Phase} from '../common/Phase';
 import {PlayerId} from '../common/Types';
 import {SerializedGame} from './SerializedGame';
+import {SeededRandom, SerializedRandom} from '../common/utils/Random';
 import {SerializedPlayer} from './SerializedPlayer';
 import {isSimulating} from './ai/simulationSandbox';
 
@@ -44,13 +45,30 @@ function otherPlayers(game: SerializedGame, playerId: PlayerId): string {
     .map((player) => ({...player, timer: undefined} as Partial<SerializedPlayer>)));
 }
 
-// Everything hidden from the players that a roll back would let them see again: decks, random seed, tokens
+// The generator state in one shape: saves from before the 128-bit generator (upstream cf847c5fd) carry seed/currentSeed
+function randomState(game: SerializedGame): SerializedRandom | undefined {
+  if (game.rng !== undefined) {
+    return game.rng;
+  }
+  return game.seed === undefined ? undefined : new SeededRandom(game.seed, game.currentSeed).serialize();
+}
+
+// The global event pile in one shape: saves from before the GlobalEventDeck (upstream 86ef27d60) carry deck/discarded
+function globalEventPile(game: SerializedGame): unknown {
+  const dealer = game.turmoil?.globalEventDealer;
+  if (dealer === undefined || 'drawPile' in dealer) {
+    return dealer;
+  }
+  return {drawPile: dealer.deck, discardPile: dealer.discarded};
+}
+
+// Everything hidden from the players that a roll back would let them see again: decks, random state, tokens
 function hiddenInformation(game: SerializedGame): Array<unknown> {
   return [
     game.projectDeck, game.corporationDeck, game.preludeDeck, game.ceoDeck,
-    game.currentSeed,
+    randomState(game),
     game.underworldData?.tokens,
-    game.turmoil?.globalEventDealer,
+    globalEventPile(game),
   ];
 }
 
