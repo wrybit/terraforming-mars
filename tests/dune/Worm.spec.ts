@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {PlayerId} from '../../src/common/Types';
 import {testGame} from '../TestGame';
 import {TestPlayer} from '../TestPlayer';
 import {IGame} from '../../src/server/IGame';
@@ -354,7 +355,7 @@ describe('Shai-Hulud (Dune module C)', () => {
     const chooser = wormOf(game).chooser;
     const restored = Game.deserialize(JSON.parse(JSON.stringify(game.serialize())));
     expect(restored.duneData?.worm?.chooser).eq(chooser);
-    expect(cast(restored.getPlayerById(chooser as any).getWaitingFor(), OrOptions).title).eq(WORM_TITLE);
+    expect(cast(restored.getPlayerById(chooser as PlayerId).getWaitingFor(), OrOptions).title).eq(WORM_TITLE);
   });
 
   function finishGenerationWithWorm() {

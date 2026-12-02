@@ -1,11 +1,12 @@
 import {expect} from 'chai';
+import {SpaceId} from '@/common/Types';
 import {claimKanlyAlert, isAttacked, kanlyAlertKey} from '@/client/components/dune/kanlyAlert';
 import {KanlyModel} from '@/common/dune/DuneModel';
 
 describe('kanlyAlert', () => {
   const kanly: KanlyModel = {
     garrisons: [],
-    battle: {spaceId: '04' as any, owner: 'red', opener: 'yellow', troops: []},
+    battle: {spaceId: '04' as SpaceId, owner: 'red', opener: 'yellow', troops: []},
     foughtThisGeneration: true,
   };
 
