@@ -39,7 +39,7 @@
     "@types/pg": "^8.23.1",
     "@types/web-push": "^3.6.4",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "^8.60.1",
+    "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/test-utils": "^2.0.0",
     "chai": "^6.2.2",
