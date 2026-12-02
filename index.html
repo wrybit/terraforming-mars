@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <!-- Dune: the global stylesheet stays its own file (npm run make:css), because the Dune theme swaps it for its
+             recoloured copy (assets/themes/dune/styles.css, applyTheme.ts). Vite only bundles the component styles;
+             vite-ignore leaves the link as it is. Before Vite's stylesheet, so the cascade stays as before. -->
+        <link rel="stylesheet" type="text/css" media="all" href="styles.css" vite-ignore />
         <!-- Request fonts early instead of after the stylesheet is parsed (otherwise Chrome warns "Slow network") -->
         <link rel="preload" href="assets/fonts/prototype/prototype.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="assets/fonts/ubuntu/ubuntu-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />

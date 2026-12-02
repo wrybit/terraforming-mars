@@ -13,6 +13,16 @@ describe('requestProcessor', () => {
     expect(req.url).eq('/build/index.html');
   });
 
+  it('Dune: serves the global stylesheet styles.css (the Dune colours swap it)', async () => {
+    const req = new MockRequest();
+    const res = new MockResponse();
+    req.url = '/styles.css';
+    await processRequest(req, res);
+
+    expect(res.statusCode).eq(200);
+    expect(res.headers.get('Content-Type')).eq('text/css');
+  });
+
   it('keeps metrics labels stable across Vite builds', () => {
     expect(metricsPathOf('main-AbCd1234.js')).eq('main.js');
     expect(metricsPathOf('client-AbCd1234.css')).eq('client.css');

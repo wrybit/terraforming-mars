@@ -193,6 +193,8 @@ const handlers: Map<string, IHandler> = new Map(
     [paths.CARDS, ServeApp.INSTANCE],
     [paths.END_GAME_LOG, EndGameLog.INSTANCE],
     ['favicon.ico', ServeAsset.INSTANCE],
+    // Dune: the global stylesheet stays its own file for the Dune colours (index.html, ServeAsset.ts)
+    ['styles.css', ServeAsset.INSTANCE],
     [paths.GAME, GameHandler.INSTANCE],
     [paths.GAMES_OVERVIEW, ServeApp.INSTANCE],
     [paths.HELP, ServeApp.INSTANCE],

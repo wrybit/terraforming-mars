@@ -2,8 +2,8 @@ import {appRootUrl} from '@/client/theme/themeChoice';
 import {createApp, defineAsyncComponent} from 'vue';
 import {handleRenderError} from '@/client/utils/renderErrors';
 
-// One stylesheet: Vite handles the global Less and the component styles together.
-import '@/styles/common.less';
+// Dune: the global Less is not bundled here but built as styles.css (npm run make:css), linked in index.html:
+// the Dune theme swaps exactly that stylesheet for its recoloured copy (applyTheme.ts). Vite bundles the component styles.
 import App from '@/client/components/App.vue';
 import {getPreferences} from '@/client/utils/PreferencesManager';
 
