@@ -59,6 +59,18 @@ describe('ServeAsset', () => {
     expect(res.content).not.contains('twitter:');
   });
 
+  it('Dune: the global stylesheet styles.css, compressed when accepted', async () => {
+    instance = new ServeAsset(undefined, false, fileApi);
+    scaffolding.url = '/styles.css';
+    scaffolding.req.headers['accept-encoding'] = '';
+    await scaffolding.get(instance, res);
+    expect(res.content).eq('data: build/styles.css');
+    res = new MockResponse();
+    scaffolding.req.headers['accept-encoding'] = 'br, gzip';
+    await scaffolding.get(instance, res);
+    expect(res.content).eq('data: build/styles.css.br');
+  });
+
   it('theme stylesheet in the theme colours, compressed like styles.css', async () => {
     instance = new ServeAsset(undefined, false, fileApi);
     scaffolding.url = '/assets/themes/dune/styles.css';
@@ -87,9 +99,9 @@ describe('ServeAsset', () => {
     }
   });
 
-  it('does not serve the old webpack entry or the stylesheet of the old build', async () => {
+  it('does not serve the old webpack entry or source maps of the entry', async () => {
     instance = new ServeAsset(undefined, false, fileApi);
-    for (const path of ['main.js', 'styles.css', 'main-abc.js.map']) {
+    for (const path of ['main.js', 'main-abc.js.map']) {
       res = new MockResponse();
       scaffolding.url = '/' + path;
       await scaffolding.get(instance, res);

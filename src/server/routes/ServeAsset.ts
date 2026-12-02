@@ -191,6 +191,17 @@ export class ServeAsset extends Handler {
       return {file: fixedFile};
     }
     switch (urlPath) {
+    // Dune: the global stylesheet is its own file (npm run make:css, linked in index.html), because the Dune
+    // theme swaps exactly this stylesheet for its recoloured copy (applyTheme.ts); compressed as before
+    case 'styles.css':
+      if (encodings.has('br') && this.exists('build/styles.css.br')) {
+        return {file: 'build/styles.css.br', encoding: 'br'};
+      }
+      if (encodings.has('gzip') && this.exists('build/styles.css.gz')) {
+        return {file: 'build/styles.css.gz', encoding: 'gzip'};
+      }
+      return {file: 'build/styles.css'};
+
     // Service worker (client/sw.ts): lobby push messages, and the notification fallback of the game
     case 'sw.js':
     case '/sw.js':

@@ -63,6 +63,8 @@ const SERVER_PATHS = [
   '/card-view',
   '/install',
   '/ai-training-game',
+  // Dune: the global stylesheet (npm run make:css), served by the Node server like before
+  '/styles.css',
 ];
 
 const proxy = Object.fromEntries(SERVER_PATHS.map((prefix) => [
