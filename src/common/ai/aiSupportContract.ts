@@ -66,7 +66,9 @@ export const EMPTY_AI_SUPPORT: AiSupport = {
 
 /** Start parameters a bot may announce: randomness = share of moves that are not the best (common/ai/rustBotStrength.ts). */
 // noCorporateEra: der Bot kennt das Grundspiel ohne Corporate Era (Flag nocorpera)
-export const BOT_FEATURES = ['randomness', 'noCorporateEra'] as const;
+// tsAnchor: the bot takes the TS AI's move as an anchor ({"anchor": {steps}, "guard": k}) and only plays something
+// else when its search is clearly better (test 2 Dec: Venus package against the TS AI, about +9 points per game)
+export const BOT_FEATURES = ['randomness', 'noCorporateEra', 'tsAnchor'] as const;
 export type BotFeature = typeof BOT_FEATURES[number];
 
 /** Contract version this code reads. */
