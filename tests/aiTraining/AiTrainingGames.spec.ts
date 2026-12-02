@@ -92,6 +92,32 @@ describe('AiTrainingGames', () => {
     expect(rooms.filter((room) => room.aiTraining?.finished).map((room) => room.id)).deep.eq(['ai-training-103', 'ai-training-102', 'ai-training-101']);
   });
 
+  it('tries a game this server cannot load only once, not on every lobby poll', async () => {
+    let gameRequests = 0;
+    const source: AiTrainingFeedSource = {feed: async () => feedWith([finished(1, 100, 500)]), game: async () => {
+      gameRequests++;
+      // Like a Dune self-play game on a server without the Dune cards
+      return '{"not": "a game"}';
+    }};
+    let now = 1_000_000;
+    const games = new AiTrainingGames(source, memoryTrainingStorage(), () => now);
+    const keeper: GameKeeper = {keep: async () => {}, remove: async () => {}};
+    const originalError = console.error;
+    const errors: Array<unknown> = [];
+    console.error = (...args: Array<unknown>) => errors.push(args[0]);
+    try {
+      for (let poll = 0; poll < 3; poll++) {
+        const rooms = await games.rooms(keeper);
+        expect(rooms.map((room) => room.aiTraining?.finished)).deep.eq([false]);
+        now += 10_000;
+      }
+    } finally {
+      console.error = originalError;
+    }
+    expect(gameRequests).eq(1);
+    expect(errors).has.length(1);
+  });
+
   it('keeps the finished games when the coordinator is off', async () => {
     let online = true;
     const {games, keeper, later} = setup(() => {
