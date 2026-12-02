@@ -32,6 +32,9 @@ type StoredEvent = {saveId: number, event: Record<string, unknown>};
 /** A Rust move; `traces` only when asked for (analysis games): the bot's decision records (RustDecisionRecord). */
 export type RustDecision = {response: InputResponse, traces?: Array<RustDecisionRecord>};
 
+// Paired standard errors by which the search must beat the TS anchor (tested 2 Dec: 1)
+const ANCHOR_GUARD = 1;
+
 // A bot that keeps dying while it is rebuilt will not recover in this game
 const MAX_REBUILD_FAILURES = 3;
 
@@ -215,14 +218,17 @@ export class RustMirror {
    * one record per step of the chain (bot/record.rs). The move is the same either way: `decide` in Rust is the traced
    * search without its trace.
    */
-  public async decideTraced(player: IPlayer, input: PlayerInput, level: AiLevel, trace: boolean): Promise<RustDecision | undefined> {
+  public async decideTraced(player: IPlayer, input: PlayerInput, level: AiLevel, trace: boolean, anchor?: InputResponse): Promise<RustDecision | undefined> {
     if (this.broken !== undefined || !RustMirror.installed()) {
       return undefined;
     }
     const seat = this.game.players.indexOf(player);
     try {
       const bot = await this.botFor(level);
-      const request = trace ? {decide: {player: seat, trace: true}} : {decide: {player: seat}};
+      // Anchor: the TS AI's move for the same input; the bot plays it unless its search beats it by ANCHOR_GUARD
+      // standard errors (only bots that announce tsAnchor get one)
+      const anchored = anchor === undefined ? {} : {anchor: {steps: steps(input, anchor)}, guard: ANCHOR_GUARD};
+      const request = {decide: {player: seat, ...(trace ? {trace: true} : {}), ...anchored}};
       const answer = await this.enqueue(() => bot.request(request, rustDecisionTimeout(level)));
       return {response: responseFor(input, answer.chain), traces: Array.isArray(answer.traces) ? answer.traces : undefined};
     } catch (error) {
