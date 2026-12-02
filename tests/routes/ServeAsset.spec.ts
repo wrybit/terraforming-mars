@@ -5,25 +5,15 @@ import {FileAPI, ServeAsset} from '../../src/server/routes/ServeAsset';
 import {MockResponse} from './HttpMocks';
 import {RouteTestScaffolding} from './RouteTestScaffolding';
 import {statusCode} from '../../src/common/http/statusCode';
+
 class FileApiMock extends FileAPI {
-  public counts = {
-    readFile: 0,
-    readFileSync: 0,
-    existsSync: 0,
-  };
   public constructor() {
     super();
   }
-  public override readFileSync(path: string): Buffer {
-    this.counts.readFileSync++;
-    return Buffer.from('data: ' + path);
-  }
   public override readFile(path: string): Promise<Buffer> {
-    this.counts.readFile++;
     return Promise.resolve(Buffer.from('data: ' + path));
   }
   public override existsSync(_path: string): boolean {
-    this.counts.existsSync++;
     return true;
   }
 }
@@ -33,13 +23,6 @@ describe('ServeAsset', () => {
   let scaffolding: RouteTestScaffolding;
   let res: MockResponse;
   let fileApi: FileApiMock;
-  // The expected state of call counts in most simple cases in this test. This is a template
-  // used and overridden below. That makes how individual condition changes these calls.
-  const primedCache = {
-    readFile: 0,
-    readFileSync: 3,
-    existsSync: 0,
-  };
 
   const storedNodeEnv = process.env.NODE_ENV;
   beforeEach(() => {
@@ -51,6 +34,7 @@ describe('ServeAsset', () => {
   afterEach(() => {
     process.env.NODE_ENV = storedNodeEnv;
   });
+
   it('bad filename', async () => {
     scaffolding.url = 'goo.goo.gaa.gaa';
     scaffolding.req.headers['accept-encoding'] = '';
@@ -60,35 +44,19 @@ describe('ServeAsset', () => {
   });
 
   it('index.html', async () => {
-    scaffolding.url = '/assets/index.html';
+    scaffolding.url = '/build/index.html';
     scaffolding.req.headers['accept-encoding'] = '';
     await scaffolding.get(instance, res);
     expect(res.content.startsWith('<!DOCTYPE html>'));
   });
 
   it('index.html has absolute Open Graph image tags', async () => {
-    scaffolding.url = '/assets/index.html';
+    scaffolding.url = '/build/index.html';
     scaffolding.req.headers['accept-encoding'] = '';
     scaffolding.req.headers.host = 'tm.example:8080';
     await scaffolding.get(instance, res);
     expect(res.content).contains('<meta property="og:image" content="http://tm.example:8080/assets/social-preview.jpg" />');
     expect(res.content).not.contains('twitter:');
-  });
-
-  it('styles.css', async () => {
-    instance = new ServeAsset(undefined, false, fileApi);
-    scaffolding.url = '/styles.css';
-    scaffolding.req.headers['accept-encoding'] = '';
-    await scaffolding.get(instance, res);
-    expect(res.content).eq('data: build/styles.css');
-  });
-
-  it('styles.css.gz', async () => {
-    instance = new ServeAsset(undefined, false, fileApi);
-    scaffolding.url = '/styles.css';
-    scaffolding.req.headers['accept-encoding'] = 'gzip';
-    await scaffolding.get(instance, res);
-    expect(res.content).eq('data: build/styles.css.gz');
   });
 
   it('theme stylesheet in the theme colours, compressed like styles.css', async () => {
@@ -100,84 +68,33 @@ describe('ServeAsset', () => {
     expect(res.headers.get('Content-Type')).eq('text/css');
   });
 
-  it('styles.css: uncached', async () => {
-    instance = new ServeAsset(undefined, false, fileApi);
-    // Primes the cache.
-    expect(fileApi.counts).deep.eq(primedCache);
-
-    scaffolding.url = '/styles.css';
-    scaffolding.req.headers['accept-encoding'] = '';
-    await scaffolding.get(instance, res);
-
-    expect(res.content).eq('data: build/styles.css');
-    expect(fileApi.counts).deep.eq({
-      ...primedCache,
-      readFile: 1, // Still read.
-    });
-  });
-
-  it('styles.css.gz: cached', async () => {
-    instance = new ServeAsset(undefined, true, fileApi);
-    // Primes the cache.
-    expect(fileApi.counts).deep.eq(primedCache);
-
-    scaffolding.url = '/styles.css';
-    scaffolding.req.headers['accept-encoding'] = 'gzip';
-    await scaffolding.get(instance, res);
-
-    expect(res.content).eq('data: build/styles.css.gz');
-    expect(fileApi.counts).deep.eq({
-      ...primedCache,
-      readFile: 0, // Does not change
-    });
-  });
-
-  it('development main.js', async () => {
-    instance = new ServeAsset(undefined, false, fileApi);
-    scaffolding.url = '/main.js';
-    scaffolding.req.headers['accept-encoding'] = '';
-    await scaffolding.get(instance, res);
-    expect(res.content).eq('data: build/main.js');
-    expect(fileApi.counts).deep.eq({
-      ...primedCache,
-      readFile: 1,
-      existsSync: 0,
-    });
-  });
-
-  it('production main.js', async () => {
-    process.env.NODE_ENV = 'production';
-    instance = new ServeAsset(undefined, false, fileApi);
-    scaffolding.url = '/main.js';
-    scaffolding.req.headers['accept-encoding'] = '';
-    await scaffolding.get(instance, res);
-    expect(res.content).eq('data: build/main.js');
-    expect(fileApi.counts).deep.eq({
-      ...primedCache,
-      readFile: 1,
-      existsSync: 0,
-    });
-  });
-
   it('sw.js', async () => {
     instance = new ServeAsset(undefined, false, fileApi);
     scaffolding.url = '/sw.js';
     scaffolding.req.headers['accept-encoding'] = '';
     await scaffolding.get(instance, res);
     expect(res.content).eq('data: build/sw.js');
-    expect(fileApi.counts).deep.eq({
-      ...primedCache,
-      readFile: 1,
-      existsSync: 0,
-    });
   });
 
-  it('vendors.js', async () => {
+  it('serves hashed Vite entry and component CSS', async () => {
     instance = new ServeAsset(undefined, false, fileApi);
-    scaffolding.url = '/vendors.js';
-    scaffolding.req.headers['accept-encoding'] = '';
-    await scaffolding.get(instance, res);
-    expect(res.content).eq('data: build/vendors.js');
+    for (const path of ['main-abc.js', 'client-abc.css']) {
+      res = new MockResponse();
+      scaffolding.url = '/' + path;
+      scaffolding.req.headers['accept-encoding'] = '';
+      await scaffolding.get(instance, res);
+      expect(res.content).eq(`data: build/${path}`);
+    }
+  });
+
+  it('does not serve the old webpack entry or the stylesheet of the old build', async () => {
+    instance = new ServeAsset(undefined, false, fileApi);
+    for (const path of ['main.js', 'styles.css', 'main-abc.js.map']) {
+      res = new MockResponse();
+      scaffolding.url = '/' + path;
+      await scaffolding.get(instance, res);
+      expect(res.statusCode, path).eq(404);
+    }
   });
 
   it('chunk js file', async () => {
@@ -252,18 +169,25 @@ describe('ServeAsset', () => {
     expect(res.statusCode).eq(statusCode.notFound);
   });
 
-  it('serves all script sources referenced in index.html', async () => {
-    const html = fs.readFileSync('assets/index.html', 'utf8');
-    const srcs = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-    expect(srcs).to.not.be.empty;
-    for (const src of srcs) {
+  it('serves all local assets referenced in index.html', async () => {
+    const html = fs.readFileSync('build/index.html', 'utf8');
+    const references = [
+      ...[...html.matchAll(/<script[^>]* src="([^"]+)"/g)].map((m) => ({url: m[1], contentType: 'text/javascript'})),
+      // Google Fonts is an external stylesheet; only same-origin assets are served by ServeAsset.
+      ...[...html.matchAll(/<link[^>]* rel="stylesheet"[^>]* href="([^"]+)"/g)]
+        .map((m) => ({url: m[1], contentType: 'text/css'}))
+        .filter((ref) => ref.url.startsWith('/')),
+    ];
+    expect(references).to.not.be.empty;
+    for (const ref of references) {
       const perRes = new MockResponse();
       const perScaffolding = new RouteTestScaffolding();
       instance = new ServeAsset(undefined, false, fileApi);
-      perScaffolding.url = '/' + src;
+      perScaffolding.url = ref.url;
       perScaffolding.req.headers['accept-encoding'] = '';
       await perScaffolding.get(instance, perRes);
-      expect(perRes.statusCode, `${src} should return 200`).eq(statusCode.ok);
+      expect(perRes.statusCode, `${ref.url} should return 200`).eq(statusCode.ok);
+      expect(perRes.getHeader('Content-Type'), `${ref.url} content type`).eq(ref.contentType);
     }
   });
 });
