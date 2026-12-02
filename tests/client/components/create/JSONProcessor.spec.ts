@@ -278,4 +278,12 @@ describe('JSONProcessor', () => {
         .to.throw('customMA must have milestones and awards arrays of names');
     }
   });
+
+  it('rejects an unknown milestone/award type', () => {
+    const processor = new JSONProcessor(defaultCreateGameModel());
+    expect(() => processor.applyJSON({...TEMPLATE_INPUT, randomMA: 'Everything'})).to.throw('Unknown milestone/award type: Everything');
+    for (const randomMA of ['No randomization', 'Limited synergy', 'Full random']) {
+      expect(() => new JSONProcessor(defaultCreateGameModel()).applyJSON({...TEMPLATE_INPUT, randomMA}), randomMA).not.to.throw();
+    }
+  });
 });
