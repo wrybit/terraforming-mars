@@ -11,14 +11,14 @@ describe('CustomCardListCard', () => {
 
   it('starts in the editor without a custom list', () => {
     const wrapper = shallowMount(CustomCardListCard, {...globalConfig, props: {kind: 'corporations', title: 'title', expansions, selected: []}});
-    expect((wrapper.vm as any).mode).eq('edit');
+    expect(wrapper.vm.mode).eq('edit');
   });
 
   it('shows the difference to the default pool', () => {
     const selected = defaultCustomList('corporations', expansions).filter((name) => name !== CardName.CREDICOR);
     selected.push(CardName.ARIDOR);
     const wrapper = shallowMount(CustomCardListCard, {...globalConfig, props: {kind: 'corporations', title: 'title', expansions, selected}});
-    expect((wrapper.vm as any).mode).eq('view');
+    expect(wrapper.vm.mode).eq('view');
     expect(customListDelta('corporations', expansions, selected)).deep.eq({added: [CardName.ARIDOR], removed: [CardName.CREDICOR]});
   });
 

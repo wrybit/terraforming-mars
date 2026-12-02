@@ -1,16 +1,28 @@
 import {expect} from 'chai';
+import {SpaceId} from '@/common/Types';
+import {PlayerInputModel} from '@/common/models/PlayerInputModel';
+import {Message} from '@/common/logs/Message';
+import {LogMessageData} from '@/common/logs/LogMessageData';
 import {CardName} from '@/common/cards/CardName';
 import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
-import {ReplaySourceMessage, ReplaySourceModel} from '@/common/models/ReplaySourceModel';
+import {ReplaySourceMessage, ReplaySourceModel, ReplaySourcePlayer} from '@/common/models/ReplaySourceModel';
 import {REPLAY_TAB, replayActionFocus, replayActionMenu, replayMoneyReliable} from '@/client/components/replay/replayActionMenu';
 import {ReplayPlayerState, ReplayState} from '@/client/components/replay/reconstructReplay';
 import {ReplayStep} from '@/client/components/replay/replaySteps';
 import {replayPlacedSpaces} from '@/client/components/replay/replayPlacedSpaces';
 import {readReplayPlayer, writeReplayPlayer} from '@/client/components/replay/replayAddress';
 
+// A log value as the server writes it: card lists as CARDS (the replay only tells SPACE apart)
+const datum = (value: string | Array<string>): LogMessageData => Array.isArray(value) ?
+  {type: LogMessageDataType.CARDS, value: value as Array<CardName>} : {type: LogMessageDataType.STRING, value};
 const line = (message: string, values: Array<string | Array<string>>, viewer?: 'red' | 'blue'): ReplaySourceMessage => ({
-  message, data: values.map((value) => ({type: LogMessageDataType.STRING, value} as any)), ...(viewer !== undefined ? {viewer} : {}),
+  message, data: values.map(datum), ...(viewer !== undefined ? {viewer} : {}),
 });
+/** The option of a replay menu as the input model of its type. */
+function narrow<T extends PlayerInputModel['type']>(model: PlayerInputModel | undefined, type: T): Extract<PlayerInputModel, {type: T}> {
+  expect(model?.type).eq(type);
+  return model as Extract<PlayerInputModel, {type: T}>;
+}
 const source = (log: Array<ReplaySourceMessage>): ReplaySourceModel => ({players: [], startTemperature: -30, startOxygenLevel: 0, endTiles: [], log});
 const step = (line: number, state: number): ReplayStep => ({line, state, generation: 1, actor: 'red'});
 const player = (overrides: Partial<ReplayPlayerState> = {}): ReplayPlayerState => ({
@@ -54,7 +66,7 @@ describe('replayActionMenu', () => {
     const menu = replayActionMenu(log, state(), player({terraformRating: 40}), 'red', [{name: 'Terraformer', threshold: 35}, {name: 'Builder', threshold: 8}], ['Banker'], focus);
     const selected = menu.options[menu.initialIdx ?? -1];
     expect(titleOf(selected.title)).eq(REPLAY_TAB.milestone);
-    expect((selected as any).initialIdx).eq(1);
+    expect(narrow(selected, 'or').initialIdx).eq(1);
   });
 
   it('builds the tabs from the state before the step', () => {
@@ -63,7 +75,7 @@ describe('replayActionMenu', () => {
     const titles = menu.options.map((option) => titleOf(option.title));
     expect(titles).deep.eq([REPLAY_TAB.playCard, REPLAY_TAB.award, REPLAY_TAB.standardProjects, REPLAY_TAB.pass, REPLAY_TAB.sell]);
     // Second award costs 14
-    expect((menu.options[1].title as any).data[0].value).eq('14');
+    expect((menu.options[1].title as Message).data[0].value).eq('14');
     expect(titles[menu.initialIdx ?? -1]).eq(REPLAY_TAB.playCard);
   });
 
@@ -74,7 +86,7 @@ describe('replayActionMenu', () => {
     const claimed = state({milestones: [{name: 'Mayor', color: 'red'}, {name: 'Builder', color: 'blue'}, {name: 'Gardener', color: 'red'}]} as Partial<ReplayState>);
     expect(titlesOf(replayActionMenu(source([]), claimed, player({terraformRating: 40}), 'red', milestones, [], undefined))).not.contains(REPLAY_TAB.milestone);
     const open = replayActionMenu(source([]), state(), player({terraformRating: 40}), 'red', milestones, [], undefined);
-    expect((open.options[0] as any).options.map((entry: any) => entry.title)).deep.eq(['Terraformer']);
+    expect(narrow(open.options[0], 'or').options.map((entry) => entry.title)).deep.eq(['Terraformer']);
     expect(titlesOf(replayActionMenu(source([]), state(), player({terraformRating: 20}), 'red', milestones, [], undefined))).not.contains(REPLAY_TAB.milestone);
     expect(titlesOf(replayActionMenu(source([]), state(), player({terraformRating: 40, resources: [5, 0, 0, 0, 0, 0]}), 'red', milestones, [], undefined)))
       .not.contains(REPLAY_TAB.milestone);
@@ -91,25 +103,25 @@ describe('replayActionMenu', () => {
     const poor = replayActionMenu(source([]), state(), player({resources: [10, 0, 0, 0, 0, 0]}), 'red', [], [], undefined);
     expect(titlesOf(poor)).not.contains(REPLAY_TAB.playCard);
     const able = replayActionMenu(source([]), state({oceans: 5} as Partial<ReplayState>), player({resources: [20, 0, 0, 0, 0, 0]}), 'red', [], [], undefined);
-    expect((able.options.find((option) => titleOf(option.title) === REPLAY_TAB.playCard) as any).cards.map((card: any) => card.name))
+    expect(narrow(able.options.find((option) => titleOf(option.title) === REPLAY_TAB.playCard), 'projectCard').cards.map((card) => card.name))
       .deep.eq([CardName.ASTEROID, CardName.ALGAE]);
     // Titanium pays for the space card
     const titanium = replayActionMenu(source([]), state(), player({resources: [5, 0, 3, 0, 0, 0]}), 'red', [], [], undefined);
-    expect((titanium.options.find((option) => titleOf(option.title) === REPLAY_TAB.playCard) as any).cards.map((card: any) => card.name))
+    expect(narrow(titanium.options.find((option) => titleOf(option.title) === REPLAY_TAB.playCard), 'projectCard').cards.map((card) => card.name))
       .deep.eq([CardName.ASTEROID]);
   });
 
   it('offers awards only when affordable and greys out standard projects that are too expensive', () => {
     const menu = replayActionMenu(source([]), state(), player({resources: [12, 0, 0, 0, 0, 0]}), 'red', [], ['Banker'], undefined);
     expect(titlesOf(menu)).contains(REPLAY_TAB.award);
-    const projects = menu.options.find((option) => titleOf(option.title) === REPLAY_TAB.standardProjects) as any;
-    expect(projects.cards.filter((card: any) => card.isDisabled !== true).map((card: any) => card.name)).deep.eq([CardName.POWER_PLANT_STANDARD_PROJECT]);
+    const projects = narrow(menu.options.find((option) => titleOf(option.title) === REPLAY_TAB.standardProjects), 'projectCard');
+    expect(projects.cards.filter((card) => card.isDisabled !== true).map((card) => card.name)).deep.eq([CardName.POWER_PLANT_STANDARD_PROJECT]);
     expect(titlesOf(replayActionMenu(source([]), state(), player({resources: [7, 0, 0, 0, 0, 0]}), 'red', [], ['Banker'], undefined))).not.contains(REPLAY_TAB.award);
   });
 
   it('ignores costs when the game played something the reconstruction could not afford', () => {
-    const log = source([line('${0} played ${1}', ['red', CardName.ASTEROID])]);
-    (log as any).players = [{color: 'red'}];
+    // only the colour of the player matters here
+    const log = {...source([line('${0} played ${1}', ['red', CardName.ASTEROID])]), players: [{color: 'red'} as ReplaySourcePlayer]};
     const poor = state({players: [player({resources: [0, 0, 0, 0, 0, 0]})]} as Partial<ReplayState>);
     const rich = state({players: [player({resources: [20, 0, 0, 0, 0, 0]})]} as Partial<ReplayState>);
     expect(replayMoneyReliable(log, [poor], [step(0, 0)])).is.false;
@@ -121,7 +133,7 @@ describe('replayActionMenu', () => {
 
 describe('replayPlacedSpaces', () => {
   it('names each space of the step once', () => {
-    const space = (value: string) => ({type: LogMessageDataType.SPACE, value} as any);
+    const space = (value: string): LogMessageData => ({type: LogMessageDataType.SPACE, value: value as SpaceId});
     const log = source([
       {message: '${0} placed ${1} at ${2}', data: [{type: LogMessageDataType.PLAYER, value: 'red'}, {type: LogMessageDataType.STRING, value: 'city'}, space('35')]} as ReplaySourceMessage,
       {message: '${0} gained ${1} at ${2}', data: [space('35')]} as ReplaySourceMessage,

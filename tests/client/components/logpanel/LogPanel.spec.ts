@@ -1,4 +1,4 @@
-import {shallowMount} from '@vue/test-utils';
+import {shallowMount, VueWrapper} from '@vue/test-utils';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
 import LogPanel from '@/client/components/logpanel/LogPanel.vue';
@@ -9,10 +9,10 @@ import {LogMessageType} from '@/common/logs/LogMessageType';
 import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
 import {ParticipantId, SpaceId} from '@/common/Types';
 
-type Wrapper = ReturnType<typeof shallowMount>;
+type Wrapper = VueWrapper<InstanceType<typeof LogPanel>>;
 
 describe('LogPanel', () => {
-  let originalFetch: any;
+  let originalFetch: typeof global.fetch;
   let originalGetClientRects: typeof HTMLElement.prototype.getClientRects;
   let originalRequestAnimationFrame: typeof window.requestAnimationFrame;
   let fetchCalls: Array<string>;
@@ -68,7 +68,7 @@ describe('LogPanel', () => {
   }
 
   beforeEach(() => {
-    originalFetch = (global as any).fetch;
+    originalFetch = global.fetch;
     originalGetClientRects = HTMLElement.prototype.getClientRects;
     originalRequestAnimationFrame = window.requestAnimationFrame;
     // jsdom renders nothing: the log counts as visible, frames run immediately
@@ -80,18 +80,16 @@ describe('LogPanel', () => {
       return 0;
     };
     fetchCalls = [];
-    (global as any).fetch = (url: string) => {
+    global.fetch = (input: Parameters<typeof fetch>[0]) => {
+      const url = String(input);
       fetchCalls.push(url);
       const generation = Number(new URL(url, 'http://localhost').searchParams.get('generation'));
-      return Promise.resolve({
-        ok: true,
-        json: () => Promise.resolve([line('Generation ${0}', LogMessageType.NEW_GENERATION), line('entry of generation ' + generation)]),
-      });
+      return Promise.resolve(Response.json([line('Generation ${0}', LogMessageType.NEW_GENERATION), line('entry of generation ' + generation)]));
     };
   });
 
   afterEach(() => {
-    (global as any).fetch = originalFetch;
+    global.fetch = originalFetch;
     HTMLElement.prototype.getClientRects = originalGetClientRects;
     window.requestAnimationFrame = originalRequestAnimationFrame;
   });
@@ -136,7 +134,7 @@ describe('LogPanel', () => {
     const message = new LogMessage(LogMessageType.DEFAULT, '${0}', [
       {type: LogMessageDataType.SPACE, value: '05' as SpaceId},
     ]);
-    (wrapper.vm as any).sections[0].messages.push(message);
+    wrapper.vm.sections[0].messages.push(message);
     await wrapper.vm.$nextTick();
 
     await wrapper.findAllComponents(LogMessageComponent).at(-1)!.vm.$emit('spaceClicked', '05');
@@ -150,8 +148,8 @@ describe('LogPanel', () => {
     await flush(wrapper);
 
     expect(panel.getScrollTop()).eq(320);
-    expect((wrapper.vm as any).selectedGeneration).eq(3);
-    expect((wrapper.vm as any).showScrollToBottomButton).is.false;
+    expect(wrapper.vm.selectedGeneration).eq(3);
+    expect(wrapper.vm.showScrollToBottomButton).is.false;
   });
 
   it('shows the scroll button only when away from the bottom', async () => {
@@ -161,11 +159,11 @@ describe('LogPanel', () => {
 
     panel.setScrollTop(100);
     await wrapper.find('#logpanel-scrollable').trigger('scroll');
-    expect((wrapper.vm as any).showScrollToBottomButton).is.true;
+    expect(wrapper.vm.showScrollToBottomButton).is.true;
 
     panel.setScrollTop(320);
     await wrapper.find('#logpanel-scrollable').trigger('scroll');
-    expect((wrapper.vm as any).showScrollToBottomButton).is.false;
+    expect(wrapper.vm.showScrollToBottomButton).is.false;
   });
 
   it('selects the tab of the generation scrolled to', async () => {
@@ -181,7 +179,7 @@ describe('LogPanel', () => {
     panel.setScrollTop(100);
     await wrapper.find('#logpanel-scrollable').trigger('scroll');
 
-    expect((wrapper.vm as any).selectedGeneration).eq(2);
+    expect(wrapper.vm.selectedGeneration).eq(2);
   });
 
   it('scrolls to a generation when its tab is chosen', async () => {
@@ -191,9 +189,9 @@ describe('LogPanel', () => {
     panel.setScrollTop(300);
 
     (wrapper.findAll('.log-generation')[1].element as HTMLElement).getBoundingClientRect = () => ({top: -180}) as DOMRect;
-    (wrapper.vm as any).selectGeneration(2);
+    wrapper.vm.selectGeneration(2);
 
-    expect((wrapper.vm as any).selectedGeneration).eq(2);
+    expect(wrapper.vm.selectedGeneration).eq(2);
     // Header ends up below the top edge fade (24px) plus the gap (8px)
     expect(panel.getScrollTop()).eq(300 - 180 - 24 - 8);
   });
@@ -211,7 +209,7 @@ describe('LogPanel', () => {
     await flush(second);
 
     expect(secondPanel.getScrollTop()).eq(120);
-    expect((second.vm as any).following).is.false;
+    expect(second.vm.following).is.false;
   });
 
   // The mobile view still remounts on every update (App.vue: playerkey); desktop updates in place (below).
@@ -227,7 +225,7 @@ describe('LogPanel', () => {
     const panel = makeScrollable(second, 640);
     await flush(second);
 
-    expect((second.vm as any).selectedGeneration).eq(3);
+    expect(second.vm.selectedGeneration).eq(3);
     expect(panel.getScrollTop()).eq(440);
   });
 
@@ -243,7 +241,7 @@ describe('LogPanel', () => {
     await flush(wrapper);
 
     expect(fetchCalls.some((url) => url.includes('generation=3'))).is.true;
-    expect((wrapper.vm as any).selectedGeneration).eq(3);
+    expect(wrapper.vm.selectedGeneration).eq(3);
     expect(panel.getScrollTop()).eq(440);
   });
 
@@ -253,22 +251,23 @@ describe('LogPanel', () => {
     const panel = makeScrollable(wrapper);
     await flush(wrapper);
     panel.setScrollTop(120);
-    (wrapper.vm as any).updateScrollState();
+    wrapper.vm.updateScrollState();
 
     await wrapper.setProps({viewModel: {...viewModel}});
     await flush(wrapper);
 
     expect(panel.getScrollTop()).eq(120);
-    expect((wrapper.vm as any).following).is.false;
+    expect(wrapper.vm.following).is.false;
   });
 
   // Every further fetch of the current generation brings one more line
   function growingLog() {
     let lines = 1;
-    (global as any).fetch = (url: string) => {
+    global.fetch = (input: Parameters<typeof fetch>[0]) => {
+      const url = String(input);
       fetchCalls.push(url);
       const entries = Array.from({length: lines++}, (_, index) => line('entry ' + index));
-      return Promise.resolve({ok: true, json: () => Promise.resolve([line('Generation ${0}', LogMessageType.NEW_GENERATION), ...entries])});
+      return Promise.resolve(Response.json([line('Generation ${0}', LogMessageType.NEW_GENERATION), ...entries]));
     };
   }
 
@@ -279,13 +278,13 @@ describe('LogPanel', () => {
     const panel = makeScrollable(wrapper);
     await flush(wrapper);
     panel.setScrollTop(120);
-    (wrapper.vm as any).updateScrollState();
+    wrapper.vm.updateScrollState();
 
     await wrapper.setProps({viewModel: {...viewModel}});
     await flush(wrapper);
 
     expect(panel.getScrollTop()).eq(320);
-    expect((wrapper.vm as any).following).is.true;
+    expect(wrapper.vm.following).is.true;
   });
 
   it('keeps the position while the mouse is over the log and catches up when it leaves', async () => {
@@ -297,7 +296,7 @@ describe('LogPanel', () => {
     const panel = makeScrollable(wrapper);
     await flush(wrapper);
     panel.setScrollTop(120);
-    (wrapper.vm as any).updateScrollState();
+    wrapper.vm.updateScrollState();
     await wrapper.find('#logpanel-scrollable').trigger('mouseenter');
 
     await wrapper.setProps({viewModel: {...viewModel}});
@@ -333,7 +332,7 @@ describe('LogPanel', () => {
     await flush(wrapper);
 
     expect(showsMilestonesAwards(wrapper)).is.false;
-    expect((wrapper.vm as any).selectedGeneration).eq(3);
+    expect(wrapper.vm.selectedGeneration).eq(3);
   });
 
   it('offers no milestones & awards in a solo game', async () => {
@@ -348,7 +347,7 @@ describe('LogPanel', () => {
     const viewModel = multiplayerViewModelAt(3);
     const first = mount(viewModel, {milestonesAwards: true, acting: true});
     await flush(first);
-    (first.vm as any).selectGeneration(2);
+    first.vm.selectGeneration(2);
     await flush(first);
     expect(showsMilestonesAwards(first)).is.false;
     first.unmount();
@@ -362,12 +361,12 @@ describe('LogPanel', () => {
     const viewModel = multiplayerViewModelAt(3);
     const waiting = mount(viewModel, {milestonesAwards: true, acting: false});
     await flush(waiting);
-    (waiting.vm as any).showMilestonesAwards();
+    waiting.vm.showMilestonesAwards();
     waiting.unmount();
 
     const acting = mount(viewModel, {milestonesAwards: true, acting: true});
     await flush(acting);
-    (acting.vm as any).selectGeneration(3);
+    acting.vm.selectGeneration(3);
     await flush(acting);
     expect(showsMilestonesAwards(acting)).is.false;
     acting.unmount();
@@ -388,11 +387,11 @@ describe('LogPanel', () => {
     const panel = makeScrollable(wrapper);
     await flush(wrapper);
 
-    (wrapper.vm as any).selectGeneration(3);
+    wrapper.vm.selectGeneration(3);
     await flush(wrapper);
 
     expect(showsMilestonesAwards(wrapper)).is.false;
-    expect((wrapper.vm as any).selectedGeneration).eq(3);
+    expect(wrapper.vm.selectedGeneration).eq(3);
     expect(panel.getScrollTop()).eq(320);
   });
 });

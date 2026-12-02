@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {LogMessageData} from '@/common/logs/LogMessageData';
 import {reconstructReplay} from '@/client/components/replay/reconstructReplay';
 import {ReplaySourceMessage, ReplaySourceModel, ReplaySourcePlayer} from '@/common/models/ReplaySourceModel';
 import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
@@ -12,8 +13,11 @@ const player = (color: 'red' | 'blue', overrides: Partial<ReplaySourcePlayer> = 
   endResources: {megacredits: 0, steel: 0, titanium: 0, plants: 0, energy: 0, heat: 0},
   endHand: [], ...overrides,
 });
+// A log value as the server writes it: card lists as CARDS (the replay only tells SPACE apart)
+const datum = (value: string | Array<string>): LogMessageData => Array.isArray(value) ?
+  {type: LogMessageDataType.CARDS, value: value as Array<CardName>} : {type: LogMessageDataType.STRING, value};
 const line = (message: string, values: Array<string | Array<string>>, extra: Partial<ReplaySourceMessage> = {}): ReplaySourceMessage => ({
-  message, data: values.map((value) => ({type: LogMessageDataType.STRING, value} as any)), ...extra,
+  message, data: values.map(datum), ...extra,
 });
 const source = (log: Array<ReplaySourceMessage>, players = [player('red'), player('blue')]): ReplaySourceModel => ({
   players, startTemperature: -30, startOxygenLevel: 0, endTiles: [], log,

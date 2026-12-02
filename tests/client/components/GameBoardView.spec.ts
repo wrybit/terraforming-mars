@@ -35,11 +35,11 @@ describe('GameBoardView', () => {
     selectSpace.className = 'select_space_cont';
     document.body.appendChild(selectSpace);
     await board.trigger('click');
-    expect((wrapper.vm as any).boardZoomOpen).to.be.false;
+    expect(wrapper.vm.boardZoomOpen).to.be.false;
 
     selectSpace.remove();
     await board.trigger('click');
-    expect((wrapper.vm as any).boardZoomOpen).to.be.true;
+    expect(wrapper.vm.boardZoomOpen).to.be.true;
   });
 
   it('follows placement zoom requests and releases them when closed', async () => {
@@ -52,7 +52,7 @@ describe('GameBoardView', () => {
         players: [],
       },
     });
-    const vm = wrapper.vm as any;
+    const vm = wrapper.vm;
 
     requestPlacementZoom();
     await wrapper.vm.$nextTick();

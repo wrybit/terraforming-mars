@@ -1,6 +1,7 @@
 // What the Rust bot needs to mirror a game: the setup in its text form (the lab repo's core/src/rules.rs
 // Options::parse) and the dealt state right after Game.newInstance. The lab repo's recorder writes the same.
 import {IGame} from '../../IGame';
+import {Turmoil} from '../../turmoil/Turmoil';
 import {GameOptions} from '../../game/GameOptions';
 import {BoardName} from '../../../common/boards/BoardName';
 import {RandomMAOptionType} from '../../../common/ma/RandomMAOptionType';
@@ -137,16 +138,20 @@ export function rustOptionsText(options: GameOptions, playerCount: number,
 }
 
 /** [bonus, policy] of every party's agenda (political agendas), in party order. */
-function agendaIndexes(turmoil: any): Array<[number, number]> {
-  return turmoil.parties.map((party: any) => {
+function agendaIndexes(turmoil: Turmoil): Array<[number, number]> {
+  return turmoil.parties.map((party): [number, number] => {
     const agenda = turmoil.politicalAgendasData.agendas.get(party.name);
+    if (agenda === undefined) {
+      throw new Error(`no agenda for ${party.name}`);
+    }
     return [Number(agenda.bonusId.slice(-2)) - 1, Number(agenda.policyId.slice(-2)) - 1];
   });
 }
 
+const namesOf = (cards: ReadonlyArray<{name: string}>) => cards.map((card) => card.name);
+
 /** The dealt state right after Game.newInstance, as the Rust bot's `setup` request expects it. */
 export function setupOf(game: IGame, optionsText: string, duneRandom: Array<number>): Record<string, unknown> {
-  const anyGame = game as any;
   return {
     seed: 1,
     options: optionsText,
@@ -156,26 +161,26 @@ export function setupOf(game: IGame, optionsText: string, duneRandom: Array<numb
     // names the bot's decision log (TM_DECISION_LOG/<gameId>.jsonl)
     gameId: game.id,
     duneRandom,
-    players: game.players.map((player: any) => ({
-      corporations: player.dealtCorporationCards.map((card: any) => card.name),
-      preludes: player.dealtPreludeCards.map((card: any) => card.name),
-      cards: player.dealtProjectCards.map((card: any) => card.name),
-      draftHand: player.draftHand.map((card: any) => card.name),
+    players: game.players.map((player) => ({
+      corporations: namesOf(player.dealtCorporationCards),
+      preludes: namesOf(player.dealtPreludeCards),
+      cards: namesOf(player.dealtProjectCards),
+      draftHand: namesOf(player.draftHand),
     })),
     // bottom first; TS draws from the end
-    drawPile: anyGame.projectDeck.drawPile.map((card: any) => card.name),
-    preludePile: anyGame.preludeDeck.drawPile.map((card: any) => card.name),
-    corporationPile: anyGame.corporationDeck.drawPile.map((card: any) => card.name),
+    drawPile: namesOf(game.projectDeck.drawPile),
+    preludePile: namesOf(game.preludeDeck.drawPile),
+    corporationPile: namesOf(game.corporationDeck.drawPile),
     milestoneNames: game.milestones.map((milestone) => milestone.name),
     awardNames: game.awards.map((award) => award.name),
-    boardSpaces: game.gameOptions.shuffleMapOption ? game.board.spaces.map((space: any) => {
-      const costs = anyGame.board.spaceCosts(space);
+    boardSpaces: game.gameOptions.shuffleMapOption ? game.board.spaces.map((space) => {
+      const costs = game.board.ownSpaceCosts(space);
       return {id: space.id, spaceType: space.spaceType, bonus: space.bonus, cost: costs.megacredits, costTr: costs.tr};
     }) : undefined,
     colonies: game.colonies.map((colony) => colony.name),
     turmoil: game.turmoil === undefined ? null : {
       // bottom first; TS draws from the end (GlobalEventDeck, upstream 86ef27d60)
-      deck: anyGame.turmoil.globalEventDealer.deck.drawPile.map((event: any) => event.name),
+      deck: namesOf(game.turmoil.globalEventDealer.deck.drawPile),
       coming: game.turmoil.comingGlobalEvent?.name ?? null,
       distant: game.turmoil.distantGlobalEvent?.name ?? null,
       agendas: agendaIndexes(game.turmoil),

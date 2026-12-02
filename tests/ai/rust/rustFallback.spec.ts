@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {IPlayer} from '../../../src/server/IPlayer';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
@@ -143,9 +144,11 @@ describe('Rust AI fallback', () => {
     const input = new SelectOption('Pass');
     const processed: Array<InputResponse> = [];
     let waiting = true;
-    const player = {
+    const [game, real] = testGame(2);
+    const player: Pick<IPlayer, 'process' | 'getWaitingFor' | 'name' | 'game' | 'id'> = {
       name: 'Bot',
-      game: {id: 'g1'},
+      id: real.id,
+      game,
       getWaitingFor: () => waiting ? input : undefined,
       process: (response: InputResponse) => {
         if ((response as {type: string}).type === 'bad') {
@@ -154,7 +157,7 @@ describe('Rust AI fallback', () => {
         processed.push(response);
         waiting = false;
       },
-    } as any;
+    };
     const reasons: Array<string> = [];
     const typescript = {type: 'option'} as InputResponse;
     processWithFallback(player, input, {chosen: {type: 'bad'} as unknown as InputResponse, fromRust: true}, [{name: 'typescript', answer: () => typescript}], (reason) => reasons.push(reason));
