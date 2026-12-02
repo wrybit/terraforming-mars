@@ -57,6 +57,12 @@ const SERVER_PATHS = [
   '/load',
   '/login',
   '/games-overview',
+  // Fork: pages and files the server builds itself (lobby sub pages get their <base>, card view, installer,
+  // AI training games); they need a client build (npm run build:client) like the other server pages
+  '/lobby',
+  '/card-view',
+  '/install',
+  '/ai-training-game',
 ];
 
 const proxy = Object.fromEntries(SERVER_PATHS.map((prefix) => [
