@@ -49,6 +49,9 @@ export class AiTrainingGames {
   private fetchedAt = -Infinity;
   private refreshing: Promise<void> | undefined;
   private stored: Array<StoredAiTrainingGame> | undefined;
+  // Games this server cannot load (e.g. Dune self-play games on a server without the Dune cards): tried once per
+  // server start, not again on every lobby poll (that wrote the same error to the log every few seconds)
+  private readonly unloadable = new Set<string>();
 
   constructor(
     private readonly source: AiTrainingFeedSource | undefined = configuredFeedSource(),
@@ -105,11 +108,14 @@ export class AiTrainingGames {
     this.feed = feed;
     const known = new Set(this.games().map((game) => game.key));
     const newest = this.games().reduce((latest, game) => Math.max(latest, game.finishedAt), -Infinity);
-    for (const game of feed.finished.filter((candidate) => !known.has(feedKey(feed, candidate)) && candidate.finishedAt > newest)) {
+    const candidates = feed.finished.filter((candidate) =>
+      !known.has(feedKey(feed, candidate)) && !this.unloadable.has(feedKey(feed, candidate)) && candidate.finishedAt > newest);
+    for (const game of candidates) {
       try {
         await this.importGame(source, keeper, feed, game);
       } catch (error) {
-        console.error(`Could not import AI training game ${feedKey(feed, game)}`, error);
+        this.unloadable.add(feedKey(feed, game));
+        console.error(`Could not import AI training game ${feedKey(feed, game)}, skipped until the next server start`, error);
       }
     }
   }
