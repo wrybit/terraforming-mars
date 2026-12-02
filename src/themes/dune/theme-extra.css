@@ -636,7 +636,7 @@ html.theme-dune .card-container.card-scroll-area .card-content .card-description
   padding-left: 12px !important;
 }
 
-html.theme-dune .card-container.card-scroll-area .card-content > .card-description {
+html.theme-dune .card-container.card-scroll-area .card-content-inner > .card-description {
   width: 100% !important;
   box-sizing: border-box;
 }
@@ -751,7 +751,7 @@ html.theme-dune .card-container .card-content .card-row:has(> .card-item-contain
 
 /* The description below is a group of its own: it keeps more room to such rows than their lines to each other
    (:has cannot nest, so both conditions sit on the rows) */
-html.theme-dune .card-container .card-content > .card-rows:has(.card-row > .card-item-container > [class*="card-text-size"]):has(.red-outline) ~ .card-description {
+html.theme-dune .card-container .card-content-inner > .card-rows:has(.card-row > .card-item-container > [class*="card-text-size"]):has(.red-outline) ~ .card-description {
   margin-top: 22px;
 }
 
@@ -765,7 +765,7 @@ html.theme-dune .card-container .card-content .card-row > .card-item-container:h
 
 /* Pictures for cards that only have text (Jens 21 Oct 2026): the worm on the Thumper, the protection shield of the
    player overview on Protected Habitats (graphics/protect-shield.svg, colours of players_table.less) */
-html.theme-dune .card-container:is(.card-thumper, .card-protected-habitats, .card-invention-contest, .card-business-contacts, .card-land-claim, .card-ceo\'s-favorite-project, .card-eccentric-sponsor) .card-content > .card-rows:last-of-type::after {
+html.theme-dune .card-container:is(.card-thumper, .card-protected-habitats, .card-invention-contest, .card-business-contacts, .card-land-claim, .card-ceo\'s-favorite-project, .card-eccentric-sponsor) .card-content-inner > .card-rows:last-of-type::after {
   content: "";
   display: block;
   width: 64px;
@@ -776,7 +776,7 @@ html.theme-dune .card-container:is(.card-thumper, .card-protected-habitats, .car
 
 /* CEO's Favorite Project: a resource with a plus goes onto a card that already holds one (Jens 23 Oct 2026,
    scripts/make-resource-onto-card.py) */
-html.theme-dune .card-container.card-ceo\'s-favorite-project .card-content > .card-rows:last-of-type::after {
+html.theme-dune .card-container.card-ceo\'s-favorite-project .card-content-inner > .card-rows:last-of-type::after {
   width: 146px;
   height: 88px;
   margin-top: 14px;
@@ -784,7 +784,7 @@ html.theme-dune .card-container.card-ceo\'s-favorite-project .card-content > .ca
 }
 
 /* Eccentric Sponsor: a card from the hand is played for 25 less (Jens 23 Oct 2026, scripts/make-play-from-hand.py) */
-html.theme-dune .card-container.card-eccentric-sponsor .card-content > .card-rows:last-of-type::after {
+html.theme-dune .card-container.card-eccentric-sponsor .card-content-inner > .card-rows:last-of-type::after {
   width: 170px;
   height: 76px;
   margin-top: 16px;
@@ -795,18 +795,18 @@ html.theme-dune .card-container.card-eccentric-sponsor .card-content > .card-row
    the space (Jens 22 Oct 2026). The tile is the picture below the text, the cube lies on it as ::before: the real
    cube from the sprite sheet of the board in the viewer's color, seen from above and turned 30°, a little off the middle, so it
    lies there naturally like a placed marker. */
-html.theme-dune .card-container.card-land-claim .card-content > .card-rows:last-of-type {
+html.theme-dune .card-container.card-land-claim .card-content-inner > .card-rows:last-of-type {
   position: relative;
 }
 
-html.theme-dune .card-container.card-land-claim .card-content > .card-rows:last-of-type::after {
+html.theme-dune .card-container.card-land-claim .card-content-inner > .card-rows:last-of-type::after {
   width: 64px;
   height: 74px;
   margin-top: 14px;
   background-image: url(graphics/tile-empty.svg);
 }
 
-html.theme-dune .card-container.card-land-claim .card-content > .card-rows:last-of-type::before {
+html.theme-dune .card-container.card-land-claim .card-content-inner > .card-rows:last-of-type::before {
   /* Sheet: 11 columns × 9 rows of 180 px cells (playerCubeSprite.ts); a 44 px cell holds an 18 px cube */
   content: "";
   position: absolute;
@@ -820,20 +820,20 @@ html.theme-dune .card-container.card-land-claim .card-content > .card-rows:last-
 }
 
 /* Look at the top cards, keep some, discard the others: the cards drawn (scripts/make-card-choice.py) */
-html.theme-dune .card-container.card-invention-contest .card-content > .card-rows:last-of-type::after {
+html.theme-dune .card-container.card-invention-contest .card-content-inner > .card-rows:last-of-type::after {
   width: 127px;
   height: 58px;
   background-image: url(graphics/cards-keep-1-of-3.svg);
 }
 
-html.theme-dune .card-container.card-business-contacts .card-content > .card-rows:last-of-type::after {
+html.theme-dune .card-container.card-business-contacts .card-content-inner > .card-rows:last-of-type::after {
   width: 169px;
   height: 58px;
   background-image: url(graphics/cards-keep-2-of-4.svg);
 }
 
 /* The shield with a gold rim, larger and lower on the card, floating above it on a soft wide shadow (Jens 22 Oct 2026) */
-html.theme-dune .card-container.card-protected-habitats .card-content > .card-rows:last-of-type::after {
+html.theme-dune .card-container.card-protected-habitats .card-content-inner > .card-rows:last-of-type::after {
   width: 64px;
   height: 68px;
   margin-top: 26px;
@@ -938,7 +938,7 @@ html.theme-dune .board-space--worm-spared .board-space-tile {
 
 /* Agendas as pictures above the sentence: Mentat Calculation swaps one of your 2 agendas (red) for one of the top 3
    (green), Tleilaxu Spy looks at the 2 agendas of another player (red outline) */
-html.theme-dune .card-container:is(.card-mentat-calculation, .card-tleilaxu-spy) .card-content > .card-rows:nth-child(1 of .card-rows)::before {
+html.theme-dune .card-container:is(.card-mentat-calculation, .card-tleilaxu-spy) .card-content-inner > .card-rows:nth-child(1 of .card-rows)::before {
   content: "";
   display: block;
   width: 76px;
@@ -947,7 +947,7 @@ html.theme-dune .card-container:is(.card-mentat-calculation, .card-tleilaxu-spy)
   background: url(graphics/agenda-swap.svg) center / contain no-repeat;
 }
 
-html.theme-dune .card-container.card-tleilaxu-spy .card-content > .card-rows:nth-child(1 of .card-rows)::before {
+html.theme-dune .card-container.card-tleilaxu-spy .card-content-inner > .card-rows:nth-child(1 of .card-rows)::before {
   width: 85px;
   height: 58px;
   background-image: url(graphics/agenda-peek.svg);
