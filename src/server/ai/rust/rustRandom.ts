@@ -1,7 +1,8 @@
 // Random outcomes the Rust bot cannot reproduce (it has its own random generator): reshuffled project piles and
 // the numbers the Dune modules draw, and reshuffled global event discards. They are recorded per game and sent along with the event that caused them.
 // Games without a Rust player pay one boolean check per random number.
-import {SeededRandom, StrongRandom} from '../../../common/utils/Random';
+import {Random, SeededRandom, StrongRandom} from '../../../common/utils/Random';
+import {isObject} from '../../../common/utils/utils';
 import {Deck} from '../../cards/Deck';
 import {isIGlobalEvent} from '../../turmoil/globalEvents/IGlobalEvent';
 
@@ -30,17 +31,25 @@ for (const generator of [SeededRandom, StrongRandom]) {
   };
 }
 
+/** The card type of a deck entry (global events have none). */
+function typeOfCard(item: unknown): string | undefined {
+  return isObject(item) && 'type' in item && typeof item.type === 'string' ? item.type : undefined;
+}
+
 const originalShuffle = Deck.shuffle;
-Deck.shuffle = (array: Array<any>, random: any) => {
+Deck.shuffle = (array: Array<unknown>, random: Random) => {
   originalShuffle(array, random);
   if (recordedGames === 0 || setupRecord !== undefined || array.length === 0) {
     return;
   }
-  const names = () => array.map((card: any) => card.name);
-  if (isIGlobalEvent(array[0])) {
+  // Every deck holds cards or global events, both named
+  const names = () => (array as Array<{name: string}>).map((item) => item.name);
+  const first = array[0];
+  const cardType = typeOfCard(first);
+  if (isIGlobalEvent(first)) {
     // Global events reshuffle their own discard pile when the draw pile runs dry (upstream 86ef27d60)
     records.get(random)?.eventShuffles.push(names());
-  } else if (array[0].type !== undefined && !['corporation', 'prelude'].includes(array[0].type)) {
+  } else if (cardType !== undefined && !['corporation', 'prelude'].includes(cardType)) {
     // Project piles; corporations and preludes are only dealt at setup
     records.get(random)?.shuffles.push(names());
   }

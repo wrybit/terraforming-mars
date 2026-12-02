@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {LogMessageData} from '@/common/logs/LogMessageData';
 import {LogMessageDataType} from '@/common/logs/LogMessageDataType';
 import {ReplaySourceMessage, ReplaySourceModel} from '@/common/models/ReplaySourceModel';
 import {normalizeMessage, parsePayment} from '@/client/components/replay/replayLogFormats';
@@ -6,7 +7,8 @@ import {reconstructReplay} from '@/client/components/replay/reconstructReplay';
 import {replaySteps} from '@/client/components/replay/replaySteps';
 import {CardName} from '@/common/cards/CardName';
 
-const datum = (type: LogMessageDataType, value: string) => ({type, value} as any);
+// A log value of any type: the formats only read the text
+const datum = (type: LogMessageDataType, value: string) => ({type, value} as LogMessageData);
 const player = (color: 'red' | 'blue') => ({
   color, name: color, startTerraformRating: 20, dealtProjectCards: [],
   endResources: {megacredits: 0, steel: 0, titanium: 0, plants: 0, energy: 0, heat: 0}, endHand: [],

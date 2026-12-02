@@ -406,7 +406,7 @@ describe('CreateGameForm', () => {
 
   it('reopens a form closed without creating as it was left', async () => {
     const first = shallowMount(CreateGameForm, {...globalConfig});
-    const vm = first.vm as any;
+    const vm = first.vm;
     vm.gameName = 'Red Planet';
     vm.lobbyPublic = false;
     vm.expansions.venus = true;
@@ -418,7 +418,7 @@ describe('CreateGameForm', () => {
 
     const second = shallowMount(CreateGameForm, {...globalConfig});
     await nextTick();
-    const reopened = second.vm as any;
+    const reopened = second.vm;
     expect(reopened.gameName).eq('Red Planet');
     expect(reopened.lobbyPublic).is.false;
     expect(reopened.expansions.venus).is.true;
@@ -427,12 +427,12 @@ describe('CreateGameForm', () => {
 
   it('keeps no draft after the game was opened', async () => {
     const first = shallowMount(CreateGameForm, {...globalConfig});
-    (first.vm as any).gameName = 'Red Planet';
-    (first.vm as any).openInLobby();
+    first.vm.gameName = 'Red Planet';
+    first.vm.openInLobby();
     first.unmount();
 
     const second = shallowMount(CreateGameForm, {...globalConfig});
-    expect((second.vm as any).gameName).eq('');
+    expect(second.vm.gameName).eq('');
   });
 
   it('finds the import field after restoring saved settings', async () => {
