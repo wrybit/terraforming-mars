@@ -1,4 +1,5 @@
 import {shallowMount} from '@vue/test-utils';
+import {OrOptionsModel} from '@/common/models/PlayerInputModel';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
 import MobilePlayerHome from '@/client/components/mobile/MobilePlayerHome.vue';
@@ -66,7 +67,7 @@ describe('MobilePlayerHome', () => {
     const wrapper = mountHome(playerView);
     expect((wrapper.vm as unknown as {sheetOpen: boolean}).sheetOpen).to.be.false;
 
-    await wrapper.setProps({playerView: {...playerView, waitingFor: {type: 'or', title: 'Take your first action', buttonLabel: 'Take action', options: [{type: 'option', title: 'Pass for this generation', buttonLabel: 'Pass'}]} as any}});
+    await wrapper.setProps({playerView: {...playerView, waitingFor: {type: 'or', title: 'Take your first action', buttonLabel: 'Take action', options: [{type: 'option', title: 'Pass for this generation', buttonLabel: 'Pass'}]} as OrOptionsModel}});
 
     expect((wrapper.vm as unknown as {sheetOpen: boolean}).sheetOpen).to.be.true;
     // The menu opens as a sheet over the current screen, not as the turn screen
@@ -77,7 +78,8 @@ describe('MobilePlayerHome', () => {
   it('shows the task bar with peek buttons in a task and opens the peek sheet over it', async () => {
     const playerView = fakePlayerViewModel();
     playerView.thisPlayer.tableau = [{name: 'Ecoline'} as typeof playerView.thisPlayer.tableau[number]];
-    playerView.waitingFor = {type: 'card', title: 'Select a card', buttonLabel: 'Play', cards: [], min: 1, max: 1} as any;
+    playerView.waitingFor = {type: 'card', title: 'Select a card', buttonLabel: 'Play', cards: [], min: 1, max: 1,
+      showOnlyInLearnerMode: false, selectBlueCardAction: false, showOwner: false, showSelectAll: false};
     const wrapper = mountHome(playerView);
 
     expect(wrapper.classes()).to.include('mb-home--turn');

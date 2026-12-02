@@ -53,7 +53,7 @@ export default defineComponent({
     };
   },
   computed: {
-    sortedRows(): Array<any> {
+    sortedRows(): Array<unknown> {
       const column = this.columns.find((candidate) => candidate.key === this.sortKey);
       if (column === undefined) {
         return [...this.rows];

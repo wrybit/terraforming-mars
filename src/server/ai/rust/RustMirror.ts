@@ -230,7 +230,7 @@ export class RustMirror {
       const anchored = anchor === undefined ? {} : {anchor: {steps: steps(input, anchor)}, guard: ANCHOR_GUARD};
       const request = {decide: {player: seat, ...(trace ? {trace: true} : {}), ...anchored}};
       const answer = await this.enqueue(() => bot.request(request, rustDecisionTimeout(level)));
-      return {response: responseFor(input, answer.chain), traces: Array.isArray(answer.traces) ? answer.traces : undefined};
+      return {response: responseFor(input, answer.chain ?? []), traces: Array.isArray(answer.traces) ? answer.traces : undefined};
     } catch (error) {
       this.recordFallback(input, (error as Error).message);
       return undefined;

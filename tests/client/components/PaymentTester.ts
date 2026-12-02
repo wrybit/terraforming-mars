@@ -43,7 +43,8 @@ export class PaymentTester {
   // the values then come from the form state instead of the text box
   private paymentForm(): {payment: Payment, ledger: Record<string, {available: number} | undefined>} | undefined {
     const form = this.wrapper.findComponent({name: 'PaymentForm'});
-    return form.exists() ? form.vm as any : undefined;
+    // PaymentForm's state, read as the fields above
+    return form.exists() ? form.vm as unknown as {payment: Payment, ledger: Record<string, {available: number} | undefined>} : undefined;
   }
 
   public getValue(unit: SpendableResource): number {

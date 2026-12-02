@@ -4,6 +4,7 @@ import {ChildProcessWithoutNullStreams, spawn} from 'child_process';
 import * as readline from 'readline';
 import {RustBotStrength} from '../../../common/ai/rustBotStrength';
 import {rustBotProcessIds} from './rustBotProcessIds';
+import {ContractChoice} from './rustContract';
 
 // A request the bot does not answer in this time counts as failed (the TS AI then moves instead)
 const REQUEST_TIMEOUT_MILLISECONDS = 60_000;
@@ -11,7 +12,10 @@ const REQUEST_TIMEOUT_MILLISECONDS = 60_000;
 /** Search effort (common/ai/rustBotStrength.ts); randomness only goes to bots that announced it (botFeatures). */
 export type RustBotSettings = Omit<RustBotStrength, 'randomness'> & {randomness?: number};
 
-type Waiting = {resolve: (value: any) => void, reject: (error: Error) => void, timer: ReturnType<typeof setTimeout>};
+/** An answer line of the bot (bin/bot.rs): the move chain of a decision, its traces, or an error. */
+export type RustBotAnswer = {error?: unknown, chain?: Array<ContractChoice>, traces?: unknown, [field: string]: unknown};
+
+type Waiting = {resolve: (value: RustBotAnswer) => void, reject: (error: Error) => void, timer: ReturnType<typeof setTimeout>};
 
 /** The parts of a bot process the mirror uses (a fake one in tests). */
 export type RustBot = Pick<RustBotProcess, 'alive' | 'request' | 'close'>;
@@ -58,7 +62,7 @@ export class RustBotProcess {
    *
    * Too long ends the process: its later answers would belong to the wrong requests.
    */
-  public request(message: unknown, timeoutMilliseconds: number = REQUEST_TIMEOUT_MILLISECONDS): Promise<any> {
+  public request(message: unknown, timeoutMilliseconds: number = REQUEST_TIMEOUT_MILLISECONDS): Promise<RustBotAnswer> {
     if (this.failure !== undefined) {
       return Promise.reject(this.failure);
     }

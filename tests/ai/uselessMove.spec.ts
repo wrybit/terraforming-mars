@@ -1,4 +1,5 @@
 import {expect} from 'chai';
+import {Payment} from '../../src/common/inputs/Payment';
 import {testGame} from '../TestGame';
 import {setTemperature} from '../TestingUtils';
 import {chooseAction} from '../../src/server/ai/actionLookahead';
@@ -51,8 +52,8 @@ describe('AI useless moves', () => {
     setTemperature(game, game.max.temperature);
     player.megaCredits = 30;
     const projects = player.getStandardProjectOption() as SelectStandardProjectToPlay;
-    const asteroid = {type: 'projectCard' as const, card: CardName.ASTEROID_STANDARD_PROJECT, payment: {} as any};
-    const city = {type: 'projectCard' as const, card: CardName.CITY_STANDARD_PROJECT, payment: {} as any};
+    const asteroid = {type: 'projectCard' as const, card: CardName.ASTEROID_STANDARD_PROJECT, payment: Payment.EMPTY};
+    const city = {type: 'projectCard' as const, card: CardName.CITY_STANDARD_PROJECT, payment: Payment.EMPTY};
     expect(isUselessMove(projects, asteroid)).is.true;
     expect(isUselessMove(projects, city)).is.false;
   });
