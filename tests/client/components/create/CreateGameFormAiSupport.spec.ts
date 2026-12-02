@@ -78,6 +78,29 @@ describe('CreateGameForm and the AI support', () => {
     expect(wrapper.text()).not.contains('AI not yet compatible with:');
   });
 
+  it('redraws a random board the AI cannot play and keeps the AI seats', async () => {
+    serverAnswers('rust', false);
+    const wrapper = shallowMount(CreateGameForm, {...globalConfig});
+    const vm = wrapper.vm as any;
+    vm.expansions = {...vm.expansions, corpera: true, prelude: false, venus: false, promo: false};
+    vm.boards = [BoardName.THARSIS, BoardName.HELLAS];
+    vm.initialDraft = false;
+    vm.solarPhaseOption = false;
+    vm.aiPlayersCount = 1;
+    await nextTick();
+    expect(vm.aiPlayersCount).eq(1);
+
+    const seed = vm.boardSeed;
+    vm.onBoardDrawn(BoardName.HELLAS);
+    expect(vm.drawnBoard).is.undefined;
+    expect(vm.boardSeed).not.eq(seed);
+    expect(vm.aiPlayersCount).eq(1);
+
+    vm.onBoardDrawn(BoardName.THARSIS);
+    expect(vm.drawnBoard).eq(BoardName.THARSIS);
+    expect(vm.aiPlayersCount).eq(1);
+  });
+
   it('removes the AI seats and names the reasons without a stand-in', async () => {
     serverAnswers('rust', false);
     const {wrapper, vm} = await formWithAiSeat();
