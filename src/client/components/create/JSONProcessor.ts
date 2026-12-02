@@ -13,6 +13,7 @@ import {BoardName} from '@/common/boards/BoardName';
 import {RandomBoardOption} from '@/common/boards/RandomBoardOption';
 import {boardOptions} from '@/common/boards/randomBoardOptions';
 import {CustomMA} from '@/common/ma/CustomMA';
+import {RandomMAOptionType} from '@/common/ma/RandomMAOptionType';
 import {isShowVP, showVPFromLegacy} from '@/common/game/ShowVP';
 import {DUNE_LINK_FLAGS} from './settingsLink/settingsLinkFields';
 
@@ -121,6 +122,11 @@ export class JSONProcessor {
     // Capture the solar phase option since several of the other results will change
     // it via the watch mechanism.
     this.solarPhaseOption = safeBoolean(json.solarPhaseOption);
+
+    // An unknown value would reach the form as is and the game would be created with it (upstream 540f6023a)
+    if (json.randomMA !== undefined && !Object.values(RandomMAOptionType).includes(json.randomMA as RandomMAOptionType)) {
+      throw new Error('Unknown milestone/award type: ' + json.randomMA);
+    }
 
     // Older settings (files, remembered settings, links) have the boolean showOtherPlayersVP instead of showVP.
     // Settings links add hideAllVP for 'none' (settingsLinkFields.ts).
