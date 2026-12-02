@@ -41,8 +41,9 @@ const SETTINGS = {rollouts: 1, threads: 1, horizon: 0, candidates: 1, timeLimit:
 // Without any move for this long, a game is stuck
 const STUCK_MILLISECONDS = 30_000;
 
+// The parsed support file names boards as BoardName values; the raw file as ids ("arrakis-61")
 function boardOf(name: string): BoardName {
-  const board = Object.values(BoardName).find((candidate) => candidate.toLowerCase().replace(/ /g, '-') === name);
+  const board = Object.values(BoardName).find((candidate) => candidate === name || candidate.toLowerCase().replace(/ /g, '-') === name);
   if (board === undefined) {
     throw new Error(`unknown board in the support file: ${name}`);
   }
