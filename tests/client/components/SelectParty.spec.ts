@@ -1,4 +1,5 @@
 import {mount, shallowMount} from '@vue/test-utils';
+import {PartyName} from '@/common/turmoil/PartyName';
 import {expect} from 'chai';
 import {globalConfig} from './getLocalVue';
 import SelectParty from '@/client/components/SelectParty.vue';
@@ -28,13 +29,13 @@ describe('SelectParty', () => {
     const {fakeGameModel} = await import('./testHelpers');
     const {fakeTurmoil} = await import('./turmoil/turmoilFixtures');
     const {boardTabState, selectBoardTab} = await import('@/client/components/boardTabs/boardTabState');
-    let saved: any;
+    let saved: unknown;
     const wrapper = mount(SelectParty, {
       ...globalConfig,
       props: {
         playerView: fakePlayerViewModel({game: fakeGameModel({turmoil: fakeTurmoil()})}),
-        playerinput: {title: 'Send a delegate in an area (from lobby)', buttonLabel: 'Send delegate', type: 'party', parties: ['Unity', 'Reds'] as any},
-        onsave: (out: any) => saved = out,
+        playerinput: {title: 'Send a delegate in an area (from lobby)', buttonLabel: 'Send delegate', type: 'party', parties: [PartyName.UNITY, PartyName.REDS]},
+        onsave: (out: unknown) => saved = out,
         showsave: true,
         showtitle: true,
       },
@@ -45,7 +46,7 @@ describe('SelectParty', () => {
     expect(wrapper.find('[data-test="party-Greens"]').classes()).includes('select-party__card--off');
     await wrapper.find('[data-test="party-Unity"] input').setValue(true);
     expect(wrapper.find('.select-party__preview').text()).contains('party leader');
-    (wrapper.vm as any).saveData();
+    wrapper.vm.saveData();
     expect(saved).deep.eq({type: 'party', partyName: 'Unity'});
     wrapper.unmount();
     selectBoardTab('mars');

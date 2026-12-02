@@ -1,4 +1,5 @@
 import {flushPromises, mount, shallowMount} from '@vue/test-utils';
+import {OrOptionsModel} from '@/common/models/PlayerInputModel';
 import {expect} from 'chai';
 import {globalConfig} from '../getLocalVue';
 import {fakePlayerViewModel} from '../testHelpers';
@@ -56,7 +57,7 @@ describe('ReplayButton', () => {
     await flushPromises();
     const opened = wrapper.emitted('open');
     expect(opened).has.length(1);
-    expect((opened![0][0] as any).states.length).eq(source.log.length);
+    expect((opened![0][0] as {states: Array<unknown>}).states.length).eq(source.log.length);
     expect(wrapper.find('.replay-button__spinner').exists()).is.false;
   });
 
@@ -181,7 +182,7 @@ describe('ReplayMobileHome', () => {
     const menu = {type: 'or', title: '', buttonLabel: '', initialIdx: 0, options: [
       {type: 'card', title: 'Perform an action from a played card', buttonLabel: 'Take action', cards: [], min: 1, max: 1},
       {type: 'option', title: 'Pass for this generation', buttonLabel: 'Pass'},
-    ]} as any;
+    ]} as OrOptionsModel;
     const props = {playerView: fakePlayerViewModel(), stream: [], menu, focus: undefined, eventText: '', perspective: 'red' as const,
       tileView: 'show' as const, step: 0, placed: false};
     const wrapper = shallowMount(ReplayMobileHome, {...globalConfig, props});

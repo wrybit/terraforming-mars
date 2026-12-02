@@ -1,4 +1,5 @@
 import {shallowMount} from '@vue/test-utils';
+import {CardName} from '@/common/cards/CardName';
 import {expect} from 'chai';
 import {globalConfig} from './getLocalVue';
 import SelectAmount from '@/client/components/SelectAmount.vue';
@@ -40,8 +41,8 @@ describe('SelectAmount', () => {
           min: 1,
           max: 5,
           maxByDefault: false,
-          sourceCard: 'Insulation',
-        } as any,
+          sourceCard: CardName.INSULATION,
+        },
         onsave: (out: unknown) => {
           saved = out;
         },
@@ -51,7 +52,7 @@ describe('SelectAmount', () => {
     });
     expect(wrapper.findComponent({name: 'AmountConverter'}).exists()).is.true;
     // Conversions start at the maximum
-    (wrapper.vm as any).saveData();
+    wrapper.vm.saveData();
     expect(saved).deep.eq({type: 'amount', amount: 5});
   });
 });

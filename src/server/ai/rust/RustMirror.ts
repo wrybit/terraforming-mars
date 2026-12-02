@@ -224,7 +224,7 @@ export class RustMirror {
       const bot = await this.botFor(level);
       const request = trace ? {decide: {player: seat, trace: true}} : {decide: {player: seat}};
       const answer = await this.enqueue(() => bot.request(request, rustDecisionTimeout(level)));
-      return {response: responseFor(input, answer.chain), traces: Array.isArray(answer.traces) ? answer.traces : undefined};
+      return {response: responseFor(input, answer.chain ?? []), traces: Array.isArray(answer.traces) ? answer.traces : undefined};
     } catch (error) {
       this.recordFallback(input, (error as Error).message);
       return undefined;
