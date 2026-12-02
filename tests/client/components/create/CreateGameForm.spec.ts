@@ -297,7 +297,7 @@ describe('CreateGameForm', () => {
     const wrapper = shallowMount(CreateGameForm, {
       ...globalConfig,
     });
-    const vm = wrapper.vm as any;
+    const vm = wrapper.vm;
     vm.selectBoard(BoardName.ELYSIUM);
     vm.setExpansion('venus', true);
     vm.setExpansion('prelude', true);

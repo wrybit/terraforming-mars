@@ -29,7 +29,7 @@ describe('AI heat payment with Stormcraft', () => {
       player.heat = heat;
       card.resourceCount = floaters;
       const input = card.spendHeat(player, target);
-      expect(() => input.process(quickResponse(input, player) as any, player)).not.to.throw();
+      expect(() => input.process(quickResponse(input, player), player)).not.to.throw();
       expect(player.heat).eq(heatLeft);
       expect(card.resourceCount).eq(floatersLeft);
     });

@@ -191,10 +191,10 @@ describe('Dune modules B, D, E, F', () => {
       expect(smuggleTrade(player1).give.map((option) => option.resource)).not.includes(Resource.PLANTS);
       // Since guild variant D the next generation is blocked too, energy with heat; the one after starts afresh
       player1.energy = 5;
-      (game as any).generation = game.generation + 1;
+      game.generation += 1;
       expect(smuggleTrade(player1).get).not.includes(Resource.HEAT);
       expect(smuggleTrade(player1).get).not.includes(Resource.ENERGY);
-      (game as any).generation = game.generation + 1;
+      game.generation += 1;
       expect(smuggleTrade(player1).get).includes(Resource.HEAT);
     });
 
