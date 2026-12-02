@@ -12,6 +12,7 @@ import {snapshot, takeAiDecisionSummary} from './decisionTrace';
 import {rustDecisionSummary} from './rust/rustDecisionTrace';
 import {runWithAiDecision} from '../logs/aiDecisionContext';
 import {RustMirror} from './rust/RustMirror';
+import {rustAiSupportFile} from './rust/rustAiSupportFile';
 import {startThinking, stopThinking} from './aiThinking';
 import {rustBotStrength} from '../../common/ai/rustBotStrength';
 import {AiStandIn, aiStandIns} from './aiStandIns';
@@ -98,7 +99,8 @@ async function choose(player: IPlayer, input: PlayerInput): Promise<Choice> {
     const analysisGame = player.game.gameOptions.aiAnalysis === true;
     const state = analysisGame ? snapshot(player) : undefined;
     const saveId = player.game.lastSaveId;
-    const answer = await RustMirror.of(player.game)?.decideTraced(player, input, player.aiLevel ?? 'normal', analysisGame);
+    const anchor = tsAnchor(player, input);
+    const answer = await RustMirror.of(player.game)?.decideTraced(player, input, player.aiLevel ?? 'normal', analysisGame, anchor);
     if (answer !== undefined) {
       const summary = state === undefined ? undefined : rustDecisionSummary(player, input, answer.traces, state, saveId);
       return {chosen: answer.response, fromRust: true, summary};
@@ -116,6 +118,23 @@ async function choose(player: IPlayer, input: PlayerInput): Promise<Choice> {
   // Analysis game: the lines this move logs point to the decision (options and values). Taken right after the
   // decision: while a Rust bot thinks, other games' AI players decide too.
   return {chosen, fromRust: false, summary: takeAiDecisionSummary()};
+}
+
+/**
+ * The TS AI's move as an anchor for the Rust bot when the bot understands it (botFeatures tsAnchor); undefined
+ * otherwise or when the TS AI fails here. Its analysis-game log lines are dropped: the Rust move is the one that counts.
+ */
+function tsAnchor(player: IPlayer, input: PlayerInput): InputResponse | undefined {
+  if (!rustAiSupportFile.get().botFeatures.includes('tsAnchor')) {
+    return undefined;
+  }
+  try {
+    return chooseResponse(input, player, player.aiLevel ?? 'normal');
+  } catch {
+    return undefined;
+  } finally {
+    takeAiDecisionSummary();
+  }
 }
 
 function isCurrent(player: IPlayer, input: PlayerInput): boolean {
