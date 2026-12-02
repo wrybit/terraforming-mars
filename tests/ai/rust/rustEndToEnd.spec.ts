@@ -10,6 +10,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import {Game} from '../../../src/server/Game';
+import {StrongRandom} from '../../../src/common/utils/Random';
 import {IGame} from '../../../src/server/IGame';
 import {Player} from '../../../src/server/Player';
 import {ApiCreateGame} from '../../../src/server/routes/ApiCreateGame';
@@ -67,9 +68,10 @@ function create(config: NewGameConfig, board: BoardName): IGame {
     }
     return player;
   });
-  // Own id per game: the tests seed Math.random, a random id would repeat and mix the event files
+  // Own id per game: the tests seed Math.random, a random id would repeat and mix the event files.
+  // The generator the server gives new games (StrongRandom, ApiCreateGame), with fixed words to stay repeatable.
   gameCount++;
-  return startGame(players, () => Game.newInstance(`g-e2e-${gameCount}` as any, players, players[0], undefined as any, options, gameCount / 1000));
+  return startGame(players, () => Game.newInstance(`g-e2e-${gameCount}` as any, players, players[0], undefined as any, options, StrongRandom.newInstance([gameCount, 0x7e2a, 0x51b3, 0x9c4d])));
 }
 
 /**

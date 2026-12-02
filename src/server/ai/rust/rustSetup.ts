@@ -174,7 +174,8 @@ export function setupOf(game: IGame, optionsText: string, duneRandom: Array<numb
     }) : undefined,
     colonies: game.colonies.map((colony) => colony.name),
     turmoil: game.turmoil === undefined ? null : {
-      deck: anyGame.turmoil.globalEventDealer.deck.map((event: any) => event.name),
+      // bottom first; TS draws from the end (GlobalEventDeck, upstream 86ef27d60)
+      deck: anyGame.turmoil.globalEventDealer.deck.drawPile.map((event: any) => event.name),
       coming: game.turmoil.comingGlobalEvent?.name ?? null,
       distant: game.turmoil.distantGlobalEvent?.name ?? null,
       agendas: agendaIndexes(game.turmoil),

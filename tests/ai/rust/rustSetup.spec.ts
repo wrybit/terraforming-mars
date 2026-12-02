@@ -70,4 +70,14 @@ describe('setupOf', () => {
     const game = Game.newInstance('game-decision-log', players, players[0], 'spectator-decision-log');
     expect(setupOf(game, '', []).gameId).eq('game-decision-log');
   });
+
+  it('hands over the global event pile in draw order (GlobalEventDeck draws from the end)', () => {
+    const players = [TestPlayer.BLUE.newPlayer(), TestPlayer.ORANGE.newPlayer()];
+    const game = Game.newInstance('game-turmoil-pile', players, players[0], 'spectator-turmoil-pile', {turmoilExtension: true});
+    const turmoil = setupOf(game, '', []).turmoil as {deck: Array<string>};
+    const pile = game.turmoil!.globalEventDealer.deck.drawPile.map((event) => event.name);
+    expect(turmoil.deck).deep.eq(pile);
+    expect(turmoil.deck.length).is.greaterThan(0);
+    expect(turmoil.deck[turmoil.deck.length - 1]).eq(game.turmoil!.globalEventDealer.draw(game)?.name);
+  });
 });

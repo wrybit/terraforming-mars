@@ -1,6 +1,7 @@
 import {TestGameOptions} from '../TestGame';
 import {TestPlayer} from '../TestPlayer';
 import {Game} from '../../src/server/Game';
+import {SeededRandom} from '../../src/common/utils/Random';
 import {GameId, SpectatorId} from '../../src/common/Types';
 import {Phase} from '../../src/common/Phase';
 import {IPlayer} from '../../src/server/IPlayer';
@@ -70,7 +71,7 @@ export function playRandomGame(settings: RandomGameSettings): RandomGameResult {
   const players = colors.slice(0, settings.playerCount).map((color, index) => color.newPlayer({name: `player${index + 1}`}));
   // SeededRandom multiplies the seed by 2^32 and keeps 32 bits: whole numbers all end up as seed 0.
   const seed = settings.seed ?? settings.random();
-  const game = Game.newInstance('game-id' as GameId, players, players[0], 'spectator-id' as SpectatorId, settings.gameOptions, seed);
+  const game = Game.newInstance('game-id' as GameId, players, players[0], 'spectator-id' as SpectatorId, settings.gameOptions, new SeededRandom(seed));
   let decisions = 0;
   let rejectedResponses = 0;
 
